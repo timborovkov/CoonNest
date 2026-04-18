@@ -1,0 +1,79 @@
+# LibreChat — power chat UI for AI box.
+# Use alongside Open WebUI: Open WebUI = simple daily driver, LibreChat = tools, multi-provider, assistants.
+# Repo: https://github.com/danny-avila/LibreChat
+# Docs: https://www.librechat.ai/docs
+
+services:
+  librechat:
+    image: ghcr.io/danny-avila/librechat:latest
+    container_name: librechat
+    restart: unless-stopped
+    depends_on:
+      - librechat-mongo
+      - librechat-meili
+    ports:
+      - "3081:3080"
+    extra_hosts:
+      # Reach Ollama (bare-metal on this host) as host.docker.internal
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /mnt/data/librechat/images:/app/client/public/images
+      - /mnt/data/librechat/uploads:/app/uploads
+      - /mnt/data/librechat/logs:/app/api/logs
+      # Custom librechat.yaml config — see LibreChat docs for endpoint configuration
+      - /mnt/data/librechat/config/librechat.yaml:/app/librechat.yaml
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3080"
+      MONGO_URI: "mongodb://librechat-mongo:27017/LibreChat"
+      MEILI_HOST: "http://librechat-meili:7700"
+      MEILI_MASTER_KEY: "${LIBRECHAT_MEILI_MASTER_KEY}"
+      DOMAIN_CLIENT: "https://librechat.<primary-domain>"
+      DOMAIN_SERVER: "https://librechat.<primary-domain>"
+
+      # Ollama as a custom endpoint via librechat.yaml
+      # The YAML config file (mounted above) defines providers; this env points to it.
+      ENDPOINTS: "openAI,custom"
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+
+      # Required secrets — generate each with openssl rand -hex 32
+      JWT_SECRET: "${LIBRECHAT_JWT_SECRET}"
+      JWT_REFRESH_SECRET: "${LIBRECHAT_JWT_REFRESH_SECRET}"
+      CREDS_KEY: "${LIBRECHAT_CREDS_KEY}"
+      CREDS_IV: "${LIBRECHAT_CREDS_IV}"
+
+      # Auth: registration left ON for first admin creation — flip to "false"
+      # AND redeploy as soon as the first account is created.
+      ALLOW_EMAIL_LOGIN: "true"
+      ALLOW_REGISTRATION: "true"
+      ALLOW_SOCIAL_LOGIN: "false"
+
+      TZ: "Europe/<your-timezone>"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  librechat-mongo:
+    image: mongo:7
+    container_name: librechat-mongo
+    restart: unless-stopped
+    volumes:
+      - /mnt/data/librechat/mongo:/data/db
+    command: mongod --noauth
+
+  librechat-meili:
+    image: getmeili/meilisearch:v1.7
+    container_name: librechat-meili
+    restart: unless-stopped
+    volumes:
+      - /mnt/data/librechat/meili:/meili_data
+    environment:
+      MEILI_MASTER_KEY: "${LIBRECHAT_MEILI_MASTER_KEY}"
+      MEILI_NO_ANALYTICS: "true"
+
+# After deploy:
+# 1. Create /mnt/data/librechat/config/librechat.yaml with Ollama as a custom endpoint:
+#    https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/ollama
+# 2. Restart librechat container
+# 3. Visit librechat.<primary-domain>, register the first (admin) account
+# 4. Immediately flip ALLOW_REGISTRATION to "false" in this file and redeploy so
+#    no further accounts can be self-registered

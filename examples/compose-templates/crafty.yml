@@ -1,0 +1,22 @@
+# Crafty Controller — Minecraft server management. Toggleable, default off.
+# See runbook: plan/60-runbooks/minecraft-toggle.md
+
+services:
+  crafty:
+    image: registry.gitlab.com/crafty-controller/crafty-4:latest
+    container_name: crafty
+    restart: unless-stopped
+    ports:
+      - "8123:8443"       # Crafty web UI
+      - "25565:25565"     # Minecraft server (default, Forge/Paper)
+      - "25500-25600:25500-25600"  # extra server slots
+    volumes:
+      - /mnt/data/crafty/backups:/crafty/backups
+      - /mnt/data/crafty/logs:/crafty/logs
+      - /mnt/data/crafty/servers:/crafty/servers
+      - /mnt/data/crafty/config:/crafty/app/config
+      - /mnt/data/crafty/import:/crafty/import
+    environment:
+      TZ: "Europe/<your-timezone>"
+    # Crafty UI starts running immediately; actual MC server is off by default
+    # and toggled on via Crafty UI or API when you want to play.

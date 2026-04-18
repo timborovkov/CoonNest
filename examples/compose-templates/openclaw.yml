@@ -1,0 +1,98 @@
+# OpenClaw — personal AI agent, sandboxed.
+#
+# HARDENING APPLIED:
+#   - read-only root filesystem
+#   - tmpfs for writable areas
+#   - cap_drop: ALL (no Linux capabilities)
+#   - no-new-privileges (can't escalate)
+#   - non-root user
+#   - dedicated network (not on default bridge)
+#   - CPU + RAM limits
+#   - skills mounted read-only
+#   - no host bind mounts except /workspace
+#
+# See runbook: plan/60-runbooks/openclaw-setup.md (READ THIS BEFORE DEPLOYING)
+
+services:
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw
+    restart: unless-stopped
+    user: "1000:1000"
+
+    # Filesystem posture: root FS is read-only. Writable areas are explicit.
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=100m
+      - /home/openclaw/.cache:rw,size=200m
+
+    volumes:
+      # Persistent: agent memory + config
+      - /mnt/data/openclaw/config:/home/openclaw/.openclaw
+      # Ephemeral workspace: this is the ONLY place skills can write to
+      - /mnt/data/openclaw/sandbox:/workspace
+      # Skills: MANUALLY VETTED via Cisco Skill Scanner before copying here. Read-only.
+      - /mnt/data/openclaw/skills-vetted:/home/openclaw/.openclaw/skills:ro
+
+    networks:
+      - openclaw-net
+
+    ports:
+      - "3030:3030"
+
+    environment:
+      # Primary backend
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+
+      # Fallback: local Ollama on coonnest-ai-1 (not containerized — reach via tailnet)
+      OLLAMA_BASE_URL: "http://coonnest-ai-1:11434"
+
+      # Gateway auth
+      GATEWAY_TOKEN: "${OPENCLAW_GATEWAY_TOKEN}"
+
+      # Telegram — ONLY channel enabled. Your user ID in allowFrom config.
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN}"
+
+      # Logging
+      LOG_LEVEL: "info"
+
+      # Time
+      TZ: "Europe/<your-timezone>"
+
+    cap_drop:
+      - ALL
+    cap_add:
+      # Only need to bind the port
+      - NET_BIND_SERVICE
+
+    security_opt:
+      - no-new-privileges:true
+
+    # Resource caps — prevents runaway loops from starving other services
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2.0
+
+    # Crashloop protection is not expressible via `restart:` in non-swarm
+    # Compose (the `restart_policy` / max_attempts keys only apply under
+    # `deploy:` in swarm mode). We rely on `restart: unless-stopped` above
+    # plus the healthcheck below, plus Uptime Kuma alerting on repeated
+    # health failures — see plan/60-runbooks/monitoring-setup.md.
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://localhost:3030/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+    # Explicit labels so Watchtower auto-updates this container
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+networks:
+  openclaw-net:
+    driver: bridge
+    # Not `internal: true` because OpenClaw needs egress to OpenAI + Telegram.
+    # If you want strict egress allowlisting, use iptables rules on the bridge.
+    # See runbook for the firewall snippet.

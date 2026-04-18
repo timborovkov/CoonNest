@@ -1,0 +1,25 @@
+# ComfyUI — node-based image generation, coonnest-ai-1.
+# Uses NVIDIA runtime for GPU.
+
+services:
+  comfyui:
+    image: yanwk/comfyui-boot:latest
+    container_name: comfyui
+    restart: unless-stopped
+    runtime: nvidia
+    ports:
+      - "8188:8188"
+    volumes:
+      - /mnt/data/comfyui:/root/ComfyUI
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"

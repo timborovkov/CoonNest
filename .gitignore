@@ -1,0 +1,51 @@
+# Real secrets and configs — NEVER commit these
+secrets/
+secrets.env
+secrets.env.age
+*.private
+*.local
+network-real.md
+coonnest-config.json
+
+# The age-encrypted files are ALSO gitignored — they go on USBs, not GitHub
+*.age
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+
+# Environments
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Public IP (don't log it publicly)
+public-ip.txt
+
+# Sensitive backups / exports
+vault-export-*.json
+bitwarden-export-*.json
+chrome-passwords-*.csv
+safari-passwords-*.csv
+
+# Build artifacts
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# Rendered PDFs (regenerated from .md)
+*.pdf
+
+# Recovery USB images
+coonnest-bootstrap/
+coonnest-snapshot.tar.gz

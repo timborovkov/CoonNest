@@ -1,0 +1,29 @@
+# Open WebUI — chat UI for Ollama, deployed on coonnest-ai-1.
+# Ollama runs bare-metal on the same host; we reach it via host.docker.internal.
+# See runbook: plan/60-runbooks/ai-services-setup.md
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "3001:8080"
+    volumes:
+      - /mnt/data/open-webui:/app/backend/data
+    extra_hosts:
+      # Lets Ollama (bare-metal on ai-1 at :11434) be reached as host.docker.internal
+      - "host.docker.internal:host-gateway"
+    environment:
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      WEBUI_AUTH: "true"
+      WEBUI_NAME: "CoonNest AI"
+      ENABLE_SIGNUP: "false"
+      DEFAULT_USER_ROLE: "user"
+      # Time
+      TZ: "Europe/<your-timezone>"
+      # Optional: external LLM providers for routing (fallback)
+      # OPENAI_API_BASE_URL: https://api.openai.com/v1
+      # OPENAI_API_KEY: ${OPENAI_API_KEY}
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"

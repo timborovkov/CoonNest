@@ -1,0 +1,22 @@
+# idle-reaper.sh configuration.
+# Copy to /root/scripts/idle-config.yml on each box, edit per box.
+# See plan/60-runbooks/on-demand-services.md
+
+services:
+  comfyui:
+    idle_threshold_min: 30
+    check: http
+    url: http://localhost:8188/queue
+
+  jupyter:
+    idle_threshold_min: 120
+    check: http
+    url: http://localhost:8888/api/sessions
+
+  crafty:
+    # Need API token to query player count; for now use simple http check
+    # which keeps it running as long as Crafty UI itself responds.
+    # Customize this once you have your Crafty API token wired up.
+    idle_threshold_min: 30
+    check: http_with_auth
+    url: http://localhost:8123/api/v2/servers

@@ -1,0 +1,27 @@
+# Homarr — modern self-hosted dashboard for CoonNest.
+# Apache 2.0, drag-and-drop, 40+ integrations, auth built in.
+# Repo: https://github.com/homarr-labs/homarr
+# Docs: https://homarr.dev
+#
+# Tailnet-only by default at home.coonnest-main.<tailnet>.ts.net
+# (No Cloudflare Tunnel — internal dashboard, not for public consumption.)
+
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:latest
+    container_name: homarr
+    restart: unless-stopped
+    ports:
+      - "7575:7575"
+    volumes:
+      # Single volume for all Homarr state (config, DB, uploaded icons, etc.)
+      - /mnt/data/homarr:/appdata
+      # Optional Docker integration — auto-discover containers as services
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      # Generate with: openssl rand -base64 32
+      # Used to encrypt credentials Homarr stores (e.g., Sonarr API keys for widgets)
+      SECRET_ENCRYPTION_KEY: "${HOMARR_ENCRYPTION_KEY}"
+      TZ: "Europe/<your-timezone>"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"

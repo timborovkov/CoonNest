@@ -1,0 +1,59 @@
+# Monitoring stack — Uptime Kuma + Dozzle + Scrutiny on coonnest-main.
+# Beszel is separate (has its own installer for agent). This covers the other three.
+# See runbook: plan/60-runbooks/monitoring-setup.md
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "8091:3001"
+    volumes:
+      - /mnt/data/coolify/uptime:/app/data
+      # Let Uptime Kuma monitor Docker containers too
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      TZ: "Europe/<your-timezone>"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: dozzle
+    restart: unless-stopped
+    ports:
+      - "8092:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      DOZZLE_NO_ANALYTICS: "true"
+      DOZZLE_AUTH_PROVIDER: "simple"
+      DOZZLE_USERNAME: "tim"
+      # Generate with: docker run --rm amir20/dozzle generate tim --password 'YOUR_PW'
+      # Paste the bcrypt hash here (or via Coolify env vars):
+      DOZZLE_PASSWORD: "${DOZZLE_PASSWORD_HASH}"
+      TZ: "Europe/<your-timezone>"
+
+  scrutiny:
+    image: ghcr.io/analogj/scrutiny:master-omnibus
+    container_name: scrutiny
+    restart: unless-stopped
+    cap_add:
+      - SYS_RAWIO
+      - SYS_ADMIN
+    ports:
+      - "8093:8080"
+    volumes:
+      - /run/udev:/run/udev:ro
+      - /mnt/data/coolify/scrutiny/config:/opt/scrutiny/config
+      - /mnt/data/coolify/scrutiny/influxdb:/opt/scrutiny/influxdb
+    # List all block devices that should be monitored.
+    # Update this list if disks are added/removed.
+    devices:
+      - "/dev/nvme0n1:/dev/nvme0n1"
+      - "/dev/sda:/dev/sda"
+      - "/dev/sdb:/dev/sdb"
+    environment:
+      COLLECTOR_CRON_SCHEDULE: "0 2 * * *"
+      TZ: "Europe/<your-timezone>"

@@ -1,0 +1,18 @@
+# Rotki — crypto portfolio tracking (READ-ONLY). Tailnet-only.
+# NO PRIVATE KEYS HERE. Only public addresses / xpubs / exchange read-only API keys.
+# See runbook: plan/60-runbooks/crypto-wallet-safety.md
+
+services:
+  rotki:
+    image: rotki/rotki:latest
+    container_name: rotki
+    restart: unless-stopped
+    ports:
+      - "4030:80"
+    volumes:
+      - /mnt/data/rotki:/data
+    environment:
+      TZ: "Europe/<your-timezone>"
+    # Rotki doesn't need GPU, just CPU + RAM
+    mem_limit: 1g
+    cpus: 1.0
