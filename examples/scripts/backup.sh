@@ -34,14 +34,19 @@ log "==================== Backup starting ===================="
 mkdir -p /mnt/data/dbdumps
 DATE=$(date +%Y%m%d)
 
-# Dump every container whose image has postgres in it
+# Dump every container whose image has postgres in it.
+# Use each container's own POSTGRES_USER env var — the official postgres image
+# only creates that superuser, not a separate `postgres` role. Our compose
+# templates use service-specific users (calcom, forgejo, paperless, etc.).
 for container in $(docker ps --filter "ancestor=postgres" --format "{{.Names}}" 2>/dev/null || true); do
     log "    dumping Postgres: $container"
-    if docker exec "$container" pg_dumpall -U postgres 2>/dev/null | \
+    PG_USER=$(docker exec "$container" printenv POSTGRES_USER 2>/dev/null)
+    PG_USER=${PG_USER:-postgres}
+    if docker exec "$container" pg_dumpall -U "$PG_USER" 2>/dev/null | \
         gzip > "/mnt/data/dbdumps/${container}-${DATE}.sql.gz"; then
-        log "    OK: /mnt/data/dbdumps/${container}-${DATE}.sql.gz"
+        log "    OK: /mnt/data/dbdumps/${container}-${DATE}.sql.gz (user=$PG_USER)"
     else
-        log "    WARN: dump of $container failed"
+        log "    WARN: dump of $container failed (user=$PG_USER)"
     fi
 done
 

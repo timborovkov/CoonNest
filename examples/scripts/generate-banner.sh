@@ -27,7 +27,8 @@ echo
 read -rp "Write which font's output to ascii/coonnest-title.txt? [default: slant]: " CHOICE
 CHOICE="${CHOICE:-slant}"
 
-ASCII_DIR="$(dirname "$(readlink -f "$0")")/../ascii"
+# Script lives at examples/scripts/, ascii/ is at the repo root.
+ASCII_DIR="$(dirname "$(readlink -f "$0")")/../../ascii"
 mkdir -p "$ASCII_DIR"
 
 figlet -f "$CHOICE" "CoonNest" > "$ASCII_DIR/coonnest-title.txt"
