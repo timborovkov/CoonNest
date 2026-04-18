@@ -11,8 +11,6 @@ services:
     build: .
     container_name: coonnest-status
     restart: unless-stopped
-    ports:
-      - "3050:3050"
     environment:
       - COONNEST_LOCATION=Your City, CC
       - COONNEST_DATA_PATH=/mnt/data
@@ -22,7 +20,8 @@ services:
       - /mnt/data:/mnt/data:ro
       # Tailscale socket for status check from inside container
       - /var/run/tailscale:/var/run/tailscale:ro
-    # Needed so psutil can see the actual host boot time
+    # Host networking so the app can bind :3050 directly on the host,
+    # see the actual boot time (via pid: host), and query the local
+    # tailscale socket. `ports:` is not needed (and ignored) under host mode.
     pid: host
-    # hostname must match host for display purposes
     network_mode: host

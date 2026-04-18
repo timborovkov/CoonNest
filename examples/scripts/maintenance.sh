@@ -72,7 +72,7 @@ log "[5/8] B2 usage check..."
 if [ -f /root/.restic-env ]; then
     source /root/.restic-env
     # Get repo size — restic stats is the cleanest way
-    if SIZE_GB=$(restic -r b2:tim-coonnest-backup:/restic stats --mode raw-data 2>/dev/null | grep "Total Size:" | awk '{print $3}' | sed 's/G.*//'); then
+    if SIZE_GB=$(restic -r b2:${B2_BUCKET}:/restic stats --mode raw-data 2>/dev/null | grep "Total Size:" | awk '{print $3}' | sed 's/G.*//'); then
         BUDGET_GB=600   # adjust per your plan; ntfy if exceeded
         log "    B2 usage: ${SIZE_GB}GB (budget ${BUDGET_GB}GB)"
         if [ -n "$SIZE_GB" ] && (( $(echo "$SIZE_GB > $BUDGET_GB * 0.8" | bc -l 2>/dev/null) )); then

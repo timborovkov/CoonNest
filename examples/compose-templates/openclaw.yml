@@ -73,12 +73,11 @@ services:
     memswap_limit: 2g
     cpus: 2.0
 
-    # Restart bounds — if OpenClaw crashloops, stop eventually
-    restart_policy:
-      condition: on-failure
-      delay: 30s
-      max_attempts: 5
-      window: 300s
+    # Crashloop protection is not expressible via `restart:` in non-swarm
+    # Compose (the `restart_policy` / max_attempts keys only apply under
+    # `deploy:` in swarm mode). We rely on `restart: unless-stopped` above
+    # plus the healthcheck below, plus Uptime Kuma alerting on repeated
+    # health failures — see plan/60-runbooks/monitoring-setup.md.
 
     healthcheck:
       test: ["CMD", "wget", "-q", "-O-", "http://localhost:3030/health"]

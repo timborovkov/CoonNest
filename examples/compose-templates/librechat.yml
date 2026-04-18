@@ -42,9 +42,10 @@ services:
       CREDS_KEY: "${LIBRECHAT_CREDS_KEY}"
       CREDS_IV: "${LIBRECHAT_CREDS_IV}"
 
-      # Auth: registration off — admin creates accounts
+      # Auth: registration left ON for first admin creation — flip to "false"
+      # AND redeploy as soon as the first account is created.
       ALLOW_EMAIL_LOGIN: "true"
-      ALLOW_REGISTRATION: "false"
+      ALLOW_REGISTRATION: "true"
       ALLOW_SOCIAL_LOGIN: "false"
 
       TZ: "Europe/<your-timezone>"
@@ -73,4 +74,6 @@ services:
 # 1. Create /mnt/data/librechat/config/librechat.yaml with Ollama as a custom endpoint:
 #    https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/ollama
 # 2. Restart librechat container
-# 3. Visit librechat.<primary-domain>, register first admin account, then disable registration
+# 3. Visit librechat.<primary-domain>, register the first (admin) account
+# 4. Immediately flip ALLOW_REGISTRATION to "false" in this file and redeploy so
+#    no further accounts can be self-registered

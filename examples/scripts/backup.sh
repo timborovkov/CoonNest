@@ -104,38 +104,38 @@ restic -r /mnt/backup/restic forget --tag app-data  --keep-daily 7  --keep-weekl
 
 log "    remote backups (restic → B2)..."
 
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/immich/library --tag immich \
+restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/immich/library --tag immich \
     --exclude='*.tmp' --exclude='*/cache/*' --exclude='*/thumbs/*' --exclude='*/encoded-video/*' \
     2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/sync --tag files 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/dbdumps --tag dbs 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/coolify --tag coolify 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/sync --tag files 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/dbdumps --tag dbs 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/coolify --tag coolify 2>&1 | tee -a "$LOG" > /dev/null
 
 if [ -d /mnt/data/ai-mirror ]; then
-    restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/ai-mirror --tag ai 2>&1 | tee -a "$LOG" > /dev/null
+    restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/ai-mirror --tag ai 2>&1 | tee -a "$LOG" > /dev/null
 fi
 
 if mountpoint -q /mnt/data/vault 2>/dev/null; then
-    restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/vault --tag vault 2>&1 | tee -a "$LOG" > /dev/null
+    restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/vault --tag vault 2>&1 | tee -a "$LOG" > /dev/null
 fi
 
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/rotki /mnt/data/paperless --tag financial 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/minecraft --tag minecraft 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic backup \
+restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/rotki /mnt/data/paperless --tag financial 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic backup /mnt/data/minecraft --tag minecraft 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic backup \
     /mnt/data/forgejo /mnt/data/calcom /mnt/data/openclaw \
     /mnt/data/nextjs-site /mnt/data/vaultwarden \
     --tag app-data 2>&1 | tee -a "$LOG" > /dev/null
 
 log "    applying B2 retention..."
-restic -r b2:tim-coonnest-backup:/restic forget --tag immich    --keep-daily 7  --keep-weekly 4 --keep-monthly 6  --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag files     --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag dbs       --keep-daily 14 --keep-weekly 4 --keep-monthly 3  --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag coolify   --keep-daily 7  --keep-weekly 4 --keep-monthly 2  --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag ai        --keep-daily 7  --keep-weekly 2 --keep-monthly 2  --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag vault     --keep-daily 14 --keep-weekly 4 --keep-monthly 6  --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag financial --keep-daily 14 --keep-weekly 4 --keep-monthly 12 --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag minecraft --keep-daily 7  --keep-weekly 2                   --prune 2>&1 | tee -a "$LOG" > /dev/null
-restic -r b2:tim-coonnest-backup:/restic forget --tag app-data  --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag immich    --keep-daily 7  --keep-weekly 4 --keep-monthly 6  --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag files     --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag dbs       --keep-daily 14 --keep-weekly 4 --keep-monthly 3  --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag coolify   --keep-daily 7  --keep-weekly 4 --keep-monthly 2  --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag ai        --keep-daily 7  --keep-weekly 2 --keep-monthly 2  --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag vault     --keep-daily 14 --keep-weekly 4 --keep-monthly 6  --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag financial --keep-daily 14 --keep-weekly 4 --keep-monthly 12 --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag minecraft --keep-daily 7  --keep-weekly 2                   --prune 2>&1 | tee -a "$LOG" > /dev/null
+restic -r b2:${B2_BUCKET}:/restic forget --tag app-data  --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune 2>&1 | tee -a "$LOG" > /dev/null
 
 # --- 5. Clean old DB dump files from disk (restic still has them) ---
 

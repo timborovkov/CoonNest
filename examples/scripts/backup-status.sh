@@ -76,12 +76,12 @@ check_repo() {
 }
 
 check_repo "/mnt/backup/restic" "Local repo"
-check_repo "b2:tim-coonnest-backup:/restic" "B2 repo"
+check_repo "b2:${B2_BUCKET}:/restic" "B2 repo"
 
 echo "=== Repo size ==="
 LOCAL_SIZE=$(restic -r /mnt/backup/restic stats --no-lock --mode raw-data 2>/dev/null \
               | grep "Total Size" | awk '{print $3, $4}')
-B2_SIZE=$(restic -r b2:tim-coonnest-backup:/restic stats --no-lock --mode raw-data 2>/dev/null \
+B2_SIZE=$(restic -r b2:${B2_BUCKET}:/restic stats --no-lock --mode raw-data 2>/dev/null \
            | grep "Total Size" | awk '{print $3, $4}')
 echo "  Local: ${LOCAL_SIZE:-unknown}"
 echo "  B2:    ${B2_SIZE:-unknown}"

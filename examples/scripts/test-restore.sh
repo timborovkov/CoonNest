@@ -58,7 +58,7 @@ fi
 log "    restoring from B2..."
 rm -rf /tmp/restore-test-b2
 mkdir -p /tmp/restore-test-b2
-restic -r b2:tim-coonnest-backup:/restic restore latest --target /tmp/restore-test-b2 --include "$TEST_FILE" > /dev/null 2>&1 || \
+restic -r b2:${B2_BUCKET}:/restic restore latest --target /tmp/restore-test-b2 --include "$TEST_FILE" > /dev/null 2>&1 || \
     fail_test "B2 restore command errored"
 
 if [ ! -f "/tmp/restore-test-b2${TEST_FILE}" ]; then
@@ -76,7 +76,7 @@ fi
 # --- Restic integrity check (5% of B2 data, not the whole thing) ---
 
 log "    running restic check --read-data-subset=5% on B2..."
-if restic -r b2:tim-coonnest-backup:/restic check --read-data-subset=5% > /dev/null 2>&1; then
+if restic -r b2:${B2_BUCKET}:/restic check --read-data-subset=5% > /dev/null 2>&1; then
     log "    INTEGRITY: PASS"
 else
     log "    INTEGRITY: FAIL"

@@ -257,6 +257,7 @@ chmod 600 /root/.restic-pass
 cat > /root/.restic-env <<EOF
 export B2_ACCOUNT_ID="$B2_ACCOUNT_ID"
 export B2_ACCOUNT_KEY="$B2_ACCOUNT_KEY"
+export B2_BUCKET="$B2_BUCKET"
 export RESTIC_PASSWORD_FILE=/root/.restic-pass
 EOF
 chmod 600 /root/.restic-env
