@@ -1,0 +1,28 @@
+version: "3.9"
+
+# Deploy via Coolify as a Docker Compose resource.
+# Or run directly: docker compose up -d
+#
+# Expects the ascii/ directory alongside, containing raccoon.txt and coonnest-title.txt.
+# When deploying per-box, set COONNEST_LOCATION and the container picks up hostname automatically.
+
+services:
+  status-page:
+    build: .
+    container_name: coonnest-status
+    restart: unless-stopped
+    ports:
+      - "3050:3050"
+    environment:
+      - COONNEST_LOCATION=Your City, CC
+      - COONNEST_DATA_PATH=/mnt/data
+      - COONNEST_REPO_URL=https://github.com/timborovkov/CoonNest
+    volumes:
+      # Status page reads /mnt/data for disk %
+      - /mnt/data:/mnt/data:ro
+      # Tailscale socket for status check from inside container
+      - /var/run/tailscale:/var/run/tailscale:ro
+    # Needed so psutil can see the actual host boot time
+    pid: host
+    # hostname must match host for display purposes
+    network_mode: host

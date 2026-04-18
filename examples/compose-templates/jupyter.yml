@@ -1,0 +1,33 @@
+# Jupyter with PyTorch + CUDA, for experiments on coonnest-ai-1.
+# Cloudflare Access in front + Jupyter token for belt-and-braces auth.
+
+services:
+  jupyter:
+    image: quay.io/jupyter/pytorch-notebook:cuda12-latest
+    container_name: jupyter
+    restart: unless-stopped
+    runtime: nvidia
+    ports:
+      - "8888:8888"
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "all"
+      JUPYTER_TOKEN: "${JUPYTER_TOKEN}"
+      TZ: "Europe/<your-timezone>"
+    volumes:
+      - /mnt/data/notebooks:/home/jovyan/work
+      - /mnt/data/training-data:/home/jovyan/data:ro
+      - /mnt/data/lora-outputs:/home/jovyan/outputs
+    user: "1000:100"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >
+      start-notebook.sh
+      --NotebookApp.token='${JUPYTER_TOKEN}'
+      --NotebookApp.password=''
+      --NotebookApp.allow_origin='*'
+      --NotebookApp.base_url=/

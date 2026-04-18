@@ -1,0 +1,32 @@
+# svc.sh configuration.
+# Copy to /root/scripts/svc-config.yml on each box, edit per box.
+# See plan/60-runbooks/on-demand-services.md
+
+profiles:
+  ai:
+    - comfyui
+    - jupyter
+    - librechat
+  game:
+    - crafty
+
+services:
+  # On-demand AI services
+  comfyui:
+    container: comfyui
+  jupyter:
+    container: jupyter
+  librechat:
+    container: librechat
+
+  # On-demand game
+  crafty:
+    container: crafty
+
+  # Optional services (deployed from P4) — example:
+  # n8n:
+  #   container: n8n
+  # code-server:
+  #   container: code-server
+  # perplexica:
+  #   container: perplexica

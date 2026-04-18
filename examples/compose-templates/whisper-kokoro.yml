@@ -1,0 +1,43 @@
+# Whisper (STT) and Kokoro (TTS) on coonnest-ai-1.
+# Both tailnet-only; no Cloudflare Tunnel.
+
+services:
+  whisper:
+    image: onerahmet/openai-whisper-asr-webservice:latest-gpu
+    container_name: whisper
+    restart: unless-stopped
+    runtime: nvidia
+    ports:
+      - "9000:9000"
+    environment:
+      ASR_MODEL: "large-v3"
+      ASR_ENGINE: "faster_whisper"
+      NVIDIA_VISIBLE_DEVICES: "all"
+    volumes:
+      - /mnt/data/whisper-cache:/root/.cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  kokoro-tts:
+    image: ghcr.io/remsky/kokoro-fastapi-gpu:latest
+    container_name: kokoro-tts
+    restart: unless-stopped
+    runtime: nvidia
+    ports:
+      - "8880:8880"
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "all"
+    volumes:
+      - /mnt/data/kokoro-cache:/root/.cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

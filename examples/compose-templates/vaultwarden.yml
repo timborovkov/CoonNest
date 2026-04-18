@@ -1,0 +1,51 @@
+# Vaultwarden — self-hosted Bitwarden-compatible server.
+# Deploy via Coolify (one-click template available) or this compose directly.
+#
+# Replace ${...} placeholders with real values in Coolify's env UI, not in this file.
+# See runbook: plan/60-runbooks/vaultwarden-setup.md
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    ports:
+      - "8100:80"
+    volumes:
+      - /mnt/data/vaultwarden:/data
+    environment:
+      # Access URL — public, via Cloudflare Tunnel + Access
+      DOMAIN: "https://vault.<primary-domain>"
+
+      # Lockdown
+      SIGNUPS_ALLOWED: "false"
+      INVITATIONS_ALLOWED: "false"
+      SHOW_PASSWORD_HINT: "false"
+
+      # Admin panel protection — lose this and the admin panel is unreachable
+      # Generate: openssl rand -base64 48
+      ADMIN_TOKEN: "${VAULTWARDEN_ADMIN_TOKEN}"
+
+      # SMTP via Resend
+      SMTP_HOST: "smtp.resend.com"
+      SMTP_PORT: "587"
+      SMTP_SECURITY: "starttls"
+      SMTP_FROM: "vault@<primary-domain>"
+      SMTP_FROM_NAME: "CoonNest Vault"
+      SMTP_USERNAME: "resend"
+      SMTP_PASSWORD: "${RESEND_API_KEY}"
+
+      # Push notifications — register at bitwarden.com/host (free, one-time)
+      PUSH_ENABLED: "true"
+      PUSH_INSTALLATION_ID: "${PUSH_INSTALLATION_ID}"
+      PUSH_INSTALLATION_KEY: "${PUSH_INSTALLATION_KEY}"
+
+      # Log level — keep modest; avoid leaking secrets into logs
+      LOG_LEVEL: "warn"
+      EXTENDED_LOGGING: "true"
+
+      # Web vault
+      WEB_VAULT_ENABLED: "true"
+
+      # Time zone
+      TZ: "Europe/<your-timezone>"
