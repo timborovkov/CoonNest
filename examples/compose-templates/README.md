@@ -1,6 +1,6 @@
 # Compose Templates
 
-Docker Compose templates for the services in CoonNest's plan. Use these as a starting point — paste into Coolify's compose editor or run with `docker compose up -d` directly.
+Docker Compose templates for the services in RaccoonNest's plan. Use these as a starting point — paste into Coolify's compose editor or run with `docker compose up -d` directly.
 
 ## How to use
 
@@ -24,20 +24,20 @@ Docker Compose templates for the services in CoonNest's plan. Use these as a sta
 
 | Template | Service | Runs on |
 |---|---|---|
-| [`vaultwarden.yml`](./vaultwarden.yml) | Password manager | coonnest-main |
-| [`paperless.yml`](./paperless.yml) | Document mgmt + OCR | coonnest-main |
-| [`forgejo.yml`](./forgejo.yml) | Git + container registry | coonnest-main |
-| [`calcom.yml`](./calcom.yml) | Calendar booking | coonnest-main |
-| [`rotki.yml`](./rotki.yml) | Crypto tracking (read-only) | coonnest-main |
-| [`openclaw.yml`](./openclaw.yml) | Personal AI agent (sandboxed) | coonnest-main |
-| [`crafty.yml`](./crafty.yml) | Minecraft server manager | coonnest-main |
-| [`monitoring-stack.yml`](./monitoring-stack.yml) | Uptime Kuma + Dozzle + Scrutiny | coonnest-main |
-| [`homarr.yml`](./homarr.yml) | Dashboard (drag-and-drop, 40+ integrations) | coonnest-main |
-| [`open-webui.yml`](./open-webui.yml) | Ollama chat UI (simple) | coonnest-ai-1 |
-| [`librechat.yml`](./librechat.yml) | Ollama chat UI (power: tools, multi-provider) | coonnest-ai-1 |
-| [`comfyui.yml`](./comfyui.yml) | Image generation | coonnest-ai-1 |
-| [`whisper-kokoro.yml`](./whisper-kokoro.yml) | STT + TTS | coonnest-ai-1 |
-| [`jupyter.yml`](./jupyter.yml) | Notebooks with GPU | coonnest-ai-1 |
+| [`vaultwarden.yml`](./vaultwarden.yml) | Password manager | raccoonnest-main |
+| [`paperless.yml`](./paperless.yml) | Document mgmt + OCR | raccoonnest-main |
+| [`forgejo.yml`](./forgejo.yml) | Git + container registry | raccoonnest-main |
+| [`calcom.yml`](./calcom.yml) | Calendar booking | raccoonnest-main |
+| [`rotki.yml`](./rotki.yml) | Crypto tracking (read-only) | raccoonnest-main |
+| [`openclaw.yml`](./openclaw.yml) | Personal AI agent (sandboxed) | raccoonnest-main |
+| [`crafty.yml`](./crafty.yml) | Minecraft server manager | raccoonnest-main |
+| [`monitoring-stack.yml`](./monitoring-stack.yml) | Uptime Kuma + Dozzle + Scrutiny | raccoonnest-main |
+| [`homarr.yml`](./homarr.yml) | Dashboard (drag-and-drop, 40+ integrations) | raccoonnest-main |
+| [`open-webui.yml`](./open-webui.yml) | Ollama chat UI (simple) | raccoonnest-ai-1 |
+| [`librechat.yml`](./librechat.yml) | Ollama chat UI (power: tools, multi-provider) | raccoonnest-ai-1 |
+| [`comfyui.yml`](./comfyui.yml) | Image generation | raccoonnest-ai-1 |
+| [`whisper-kokoro.yml`](./whisper-kokoro.yml) | STT + TTS | raccoonnest-ai-1 |
+| [`jupyter.yml`](./jupyter.yml) | Notebooks with GPU | raccoonnest-ai-1 |
 
 ## Not included (use Coolify's built-in templates)
 
@@ -50,7 +50,7 @@ Some services are better deployed through Coolify's one-click template because t
 
 ## Ollama
 
-Ollama installs bare-metal on `coonnest-ai-1`, NOT as a container, per `full-setup-ai.md`. This lets it access GPU directly without NVIDIA Container Toolkit acrobatics. Only the *consumers* of Ollama (Open WebUI, ComfyUI, etc.) are containers.
+Ollama installs bare-metal on `raccoonnest-ai-1`, NOT as a container, per `full-setup-ai.md`. This lets it access GPU directly without NVIDIA Container Toolkit acrobatics. Only the *consumers* of Ollama (Open WebUI, ComfyUI, etc.) are containers.
 
 ## Secrets placeholders
 
@@ -74,7 +74,7 @@ All these live in Vaultwarden as the primary source of truth. See [`plan/50-cred
 
 ## Updates
 
-- **Auto-updates:** templates have `com.centurylinklabs.watchtower.enable=true` labels where safe. Watchtower runs on `coonnest-main` and pulls new image digests for labeled containers.
+- **Auto-updates:** templates have `com.centurylinklabs.watchtower.enable=true` labels where safe. Watchtower runs on `raccoonnest-main` and pulls new image digests for labeled containers.
 - **Major version bumps:** handled manually per the relevant runbook.
 
 ## Related
