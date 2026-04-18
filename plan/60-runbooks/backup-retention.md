@@ -27,7 +27,7 @@ financial     30          30           OK
 minecraft     9           9            OK
 app-data      14          14           OK
 
-=== B2 repo b2:tim-coonnest-backup:/restic ===
+=== B2 repo b2:tim-raccoonnest-backup:/restic ===
 (same format)
 
 === Repo size ===
@@ -52,14 +52,14 @@ restic -r /mnt/backup/restic snapshots --json \
   | jq -r '.[].tags[]' | sort | uniq -c | sort -rn
 
 # Same for B2:
-restic -r b2:tim-coonnest-backup:/restic snapshots --json \
+restic -r b2:tim-raccoonnest-backup:/restic snapshots --json \
   | jq -r '.[].tags[]' | sort | uniq -c | sort -rn
 
 # Repo size, local:
 restic -r /mnt/backup/restic stats --mode raw-data
 
 # Repo size, B2:
-restic -r b2:tim-coonnest-backup:/restic stats --mode raw-data
+restic -r b2:tim-raccoonnest-backup:/restic stats --mode raw-data
 
 # Disk free on backup drive:
 df -h /mnt/backup
@@ -112,13 +112,13 @@ sudo /root/scripts/backup-status.sh
 
 If snapshot counts are above policy max → prune isn't running. Check:
 - Cron entry exists: `sudo crontab -l | grep backup.sh`
-- Last successful run: `tail -100 /var/log/coonnest-backup.log`
+- Last successful run: `tail -100 /var/log/raccoonnest-backup.log`
 - Look for errors around `forget --prune` lines
 
 Common cause: a previous failed backup left a lock on the repo. Unlock:
 ```bash
 restic -r /mnt/backup/restic unlock
-restic -r b2:tim-coonnest-backup:/restic unlock
+restic -r b2:tim-raccoonnest-backup:/restic unlock
 ```
 
 Then re-run `backup.sh` manually:
@@ -177,30 +177,30 @@ This buys time. Then investigate the root cause.
 If you intentionally change the retention numbers (in `backup.sh` AND `backups-setup.md` AND `00-architecture.md` — all three must stay in sync):
 
 1. Update all three places, commit
-2. Pull on coonnest-main: `cd ~/runbook && git pull`
+2. Pull on raccoonnest-main: `cd ~/runbook && git pull`
 3. Re-deploy script: `sudo cp ~/runbook/scripts/backup.sh /root/scripts/backup.sh`
 4. Run manually once to apply new policy: `sudo /root/scripts/backup.sh`
 5. Verify with `backup-status.sh` — counts should now match new policy
 
 ## Verifying retention after a Recovery USB rebuild of a box
 
-After rehydrating `coonnest-main` from a Recovery USB, the **B2 repository is unchanged** — it still has all snapshots from before the loss. The local repo is reinitialized from scratch.
+After rehydrating `raccoonnest-main` from a Recovery USB, the **B2 repository is unchanged** — it still has all snapshots from before the loss. The local repo is reinitialized from scratch.
 
 To check B2 retention is intact:
 ```bash
 source /root/.restic-env
-restic -r b2:tim-coonnest-backup:/restic snapshots | tail -50
+restic -r b2:tim-raccoonnest-backup:/restic snapshots | tail -50
 ```
 
 Should show snapshots back to as far as your policy keeps. Local repo will only have whatever has been backed up since the rebuild.
 
 ## What about Coolify's own S3 backup?
 
-Coolify writes its own backup to a different B2 prefix: `b2:tim-coonnest-backup:/coolify/`. Retention there is set in Coolify's UI — Settings → Backup → Retention. Default is 7 days, which is fine; we have separate restic coverage of `/mnt/data/coolify` for longer history.
+Coolify writes its own backup to a different B2 prefix: `b2:tim-raccoonnest-backup:/coolify/`. Retention there is set in Coolify's UI — Settings → Backup → Retention. Default is 7 days, which is fine; we have separate restic coverage of `/mnt/data/coolify` for longer history.
 
 To check Coolify's B2 prefix:
 ```bash
-b2 ls --recursive tim-coonnest-backup coolify/
+b2 ls --recursive tim-raccoonnest-backup coolify/
 ```
 
 (Requires `b2` CLI: `pip install b2`. Optional — Coolify UI shows the same info.)

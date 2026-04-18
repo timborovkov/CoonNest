@@ -12,7 +12,7 @@ Want:
 
 ## Decision
 
-**Forgejo** (community fork of Gitea). Self-hosted on `coonnest-main`, accessible at `git.<your-domain>` via Cloudflare Tunnel.
+**Forgejo** (community fork of Gitea). Self-hosted on `raccoonnest-main`, accessible at `git.<your-domain>` via Cloudflare Tunnel.
 
 - Git over HTTPS (CF Access for UI) and SSH on port 2222 (router forward)
 - Container registry endpoint: `git.<your-domain>` (same domain)

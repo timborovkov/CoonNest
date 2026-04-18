@@ -44,8 +44,8 @@ services:
       # Primary backend
       OPENAI_API_KEY: "${OPENAI_API_KEY}"
 
-      # Fallback: local Ollama on coonnest-ai-1 (not containerized — reach via tailnet)
-      OLLAMA_BASE_URL: "http://coonnest-ai-1:11434"
+      # Fallback: local Ollama on raccoonnest-ai-1 (not containerized — reach via tailnet)
+      OLLAMA_BASE_URL: "http://raccoonnest-ai-1:11434"
 
       # Gateway auth
       GATEWAY_TOKEN: "${OPENCLAW_GATEWAY_TOKEN}"

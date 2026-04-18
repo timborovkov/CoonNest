@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-04-18
 
-Single reference for how CoonNest is networked. Router, DHCP, ports, Tailscale. Update this file whenever the topology changes.
+Single reference for how RaccoonNest is networked. Router, DHCP, ports, Tailscale. Update this file whenever the topology changes.
 
 ## Topology
 
@@ -22,7 +22,7 @@ Single reference for how CoonNest is networked. Router, DHCP, ports, Tailscale. 
                              │
                 ┌────────────┼─────────────┬──────────────┐
                 │            │             │              │
-          coonnest-main  ai-1         agent?         laptop/phone
+          raccoonnest-main  ai-1         agent?         laptop/phone
           192.168.1.50  192.168.1.51  192.168.1.52   (DHCP, roams)
              │            │             │
              └── tailnet "${TAILNET}.ts.net" ──┘
@@ -36,7 +36,7 @@ Single reference for how CoonNest is networked. Router, DHCP, ports, Tailscale. 
 
 - **ISP:** business-grade plan with static public IPv4 (see [ADR 003](./70-decisions/003-business-internet-and-static-ip.md))
 - **Plan:** 1 Gbps fibre target, no data caps
-- **Static IP:** recorded in `coonnest-config.json` (gitignored)
+- **Static IP:** recorded in `raccoonnest-config.json` (gitignored)
 - **Router:** ISP-provided OR bring-your-own in bridge mode (document the actual choice here once decided)
 
 > **In my implementation.** Telia Business Internet at 1 Gbps, static IP included, billed to an Estonian OÜ at my home address in Tallinn.
@@ -46,7 +46,7 @@ Single reference for how CoonNest is networked. Router, DHCP, ports, Tailscale. 
 - DNS A records for direct-TCP services (Minecraft, Forgejo SSH port forwards)
 - Whitelisting at client systems (Azure, AWS, DBs)
 - Failover path if Cloudflare Tunnel has issues
-- Resilience: CoonNest reachable even if Tailscale control plane is down
+- Resilience: RaccoonNest reachable even if Tailscale control plane is down
 
 ## Router configuration
 
@@ -54,13 +54,13 @@ Single reference for how CoonNest is networked. Router, DHCP, ports, Tailscale. 
 
 | Hostname | MAC (current) | IP | Notes |
 |---|---|---|---|
-| `coonnest-main` | `${MAC}` | `192.168.1.50` | Main server |
-| `coonnest-ai-1` | `${MAC}` | `192.168.1.51` | AI server |
-| `coonnest-agent` | `${MAC}` | `192.168.1.52` | Optional OpenClaw box |
+| `raccoonnest-main` | `${MAC}` | `192.168.1.50` | Main server |
+| `raccoonnest-ai-1` | `${MAC}` | `192.168.1.51` | AI server |
+| `raccoonnest-agent` | `${MAC}` | `192.168.1.52` | Optional OpenClaw box |
 | Smart plug A (main) | `${MAC}` | `192.168.1.60` | Shelly Plug S |
 | Smart plug B (ai-1) | `${MAC}` | `192.168.1.61` | Shelly Plug S |
 
-MACs update on hardware replacement. Don't commit real MACs to the public repo — keep in private `coonnest-config.json`.
+MACs update on hardware replacement. Don't commit real MACs to the public repo — keep in private `raccoonnest-config.json`.
 
 ### Port forwards (external → internal)
 
@@ -79,7 +79,7 @@ Separate SSID for guests if possible. Boxes ethernet-only; no Wi-Fi on servers.
 
 ## Tailscale (tailnet)
 
-- **Tailnet:** `${TAILNET}.ts.net` — see `coonnest-config.json`
+- **Tailnet:** `${TAILNET}.ts.net` — see `raccoonnest-config.json`
 - **MagicDNS:** enabled
 - **HTTPS certificates:** enabled — lets `*.<tailnet>.ts.net` get real TLS certs
 - **Auth:** Google OAuth (or GitHub — stick with whichever you picked)
@@ -89,9 +89,9 @@ Separate SSID for guests if possible. Boxes ethernet-only; no Wi-Fi on servers.
 
 | Node | Device | Purpose | OS |
 |---|---|---|---|
-| `coonnest-main` | Mini PC at home | Infrastructure | Ubuntu 24.04 |
-| `coonnest-ai-1` | GPU desktop at home | AI compute | Ubuntu 24.04 |
-| `coonnest-agent` | (optional third box) | OpenClaw isolation | Ubuntu 24.04 |
+| `raccoonnest-main` | Mini PC at home | Infrastructure | Ubuntu 24.04 |
+| `raccoonnest-ai-1` | GPU desktop at home | AI compute | Ubuntu 24.04 |
+| `raccoonnest-agent` | (optional third box) | OpenClaw isolation | Ubuntu 24.04 |
 | `laptop` | Your laptop | Client, SSH origin | macOS/Linux |
 | `phone` | Your phone | Immich, Syncthing client, SSH origin | iOS/Android |
 
@@ -114,9 +114,9 @@ See runbook: [`60-runbooks/cloudflare-setup.md`](./60-runbooks/cloudflare-setup.
 
 ### Tunnel
 
-- **Name:** `coonnest-main`
-- **Connector:** `cloudflared` systemd service on `coonnest-main`
-- **Public hostnames:** managed via Cloudflare Zero Trust UI; each mapped to `localhost:<port>` on `coonnest-main` OR to `http://coonnest-ai-1:<port>` via tailnet
+- **Name:** `raccoonnest-main`
+- **Connector:** `cloudflared` systemd service on `raccoonnest-main`
+- **Public hostnames:** managed via Cloudflare Zero Trust UI; each mapped to `localhost:<port>` on `raccoonnest-main` OR to `http://raccoonnest-ai-1:<port>` via tailnet
 
 ### Email Routing
 
@@ -143,8 +143,8 @@ Per-subdomain, see [`60-runbooks/cloudflare-setup.md`](./60-runbooks/cloudflare-
 All boxes default deny incoming. Allowed:
 - SSH (port 22) — scoped to key auth, fail2ban watching
 - Anything on interface `tailscale0` (the tailnet)
-- Forgejo SSH (`coonnest-main:2222`)
-- Minecraft (`coonnest-main:25565` when toggled on)
+- Forgejo SSH (`raccoonnest-main:2222`)
+- Minecraft (`raccoonnest-main:25565` when toggled on)
 
 Nothing else reaches the hosts from the public internet — Cloudflare Tunnel presents no listening public port on origin hosts.
 
@@ -190,7 +190,7 @@ Here for reference. Real records live in Cloudflare's UI; use `dig` to verify.
 
 - **4G/5G USB dongle** + PAYG SIM in a drawer
 - Use case: primary ISP down for >1 hour
-- Plugs into `coonnest-main` USB, provides IP via `usb0`
+- Plugs into `raccoonnest-main` USB, provides IP via `usb0`
 - Manual activation; router config separate (ISP-side still tries to recover)
 - Domain traffic via Tailscale still works if Tailscale control plane reachable via 4G
 

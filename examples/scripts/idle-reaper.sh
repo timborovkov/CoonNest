@@ -7,15 +7,15 @@
 # Reads /root/scripts/idle-config.yml.
 # For each service, makes an HTTP check; if "idle" indicator hit and threshold passed, stops the service.
 #
-# State (last-active timestamp per service) cached at /var/lib/coonnest/idle-state/.
+# State (last-active timestamp per service) cached at /var/lib/raccoonnest/idle-state/.
 #
 # This is best-effort. Worst case: service stays running an extra hour.
 
 set -euo pipefail
 
 CONFIG="/root/scripts/idle-config.yml"
-STATE_DIR="/var/lib/coonnest/idle-state"
-LOG="/var/log/coonnest-reaper.log"
+STATE_DIR="/var/lib/raccoonnest/idle-state"
+LOG="/var/log/raccoonnest-reaper.log"
 
 mkdir -p "$STATE_DIR"
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 #
-# generate-banner.sh — Regenerate the CoonNest figlet title.
-# Previews several fonts, writes the chosen one to ascii/coonnest-title.txt.
+# generate-banner.sh — Regenerate the RaccoonNest figlet title.
+# Previews several fonts, writes the chosen one to ascii/raccoonnest-title.txt.
 
 set -euo pipefail
 
@@ -17,19 +17,19 @@ echo "=== Available title renderings ==="
 for font in "${FONTS[@]}"; do
     echo
     echo "--- font: $font ---"
-    figlet -f "$font" "CoonNest"
+    figlet -f "$font" "RaccoonNest"
 done
 echo
 echo "=== Default choice: slant ==="
-figlet -f slant "CoonNest"
+figlet -f slant "RaccoonNest"
 
 echo
-read -rp "Write which font's output to ascii/coonnest-title.txt? [default: slant]: " CHOICE
+read -rp "Write which font's output to ascii/raccoonnest-title.txt? [default: slant]: " CHOICE
 CHOICE="${CHOICE:-slant}"
 
 # Script lives at examples/scripts/, ascii/ is at the repo root.
 ASCII_DIR="$(dirname "$(readlink -f "$0")")/../../ascii"
 mkdir -p "$ASCII_DIR"
 
-figlet -f "$CHOICE" "CoonNest" > "$ASCII_DIR/coonnest-title.txt"
-echo "Wrote $ASCII_DIR/coonnest-title.txt (font: $CHOICE)"
+figlet -f "$CHOICE" "RaccoonNest" > "$ASCII_DIR/raccoonnest-title.txt"
+echo "Wrote $ASCII_DIR/raccoonnest-title.txt (font: $CHOICE)"

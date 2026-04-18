@@ -14,7 +14,7 @@
 
 Coolify → New → One-click templates → **Forgejo** (or Gitea template, same codebase fork).
 - Project: `dev-infrastructure`
-- Destination: `coonnest-main`
+- Destination: `raccoonnest-main`
 - Domain: `git.<primary-domain>`
 - Ports:
   - HTTP: container 3000 → host **7000**
@@ -30,7 +30,7 @@ Coolify provisions Postgres.
 ## Step 3: Environment
 
 ```
-APP_NAME=CoonNest Forgejo
+APP_NAME=RaccoonNest Forgejo
 RUN_MODE=prod
 DOMAIN=git.<primary-domain>
 SSH_DOMAIN=git.<primary-domain>
@@ -78,9 +78,9 @@ Option B is simpler. Start with that.
 
 Forgejo SSH listens inside container on 22, mapped to host 2222.
 
-Router: forward **TCP port 2222** from public IP → `coonnest-main:2222`. Keep the existing SSH on port 22 for your direct access.
+Router: forward **TCP port 2222** from public IP → `raccoonnest-main:2222`. Keep the existing SSH on port 22 for your direct access.
 
-UFW on `coonnest-main`:
+UFW on `raccoonnest-main`:
 ```bash
 sudo ufw allow 2222/tcp
 ```
@@ -171,7 +171,7 @@ For redundancy: set up Forgejo to auto-mirror GitHub repos you care about.
 - Forgejo pulls from GitHub daily, you can clone/push from either
 
 Do this for:
-- `github.com/timborovkov/CoonNest` (this repo)
+- `github.com/timborovkov/raccoon-nest` (this repo)
 - Your personal site repo
 - Any important client repos
 

@@ -45,7 +45,7 @@ Log in, change password, save to Vaultwarden.
 
 In Crafty UI:
 1. Servers → Create New → Minecraft Java
-2. Server name: `coonnest-mc`
+2. Server name: `raccoonnest-mc`
 3. Type: **Forge** (for mods) or **Paper** (vanilla-ish, plugins)
 4. Minecraft version: latest stable (or the version your friends play)
 5. RAM: 4-8 GB (scale based on modpack)
@@ -67,10 +67,10 @@ For a managed modpack: download the server pack `.zip` from CurseForge/Modrinth,
 ## Step 4: Router port forwarding
 
 On your home router:
-- Forward **TCP port 25565** from external to `coonnest-main:25565`
-- If Crafty is on `coonnest-main`, this is straightforward
+- Forward **TCP port 25565** from external to `raccoonnest-main:25565`
+- If Crafty is on `raccoonnest-main`, this is straightforward
 
-On `coonnest-main`:
+On `raccoonnest-main`:
 ```bash
 sudo ufw allow 25565/tcp
 ```
@@ -138,9 +138,9 @@ The restic backup script includes `/mnt/data/minecraft` (or wherever Crafty stor
 
 If you want headroom for a big modpack:
 1. In Crafty: Stop server → Backup → Download
-2. On `coonnest-ai-1`: deploy Crafty there (as a separate instance)
+2. On `raccoonnest-ai-1`: deploy Crafty there (as a separate instance)
 3. Import the backup
-4. Update router port forward: 25565 → `coonnest-ai-1:25565`
+4. Update router port forward: 25565 → `raccoonnest-ai-1:25565`
 5. Update DNS if using box-specific subdomains
 
 Or: just keep both boxes potentially running Crafty, point router to whichever has the currently-active server.

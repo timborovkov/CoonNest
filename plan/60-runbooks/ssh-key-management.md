@@ -10,11 +10,11 @@ Master list lives in [`../50-credentials.md`](../50-credentials.md) under "SSH k
 
 | Device | Key file | Type | Authorized on |
 |---|---|---|---|
-| Laptop (primary) | `~/.ssh/id_ed25519` | ed25519 | coonnest-main, coonnest-ai-1, Forgejo, all client VPSs |
-| iPad / secondary device | `~/.ssh/id_ed25519` | ed25519 | coonnest-main, coonnest-ai-1, Forgejo |
+| Laptop (primary) | `~/.ssh/id_ed25519` | ed25519 | raccoonnest-main, raccoonnest-ai-1, Forgejo, all client VPSs |
+| iPad / secondary device | `~/.ssh/id_ed25519` | ed25519 | raccoonnest-main, raccoonnest-ai-1, Forgejo |
 | Phone | (Tailscale SSH — no user key) | — | (via Tailscale identity) |
-| `root@coonnest-main` | `/root/.ssh/id_ed25519` | ed25519 | coonnest-ai-1 (for nightly rsync from main) |
-| Coolify-managed | Coolify-internal | ed25519 | coonnest-ai-1 (for Coolify-orchestrated deploys) |
+| `root@raccoonnest-main` | `/root/.ssh/id_ed25519` | ed25519 | raccoonnest-ai-1 (for nightly rsync from main) |
+| Coolify-managed | Coolify-internal | ed25519 | raccoonnest-ai-1 (for Coolify-orchestrated deploys) |
 
 ## Generating a new key
 
@@ -44,7 +44,7 @@ chmod 600 ~/.ssh/authorized_keys
 
 Or shortcut:
 ```bash
-ssh-copy-id tim@coonnest-main
+ssh-copy-id tim@raccoonnest-main
 # Prompts for password (only works if you still have password auth — typically you don't)
 ```
 
@@ -66,15 +66,15 @@ Do this BEFORE wiping the old laptop:
 2. **Authorize new key on every box** old laptop reached:
    ```bash
    # From old laptop, while it still works:
-   for host in coonnest-main coonnest-ai-1; do
+   for host in raccoonnest-main raccoonnest-ai-1; do
        cat ~/new-laptop-key.pub | ssh tim@$host "cat >> ~/.ssh/authorized_keys"
    done
    ```
-3. **Test from new laptop:** `ssh tim@coonnest-main` works
+3. **Test from new laptop:** `ssh tim@raccoonnest-main` works
 4. **Remove old laptop's key everywhere:**
    ```bash
    # On each box:
-   ssh tim@coonnest-main
+   ssh tim@raccoonnest-main
    vim ~/.ssh/authorized_keys
    # Delete the line ending in "old-laptop-comment"
    ```
@@ -120,15 +120,15 @@ For convenience without putting keys on every system:
 
 ```bash
 # In ~/.ssh/config on laptop:
-Host coonnest-main
-    HostName coonnest-main
+Host raccoonnest-main
+    HostName raccoonnest-main
     User tim
     ForwardAgent yes
 ```
 
 ⚠️ **Don't** ForwardAgent to untrusted boxes — root on that box can use your laptop's keys.
 
-For CoonNest itself (boxes you control), it's safe.
+For RaccoonNest itself (boxes you control), it's safe.
 
 ## SSH config aliases
 
@@ -138,11 +138,11 @@ Save typing:
 # ~/.ssh/config
 
 Host main
-    HostName coonnest-main
+    HostName raccoonnest-main
     User tim
 
 Host ai
-    HostName coonnest-ai-1
+    HostName raccoonnest-ai-1
     User tim
 
 Host git
@@ -151,7 +151,7 @@ Host git
     Port 2222
 ```
 
-Then `ssh main` instead of `ssh tim@coonnest-main`.
+Then `ssh main` instead of `ssh tim@raccoonnest-main`.
 
 ## Tailscale SSH
 
@@ -185,5 +185,5 @@ In [`../50-credentials.md`](../50-credentials.md), under "SSH keys," for each ke
 ## Related
 
 - [`../50-credentials.md`](../50-credentials.md)
-- [`replace-coonnest-main.md`](./replace-coonnest-main.md)
+- [`replace-raccoonnest-main.md`](./replace-raccoonnest-main.md)
 - Tailscale SSH docs: [tailscale.com/kb/1193/tailscale-ssh](https://tailscale.com/kb/1193/tailscale-ssh)

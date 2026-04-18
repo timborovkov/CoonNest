@@ -3,18 +3,18 @@ version: "3.9"
 # Deploy via Coolify as a Docker Compose resource.
 # Or run directly: docker compose up -d
 #
-# Expects the ascii/ directory alongside, containing raccoon.txt and coonnest-title.txt.
-# When deploying per-box, set COONNEST_LOCATION and the container picks up hostname automatically.
+# Expects the ascii/ directory alongside, containing raccoon.txt and raccoonnest-title.txt.
+# When deploying per-box, set RACCOONNEST_LOCATION and the container picks up hostname automatically.
 
 services:
   status-page:
     build: .
-    container_name: coonnest-status
+    container_name: raccoonnest-status
     restart: unless-stopped
     environment:
-      - COONNEST_LOCATION=Your City, CC
-      - COONNEST_DATA_PATH=/mnt/data
-      - COONNEST_REPO_URL=https://github.com/timborovkov/CoonNest
+      - RACCOONNEST_LOCATION=Your City, CC
+      - RACCOONNEST_DATA_PATH=/mnt/data
+      - RACCOONNEST_REPO_URL=https://github.com/timborovkov/raccoon-nest
     volumes:
       # Status page reads /mnt/data for disk %
       - /mnt/data:/mnt/data:ro

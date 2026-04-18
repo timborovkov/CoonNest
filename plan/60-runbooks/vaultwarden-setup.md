@@ -14,7 +14,7 @@
 ## Step 1: Deploy via Coolify
 
 1. Coolify → New → Application → **One-click templates** → search "Vaultwarden"
-2. Deploy to: `coonnest-main`
+2. Deploy to: `raccoonnest-main`
 3. Domain: `vault.<primary-domain>` (Coolify auto-adds TLS via Cloudflare Tunnel)
 4. Port mapping: container port 80 → host port **8100** (per port registry)
 5. Volumes:
@@ -31,7 +31,7 @@
    SMTP_FROM=vault@<primary-domain>
    SMTP_USERNAME=resend
    SMTP_PASSWORD=<your Resend API key>
-   SMTP_FROM_NAME=CoonNest Vault
+   SMTP_FROM_NAME=RaccoonNest Vault
    PUSH_ENABLED=true
    PUSH_INSTALLATION_ID=<from bitwarden.com/host>
    PUSH_INSTALLATION_KEY=<from bitwarden.com/host>
@@ -45,7 +45,7 @@ Save `ADMIN_TOKEN` in Vaultwarden itself later (chicken-and-egg: store on paper 
 
 ## Step 2: Cloudflare Tunnel hostname
 
-In Cloudflare → Zero Trust → Networks → Tunnels → `coonnest-main` → Public Hostname:
+In Cloudflare → Zero Trust → Networks → Tunnels → `raccoonnest-main` → Public Hostname:
 - Subdomain: `vault`
 - Domain: `<primary-domain>`
 - Type: HTTP

@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-04-18
 
-How to grant trusted others access to specific things on CoonNest, and how to revoke cleanly.
+How to grant trusted others access to specific things on RaccoonNest, and how to revoke cleanly.
 
 **Default posture: no guest access.** Grant only what's specifically needed, scope to specific resources, time-limit where possible.
 
@@ -25,7 +25,7 @@ Maintain `plan/50-credentials.md` with a "Guest Access" section:
 |---|---|---|---|---|
 | Alice (alice@...) | Shared Immich album "Wedding 2026" | 2026-03-15 | 2026-06-15 | Family photos |
 | Bob (bob@acme.com) | Forgejo repo acme-project (read-only deploy key) | 2026-04-01 | indefinite | CI/CD pulls |
-| Carol (...) | SSH user on coonnest-main | 2026-02-10 | 2026-05-10 | Helping debug |
+| Carol (...) | SSH user on raccoonnest-main | 2026-02-10 | 2026-05-10 | Helping debug |
 ```
 
 Review this table monthly. Remove stale entries.
@@ -64,7 +64,7 @@ If a relationship ends badly, or keys leak:
 ### Grant
 
 ```bash
-# On coonnest-main (as you):
+# On raccoonnest-main (as you):
 sudo adduser --disabled-password guest-alice
 sudo -u guest-alice mkdir -p /home/guest-alice/.ssh
 sudo -u guest-alice chmod 700 /home/guest-alice/.ssh
@@ -91,7 +91,7 @@ Match User guest-alice
 sudo systemctl reload sshd
 ```
 
-Tell Alice the username, hostname (`coonnest-main`), and that she'll need Tailscale to reach it.
+Tell Alice the username, hostname (`raccoonnest-main`), and that she'll need Tailscale to reach it.
 
 ### Revoke
 

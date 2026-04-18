@@ -5,17 +5,17 @@
 
 ## Purpose
 
-Uptime Kuma monitors not just CoonNest but anything HTTP-reachable: client production sites, client APIs, your other personal projects. Group them, give clients their own public status page.
+Uptime Kuma monitors not just RaccoonNest but anything HTTP-reachable: client production sites, client APIs, your other personal projects. Group them, give clients their own public status page.
 
 ## Structure
 
 ### Status Groups in Uptime Kuma
 
 In the UI → Tags or Groups:
-- `CoonNest` — your own infra (already set up)
+- `RaccoonNest` — your own infra (already set up)
 - `Client: Acme Corp` — one per client
 - `Client: Beta Inc`
-- `Personal` — your other projects not on CoonNest
+- `Personal` — your other projects not on RaccoonNest
 - `Third-party` — services you depend on (Cloudflare, B2, Tailscale control plane)
 
 Assign every monitor to a group.
@@ -49,7 +49,7 @@ Uptime Kuma → Status Pages → **Add Status Page**:
 - Theme: light
 - **Monitors to show:** select only the Acme Corp tag
 - Public: yes
-- URL: `https://uptime.coonnest-main.<tailnet>/status/acme-corp`
+- URL: `https://uptime.raccoonnest-main.<tailnet>/status/acme-corp`
 
 For a more professional URL: CNAME `status-acme.<primary-domain>` → the uptime hostname, though this isn't trivial over Tailscale. Simpler: share the public URL directly.
 
@@ -88,7 +88,7 @@ When an engagement ends:
 
 ## Personal project monitoring
 
-Same pattern for your own non-CoonNest projects:
+Same pattern for your own non-RaccoonNest projects:
 - Tag: `Personal`
 - Monitors for each project's live URL, staging URL, API endpoints
 - Status page `https://status.<primary-domain>` (public) showing your projects

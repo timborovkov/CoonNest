@@ -21,18 +21,18 @@ cd ~/runbook
 git pull
 
 # Confirm you have current:
-cat coonnest-config.json  # exists (gitignored real version)
-# secrets.env should be on coonnest-main at a known location — scp it to laptop
+cat raccoonnest-config.json  # exists (gitignored real version)
+# secrets.env should be on raccoonnest-main at a known location — scp it to laptop
 ```
 
 ### 2. Prep a fresh bootstrap directory
 
 ```bash
-mkdir -p /tmp/coonnest-bootstrap-refresh
-cd /tmp/coonnest-bootstrap-refresh
+mkdir -p /tmp/raccoonnest-bootstrap-refresh
+cd /tmp/raccoonnest-bootstrap-refresh
 
 # Fresh repo snapshot
-tar --exclude='.git' -czf coonnest-snapshot.tar.gz -C ~/runbook .
+tar --exclude='.git' -czf raccoonnest-snapshot.tar.gz -C ~/runbook .
 
 # Re-render critical PDFs
 for doc in plan/00-architecture.md plan/60-runbooks/full-setup-main.md plan/60-runbooks/full-setup-ai.md plan/60-runbooks/restore-from-backup.md plan/60-runbooks/cloudflare-setup.md plan/60-runbooks/backups-setup.md plan/60-runbooks/recovery-usb-use.md; do
@@ -52,15 +52,15 @@ cp ~/runbook/RECOVERY-USB-README.txt README.txt  # or rewrite inline
 ```bash
 AGE_PUB=$(cat ~/age-public-key.txt)
 
-# Copy fresh config from coonnest-main:
-scp tim@coonnest-main:/home/tim/runbook/coonnest-config.json ./
-scp tim@coonnest-main:/root/secrets.env ./
+# Copy fresh config from raccoonnest-main:
+scp tim@raccoonnest-main:/home/tim/runbook/raccoonnest-config.json ./
+scp tim@raccoonnest-main:/root/secrets.env ./
 
-age -r "$AGE_PUB" -o coonnest-config.json.age coonnest-config.json
+age -r "$AGE_PUB" -o raccoonnest-config.json.age raccoonnest-config.json
 age -r "$AGE_PUB" -o secrets.env.age secrets.env
 
 # Securely delete plaintext
-shred -uvz coonnest-config.json secrets.env
+shred -uvz raccoonnest-config.json secrets.env
 ```
 
 ### 4. Sync to both USBs
@@ -71,8 +71,8 @@ For each USB:
 sudo mount /dev/sdX3 /mnt/usb
 
 # Delete old bootstrap content, copy fresh
-sudo rm -rf /mnt/usb/coonnest-bootstrap
-sudo cp -r /tmp/coonnest-bootstrap-refresh /mnt/usb/coonnest-bootstrap
+sudo rm -rf /mnt/usb/raccoonnest-bootstrap
+sudo cp -r /tmp/raccoonnest-bootstrap-refresh /mnt/usb/raccoonnest-bootstrap
 sudo sync
 sudo umount /mnt/usb
 
@@ -82,8 +82,8 @@ sudo umount /mnt/usb
 ### 5. Clean up laptop
 
 ```bash
-shred -uvz /tmp/coonnest-bootstrap-refresh/coonnest-snapshot.tar.gz
-rm -rf /tmp/coonnest-bootstrap-refresh
+shred -uvz /tmp/raccoonnest-bootstrap-refresh/raccoonnest-snapshot.tar.gz
+rm -rf /tmp/raccoonnest-bootstrap-refresh
 ```
 
 Snapshot.tar.gz doesn't contain secrets but securely deleting everything is good hygiene.

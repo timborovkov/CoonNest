@@ -1,4 +1,4 @@
-# Forgejo — self-hosted Git + container registry on coonnest-main.
+# Forgejo — self-hosted Git + container registry on raccoonnest-main.
 # See runbook: plan/60-runbooks/forgejo-setup.md
 
 services:

@@ -12,7 +12,7 @@ OCR-searchable receipt bucket — drop in any PDF or image with a total on it an
 
 Coolify → New → One-click templates → **Paperless-ngx**.
 - Project: `personal-cloud`
-- Destination: `coonnest-main`
+- Destination: `raccoonnest-main`
 - Domain: `receipts.<primary-domain>` (Tunnel + CF Access)
 - Port: 8000 in container → **4010** on host
 
@@ -80,9 +80,9 @@ You want: scan receipt on phone → shows up in Paperless automatically.
 1. On phone: install any scan app (Adobe Scan, Microsoft Lens, built-in Notes on iOS) — save scans to a specific folder, e.g., `~/Documents/paperless-inbox` on the phone
 2. Install Syncthing on phone
 3. Create Syncthing folder on phone pointing at that scan-inbox folder
-4. Share it with `coonnest-main`
-5. On `coonnest-main`, accept the shared folder, path: `/mnt/data/paperless/consume`
-6. Folder type on phone: **Send Only**; on `coonnest-main`: **Receive Only**
+4. Share it with `raccoonnest-main`
+5. On `raccoonnest-main`, accept the shared folder, path: `/mnt/data/paperless/consume`
+6. Folder type on phone: **Send Only**; on `raccoonnest-main`: **Receive Only**
 7. Now phone scans → sync → drop into Paperless consume folder → OCR'd and ingested within ~1 minute
 
 ## Step 8: Email consumption (optional)

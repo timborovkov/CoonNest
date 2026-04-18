@@ -93,12 +93,12 @@ df -h /mnt/data   | awk 'NR==2 {printf "  /mnt/data:    %s free of %s (%s used)\
 echo
 
 echo "=== Last backup run ==="
-if [ -f /var/log/coonnest-backup.log ]; then
-    LAST=$(grep "Backup OK" /var/log/coonnest-backup.log | tail -1)
+if [ -f /var/log/raccoonnest-backup.log ]; then
+    LAST=$(grep "Backup OK" /var/log/raccoonnest-backup.log | tail -1)
     if [ -n "$LAST" ]; then
         echo "  $LAST"
     else
-        echo "  No successful backup found in log — check /var/log/coonnest-backup.log"
+        echo "  No successful backup found in log — check /var/log/raccoonnest-backup.log"
         OVERALL_OK=1
     fi
 else

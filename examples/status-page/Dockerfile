@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY main.py .
 COPY ascii /app/ascii
 
-ENV COONNEST_ASCII_DIR=/app/ascii
+ENV RACCOONNEST_ASCII_DIR=/app/ascii
 EXPOSE 3050
 
 # Use uvicorn directly (no reload in prod)

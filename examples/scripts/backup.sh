@@ -1,10 +1,10 @@
 #!/bin/bash
 #
-# backup.sh — CoonNest nightly backup.
+# backup.sh — RaccoonNest nightly backup.
 #
 # What it does:
 #   1. Postgres dumps from all Coolify-managed DB containers
-#   2. rsync important data from coonnest-ai-1 over tailnet (if alive)
+#   2. rsync important data from raccoonnest-ai-1 over tailnet (if alive)
 #   3. restic backup to /mnt/backup/restic (local) with per-tag retention
 #   4. restic backup to Backblaze B2 (same tagging, slightly reduced retention)
 #   5. Apply forget --prune to keep storage stable
@@ -17,12 +17,12 @@
 set -euo pipefail
 source /root/.restic-env
 
-LOG="/var/log/coonnest-backup.log"
+LOG="/var/log/raccoonnest-backup.log"
 NTFY_URL="https://ntfy.sh/$(cat /root/.ntfy-topic)"
 
 log()   { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$LOG"; }
 notify_fail() {
-    curl -s -d "COONNEST BACKUP FAILED: $1 — see $LOG" "$NTFY_URL" || true
+    curl -s -d "RACCOONNEST BACKUP FAILED: $1 — see $LOG" "$NTFY_URL" || true
     exit 1
 }
 trap 'notify_fail "line $LINENO"' ERR
@@ -50,19 +50,19 @@ for container in $(docker ps --filter "ancestor=postgres" --format "{{.Names}}" 
     fi
 done
 
-# --- 2. rsync from coonnest-ai-1 if alive ---
+# --- 2. rsync from raccoonnest-ai-1 if alive ---
 
-if ping -c1 -W3 coonnest-ai-1 > /dev/null 2>&1; then
-    log "    rsync from coonnest-ai-1..."
+if ping -c1 -W3 raccoonnest-ai-1 > /dev/null 2>&1; then
+    log "    rsync from raccoonnest-ai-1..."
     for path in notebooks lora-outputs training-data; do
         mkdir -p "/mnt/data/ai-mirror/$path"
         rsync -az --delete --timeout=300 \
-            "coonnest-ai-1:/mnt/data/$path/" "/mnt/data/ai-mirror/$path/" 2>>"$LOG" || \
+            "raccoonnest-ai-1:/mnt/data/$path/" "/mnt/data/ai-mirror/$path/" 2>>"$LOG" || \
             log "    WARN: rsync $path failed"
     done
     log "    rsync complete"
 else
-    log "    coonnest-ai-1 unreachable, skipping ai-mirror"
+    log "    raccoonnest-ai-1 unreachable, skipping ai-mirror"
 fi
 
 # --- 3. Local restic backup, tagged ---
@@ -156,4 +156,4 @@ log "    - /mnt/backup: $(df -h /mnt/backup | awk 'NR==2 {print $3 " used / " $2
 # --- 7. Done ---
 
 log "==================== Backup OK ===================="
-curl -s -d "CoonNest backup OK $(date '+%Y-%m-%d %H:%M')" "$NTFY_URL" > /dev/null || true
+curl -s -d "RaccoonNest backup OK $(date '+%Y-%m-%d %H:%M')" "$NTFY_URL" > /dev/null || true

@@ -61,7 +61,7 @@ A new service is deployed when you've done ALL of these. Skip any and you'll reg
 # <service>
 
 **Deployed:** 2026-XX-XX
-**Box:** coonnest-main
+**Box:** raccoonnest-main
 **Port:** 4020 (host) → 8080 (container)
 **Subdomain:** example.<primary-domain>
 **Access:** Cloudflare Access (<your-inbox>)

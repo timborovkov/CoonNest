@@ -4,7 +4,7 @@ Canonical BIOS configuration for both box classes. Apply during first boot, befo
 
 Different vendors use different menus. These settings are Lenovo ThinkCentre / Dell OptiPlex / HP EliteDesk compatible with minor wording differences.
 
-## All CoonNest boxes (shared settings)
+## All RaccoonNest boxes (shared settings)
 
 ### Power Management
 
@@ -37,11 +37,11 @@ Different vendors use different menus. These settings are Lenovo ThinkCentre / D
 - **Onboard Wi-Fi / Bluetooth: Disabled** on main and AI boxes (ethernet-only policy)
 - **Unused USB ports: Leave enabled** (we use USB for backup drive, installer, Recovery USB)
 
-## `coonnest-main` specific
+## `raccoonnest-main` specific
 
 No additional overrides. Standard settings above.
 
-## `coonnest-ai-1` specific
+## `raccoonnest-ai-1` specific
 
 ### Secure Boot exception
 
@@ -65,8 +65,8 @@ NVIDIA's proprietary kernel module isn't signed with a key Ubuntu's Secure Boot 
 
 After applying, update the hardware doc with a checklist:
 
-- [`plan/10-hardware/coonnest-main.md`](../10-hardware/coonnest-main.md) — "BIOS settings confirmed" section
-- [`plan/10-hardware/coonnest-ai-1.md`](../10-hardware/coonnest-ai-1.md) — same
+- [`plan/10-hardware/raccoonnest-main.md`](../10-hardware/raccoonnest-main.md) — "BIOS settings confirmed" section
+- [`plan/10-hardware/raccoonnest-ai-1.md`](../10-hardware/raccoonnest-ai-1.md) — same
 
 Take a phone photo of the BIOS version screen. BIOS versions matter when troubleshooting odd behavior later.
 

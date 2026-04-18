@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-04-18
 
-Single source of truth for ports in use across CoonNest. Grep this file before picking a port for a new service.
+Single source of truth for ports in use across RaccoonNest. Grep this file before picking a port for a new service.
 
 ## Port range allocation
 
@@ -24,42 +24,42 @@ Single source of truth for ports in use across CoonNest. Grep this file before p
 
 ## Registered ports
 
-### On `coonnest-main`
+### On `raccoonnest-main`
 
 | Port | Service | Subdomain | Access | P-tier |
 |---|---|---|---|---|
 | 22 | system SSH | — | key auth, LAN + tailnet | P1 |
 | 2222 | Forgejo SSH | `git.<primary-domain>:2222` | key auth | P1 |
-| 2283 | Immich | `photos.coonnest-main.<tailnet>` | tailnet | P1 |
-| 3000 | Homepage | `home.coonnest-main.<tailnet>` | tailnet | P1 |
+| 2283 | Immich | `photos.raccoonnest-main.<tailnet>` | tailnet | P1 |
+| 3000 | Homepage | `home.raccoonnest-main.<tailnet>` | tailnet | P1 |
 | 3010 | Next.js personal site | `<primary-domain>` | public | P1 |
 | 3020 | Cal.com | `calendar-booking.<primary-domain>` | public + Cal auth | P1 |
 | 3030 | OpenClaw | `agent.<primary-domain>` | CF Access | P2.5 |
-| 3050 | Status page | `coonnest-main.<primary-domain>` | public | P1 |
+| 3050 | Status page | `raccoonnest-main.<primary-domain>` | public | P1 |
 | 4010 | Paperless-ngx | `receipts.<primary-domain>` | CF Access | P1 |
-| 4030 | Rotki | `rotki.coonnest-main.<tailnet>` | tailnet | P3 |
+| 4030 | Rotki | `rotki.raccoonnest-main.<tailnet>` | tailnet | P3 |
 | 7000 | Forgejo web | `git.<primary-domain>` | CF Access | P1 |
 | 8000 | Coolify | `coolify.<primary-domain>` | CF Access | P1 |
-| 8090 | Beszel | `metrics.coonnest-main.<tailnet>` | tailnet | P1 |
-| 8091 | Uptime Kuma | `uptime.coonnest-main.<tailnet>` | tailnet | P1 |
-| 8092 | Dozzle | `logs.coonnest-main.<tailnet>` | tailnet | P1 |
-| 8093 | Scrutiny | `disks.coonnest-main.<tailnet>` | tailnet | P1 |
+| 8090 | Beszel | `metrics.raccoonnest-main.<tailnet>` | tailnet | P1 |
+| 8091 | Uptime Kuma | `uptime.raccoonnest-main.<tailnet>` | tailnet | P1 |
+| 8092 | Dozzle | `logs.raccoonnest-main.<tailnet>` | tailnet | P1 |
+| 8093 | Scrutiny | `disks.raccoonnest-main.<tailnet>` | tailnet | P1 |
 | 8100 | Vaultwarden | `vault.<primary-domain>` | CF Access | P1 |
 | 8123 | Crafty Controller | `mc-admin.<primary-domain>` | CF Access | P3 |
-| 8384 | Syncthing UI | `files.coonnest-main.<tailnet>` | tailnet | P1 |
+| 8384 | Syncthing UI | `files.raccoonnest-main.<tailnet>` | tailnet | P1 |
 | 25565 | Minecraft | `mc.<primary-domain>` | TCP forward | P3 |
 
-### On `coonnest-ai-1`
+### On `raccoonnest-ai-1`
 
 | Port | Service | Subdomain | Access | P-tier |
 |---|---|---|---|---|
 | 22 | system SSH | — | key auth, tailnet | P2 |
 | 3001 | Open WebUI | `ollama-chat.<primary-domain>` | CF Access | P2 |
-| 3050 | Status page | `coonnest-ai-1.<primary-domain>` | public | P2 |
+| 3050 | Status page | `raccoonnest-ai-1.<primary-domain>` | public | P2 |
 | 8188 | ComfyUI | `comfyui.<primary-domain>` | CF Access | P2 |
-| 8880 | Kokoro TTS | `tts.coonnest-ai-1.<tailnet>` | tailnet | P2 |
+| 8880 | Kokoro TTS | `tts.raccoonnest-ai-1.<tailnet>` | tailnet | P2 |
 | 8888 | Jupyter | `jupyter.<primary-domain>` | CF Access + token | P2 |
-| 9000 | Whisper | `whisper.coonnest-ai-1.<tailnet>` | tailnet | P2 |
+| 9000 | Whisper | `whisper.raccoonnest-ai-1.<tailnet>` | tailnet | P2 |
 | 11434 | Ollama | `ollama-api.<primary-domain>` | CF Access service token | P2 |
 
 > **In my implementation.** `<primary-domain>` is `timb.dev`.

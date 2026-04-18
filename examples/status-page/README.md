@@ -1,13 +1,13 @@
-# CoonNest Status Page
+# RaccoonNest Status Page
 
 A small FastAPI app that serves a public status page for each box.
 
-- `coonnest-main.<primary-domain>` → this app running on `coonnest-main:3050`
-- `coonnest-ai-1.<primary-domain>` → this app running on `coonnest-ai-1:3050`
+- `raccoonnest-main.<primary-domain>` → this app running on `raccoonnest-main:3050`
+- `raccoonnest-ai-1.<primary-domain>` → this app running on `raccoonnest-ai-1:3050`
 
 ## What it shows
 
-- Raccoon ASCII + CoonNest title
+- Raccoon ASCII + RaccoonNest title
 - Box hostname and location
 - Uptime, CPU%, RAM%, disk% for `/mnt/data`
 - Tailscale online indicator
@@ -25,24 +25,24 @@ A small FastAPI app that serves a public status page for each box.
 
 1. Coolify → New Resource → Docker Compose (or Dockerfile)
 2. Paste `docker-compose.yml` contents
-3. Set `COONNEST_LOCATION` env var if needed
+3. Set `RACCOONNEST_LOCATION` env var if needed
 4. Destination: the box you want status for (deploy one per box)
-5. Attach to Cloudflare Tunnel hostname `coonnest-<box>.<primary-domain>` → `http://localhost:3050`
+5. Attach to Cloudflare Tunnel hostname `raccoonnest-<box>.<primary-domain>` → `http://localhost:3050`
 
 ## Environment variables
 
 | Var | Default | Purpose |
 |---|---|---|
-| `COONNEST_LOCATION` | `your city, CC` | Displayed in UI |
-| `COONNEST_DATA_PATH` | `/mnt/data` | Disk % is reported for this mount |
-| `COONNEST_REPO_URL` | `https://github.com/timborovkov/CoonNest` | Footer link |
-| `COONNEST_ASCII_DIR` | `/app/ascii` | Where to find raccoon.txt + title.txt |
+| `RACCOONNEST_LOCATION` | `your city, CC` | Displayed in UI |
+| `RACCOONNEST_DATA_PATH` | `/mnt/data` | Disk % is reported for this mount |
+| `RACCOONNEST_REPO_URL` | `https://github.com/timborovkov/raccoon-nest` | Footer link |
+| `RACCOONNEST_ASCII_DIR` | `/app/ascii` | Where to find raccoon.txt + title.txt |
 
 ## Dev
 
 ```bash
 pip install -r requirements.txt
-export COONNEST_ASCII_DIR=../ascii
+export RACCOONNEST_ASCII_DIR=../ascii
 uvicorn main:app --reload --port 3050
 ```
 

@@ -1,15 +1,15 @@
 # Runbook: Backups Setup (restic + Backblaze B2)
 
 **Last updated:** 2026-04-18
-**Applies to:** Initial backup configuration on `coonnest-main`
+**Applies to:** Initial backup configuration on `raccoonnest-main`
 **Estimated time:** 45 minutes
-**Prerequisites:** `coonnest-main` operational, `/mnt/data` mounted, `/mnt/backup` mounted, services running (or at least directories created)
+**Prerequisites:** `raccoonnest-main` operational, `/mnt/data` mounted, `/mnt/backup` mounted, services running (or at least directories created)
 
 ## Overview
 
 Two layers in parallel:
-1. **restic** → `/mnt/backup/restic` (local USB) and `b2:tim-coonnest-backup:/restic` (B2)
-2. **Coolify's own S3 backups** → `b2:tim-coonnest-backup:/coolify/` — configured in Coolify settings
+1. **restic** → `/mnt/backup/restic` (local USB) and `b2:tim-raccoonnest-backup:/restic` (B2)
+2. **Coolify's own S3 backups** → `b2:tim-raccoonnest-backup:/coolify/` — configured in Coolify settings
 
 This runbook covers layer 1. Layer 2 is configured in [`coolify-setup.md`](./coolify-setup.md).
 
@@ -56,7 +56,7 @@ restic version
 ### 2.2 Create bucket
 
 1. B2 dashboard → Buckets → Create a Bucket
-2. Name: `tim-coonnest-backup` (globally unique — might need a variation)
+2. Name: `tim-raccoonnest-backup` (globally unique — might need a variation)
 3. Files in Bucket: **Private**
 4. Default Encryption: **Enable (SSE-B2)** — encryption at rest managed by Backblaze; restic also encrypts so this is belt-and-braces
 5. Object Lock: **Enable**, set to **Governance mode** with minimum retention 7 days. This prevents accidental deletion via restic bugs or credential compromise, while still letting you remove old snapshots legitimately.
@@ -64,8 +64,8 @@ restic version
 ### 2.3 Create application key
 
 1. B2 → App Keys → Add a New Application Key
-2. Name: `coonnest-main-restic`
-3. Bucket: select `tim-coonnest-backup` only (not "all buckets")
+2. Name: `raccoonnest-main-restic`
+3. Bucket: select `tim-raccoonnest-backup` only (not "all buckets")
 4. Type of Access: **Read and Write**
 5. File name prefix: empty
 6. Duration: blank (no expiry — rotate manually every 12 months)
@@ -113,7 +113,7 @@ sudo -E restic -r /mnt/backup/restic init
 # Outputs: "created restic repository ..." — note the restic version
 
 # B2 (needs env vars)
-sudo bash -c 'source /root/.restic-env && restic -r b2:tim-coonnest-backup:/restic init'
+sudo bash -c 'source /root/.restic-env && restic -r b2:tim-raccoonnest-backup:/restic init'
 # Outputs similar success message
 ```
 
@@ -127,11 +127,11 @@ echo "backup test $(date)" | sudo tee /mnt/data/backup-test.txt
 sudo -E restic -r /mnt/backup/restic backup /mnt/data/backup-test.txt
 
 # B2 backup
-sudo bash -c 'source /root/.restic-env && restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/backup-test.txt'
+sudo bash -c 'source /root/.restic-env && restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/backup-test.txt'
 
 # List snapshots
 sudo -E restic -r /mnt/backup/restic snapshots
-sudo bash -c 'source /root/.restic-env && restic -r b2:tim-coonnest-backup:/restic snapshots'
+sudo bash -c 'source /root/.restic-env && restic -r b2:tim-raccoonnest-backup:/restic snapshots'
 
 # Cleanup test file
 sudo rm /mnt/data/backup-test.txt
@@ -150,16 +150,16 @@ Paste:
 
 ```bash
 #!/bin/bash
-# CoonNest nightly backup — restic to local + B2, with per-tag retention.
+# RaccoonNest nightly backup — restic to local + B2, with per-tag retention.
 set -euo pipefail
 source /root/.restic-env
 
-LOG="/var/log/coonnest-backup.log"
+LOG="/var/log/raccoonnest-backup.log"
 NTFY="https://ntfy.sh/$(cat /root/.ntfy-topic)"
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$LOG"; }
 notify_fail() {
-    curl -s -d "COONNEST BACKUP FAILED: $1" "$NTFY" || true
+    curl -s -d "RACCOONNEST BACKUP FAILED: $1" "$NTFY" || true
     exit 1
 }
 trap 'notify_fail "line $LINENO"' ERR
@@ -175,14 +175,14 @@ for container in $(docker ps --filter "ancestor=postgres" --format "{{.Names}}" 
         log "Warn: dump of $container failed"
 done
 
-# 2. Pull coonnest-ai-1 important data over tailnet (if AI-1 online)
-if ping -c1 -W3 coonnest-ai-1 > /dev/null 2>&1; then
-    log "rsync from coonnest-ai-1"
-    rsync -avz --delete coonnest-ai-1:/mnt/data/notebooks/     /mnt/data/ai-mirror/notebooks/     2>/dev/null || true
-    rsync -avz --delete coonnest-ai-1:/mnt/data/lora-outputs/  /mnt/data/ai-mirror/lora-outputs/  2>/dev/null || true
-    rsync -avz --delete coonnest-ai-1:/mnt/data/training-data/ /mnt/data/ai-mirror/training-data/ 2>/dev/null || true
+# 2. Pull raccoonnest-ai-1 important data over tailnet (if AI-1 online)
+if ping -c1 -W3 raccoonnest-ai-1 > /dev/null 2>&1; then
+    log "rsync from raccoonnest-ai-1"
+    rsync -avz --delete raccoonnest-ai-1:/mnt/data/notebooks/     /mnt/data/ai-mirror/notebooks/     2>/dev/null || true
+    rsync -avz --delete raccoonnest-ai-1:/mnt/data/lora-outputs/  /mnt/data/ai-mirror/lora-outputs/  2>/dev/null || true
+    rsync -avz --delete raccoonnest-ai-1:/mnt/data/training-data/ /mnt/data/ai-mirror/training-data/ 2>/dev/null || true
 else
-    log "coonnest-ai-1 unreachable, skipping ai-mirror sync"
+    log "raccoonnest-ai-1 unreachable, skipping ai-mirror sync"
 fi
 
 # 3. Local backup — tagged snapshots
@@ -211,32 +211,32 @@ restic -r /mnt/backup/restic forget --tag app-data  --keep-daily 7  --keep-weekl
 
 # 5. B2 backup (same structure, slightly shorter retention for bulky tags)
 log "B2 backup starting"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/immich/library --tag immich \
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/immich/library --tag immich \
     --exclude='*.tmp' --exclude='*/cache/*' --exclude='*/thumbs/*' --exclude='*/encoded-video/*' 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/sync --tag files 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/dbdumps --tag dbs 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/coolify --tag coolify 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/ai-mirror --tag ai 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/vault --tag vault 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/rotki /mnt/data/paperless --tag financial 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/minecraft --tag minecraft 2>&1 | tee -a "$LOG"
-restic -r b2:tim-coonnest-backup:/restic backup /mnt/data/forgejo /mnt/data/calcom /mnt/data/openclaw /mnt/data/nextjs-site /mnt/data/vaultwarden --tag app-data 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/sync --tag files 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/dbdumps --tag dbs 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/coolify --tag coolify 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/ai-mirror --tag ai 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/vault --tag vault 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/rotki /mnt/data/paperless --tag financial 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/minecraft --tag minecraft 2>&1 | tee -a "$LOG"
+restic -r b2:tim-raccoonnest-backup:/restic backup /mnt/data/forgejo /mnt/data/calcom /mnt/data/openclaw /mnt/data/nextjs-site /mnt/data/vaultwarden --tag app-data 2>&1 | tee -a "$LOG"
 
-restic -r b2:tim-coonnest-backup:/restic forget --tag immich    --keep-daily 7  --keep-weekly 4 --keep-monthly 6  --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag files     --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag dbs       --keep-daily 14 --keep-weekly 4 --keep-monthly 3  --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag coolify   --keep-daily 7  --keep-weekly 4 --keep-monthly 2  --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag ai        --keep-daily 7  --keep-weekly 2 --keep-monthly 2  --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag vault     --keep-daily 14 --keep-weekly 4 --keep-monthly 6  --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag financial --keep-daily 14 --keep-weekly 4 --keep-monthly 12 --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag minecraft --keep-daily 7  --keep-weekly 2                   --prune
-restic -r b2:tim-coonnest-backup:/restic forget --tag app-data  --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag immich    --keep-daily 7  --keep-weekly 4 --keep-monthly 6  --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag files     --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag dbs       --keep-daily 14 --keep-weekly 4 --keep-monthly 3  --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag coolify   --keep-daily 7  --keep-weekly 4 --keep-monthly 2  --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag ai        --keep-daily 7  --keep-weekly 2 --keep-monthly 2  --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag vault     --keep-daily 14 --keep-weekly 4 --keep-monthly 6  --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag financial --keep-daily 14 --keep-weekly 4 --keep-monthly 12 --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag minecraft --keep-daily 7  --keep-weekly 2                   --prune
+restic -r b2:tim-raccoonnest-backup:/restic forget --tag app-data  --keep-daily 7  --keep-weekly 4 --keep-monthly 3  --prune
 
 # 6. Clean old DB dumps from disk (restic still has them)
 find /mnt/data/dbdumps -name "*.sql.gz" -mtime +30 -delete
 
 log "=== Backup OK ==="
-curl -s -d "CoonNest backup OK $(date '+%Y-%m-%d %H:%M')" "$NTFY" > /dev/null || true
+curl -s -d "RaccoonNest backup OK $(date '+%Y-%m-%d %H:%M')" "$NTFY" > /dev/null || true
 ```
 
 Make executable:
@@ -251,16 +251,16 @@ sudo chmod +x /root/scripts/backup.sh
 openssl rand -hex 10
 ```
 
-Copy output. That's your ntfy topic. Install ntfy app on phone, subscribe to `tim-coonnest-<topic>`.
+Copy output. That's your ntfy topic. Install ntfy app on phone, subscribe to `tim-raccoonnest-<topic>`.
 
 ```bash
-echo "tim-coonnest-<your-topic>" | sudo tee /root/.ntfy-topic
+echo "tim-raccoonnest-<your-topic>" | sudo tee /root/.ntfy-topic
 sudo chmod 600 /root/.ntfy-topic
 ```
 
 Test:
 ```bash
-curl -d "CoonNest ntfy test" "https://ntfy.sh/$(cat /root/.ntfy-topic)"
+curl -d "RaccoonNest ntfy test" "https://ntfy.sh/$(cat /root/.ntfy-topic)"
 ```
 
 Should buzz your phone.
@@ -275,7 +275,7 @@ Expect this to take 10-30 minutes first time (initial upload to B2).
 
 Verify it succeeded:
 ```bash
-tail /var/log/coonnest-backup.log
+tail /var/log/raccoonnest-backup.log
 # Should end with "=== Backup OK ==="
 
 sudo -E restic -r /mnt/backup/restic snapshots
@@ -290,7 +290,7 @@ sudo crontab -e
 
 Add:
 ```
-# Nightly CoonNest backup at 03:00
+# Nightly RaccoonNest backup at 03:00
 0 3 * * * /root/scripts/backup.sh
 ```
 
@@ -317,7 +317,7 @@ if [ -n "$TEST_FILE" ]; then
     
     diff "$TEST_FILE" "/tmp/restore-test${TEST_FILE}" && echo "✓ LOCAL restore test PASSED"
     
-    sudo -E restic -r b2:tim-coonnest-backup:/restic restore latest \
+    sudo -E restic -r b2:tim-raccoonnest-backup:/restic restore latest \
         --target /tmp/restore-test-b2 \
         --include "$TEST_FILE" 2>&1
     
@@ -332,10 +332,10 @@ Both should print "PASSED".
 ## Step 12: Document
 
 Update `plan/50-credentials.md`:
-- B2 bucket name: `tim-coonnest-backup`
+- B2 bucket name: `tim-raccoonnest-backup`
 - B2 keyID location: Vaultwarden
 - restic passphrase location: Vaultwarden + sealed envelope
-- ntfy topic location: `/root/.ntfy-topic` on coonnest-main + Vaultwarden
+- ntfy topic location: `/root/.ntfy-topic` on raccoonnest-main + Vaultwarden
 
 Commit CHANGELOG.md entry.
 
@@ -351,7 +351,7 @@ Commit CHANGELOG.md entry.
 
 ## Maintenance
 
-- **Monthly:** spot-check `/var/log/coonnest-backup.log` for any warnings
+- **Monthly:** spot-check `/var/log/raccoonnest-backup.log` for any warnings
 - **Quarterly:** run full restore test (`test-restore.md` runbook)
 - **Yearly:** rotate B2 application key
 - **Yearly:** verify B2 bucket still has Object Lock enabled

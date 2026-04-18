@@ -62,7 +62,7 @@ age -d -o secret.txt secret.txt.age
 
 Less secure (passphrases are weaker than keys) but useful when a counterparty doesn't have `age`.
 
-## Integration uses in CoonNest
+## Integration uses in RaccoonNest
 
 ### Bootstrap secrets
 
@@ -71,7 +71,7 @@ Less secure (passphrases are weaker than keys) but useful when a counterparty do
 # Before copying to USB:
 age -r "$(cat /root/age-public-key.txt)" -o secrets.env.age secrets.env
 shred -uvz secrets.env
-cp secrets.env.age /path/to/recovery-usb/coonnest-bootstrap/
+cp secrets.env.age /path/to/recovery-usb/raccoonnest-bootstrap/
 ```
 
 `bootstrap.sh` prompts for the age private key file path, decrypts to `/tmp`, uses, shreds after.

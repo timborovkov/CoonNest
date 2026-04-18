@@ -18,7 +18,7 @@ Save as `/root/scripts/test-restore.sh`:
 set -euo pipefail
 source /root/.restic-env
 
-LOG="/var/log/coonnest-test-restore.log"
+LOG="/var/log/raccoonnest-test-restore.log"
 NTFY="https://ntfy.sh/$(cat /root/.ntfy-topic)"
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$LOG"; }
@@ -37,23 +37,23 @@ rm -rf /tmp/restore-test-local
 mkdir -p /tmp/restore-test-local
 restic -r /mnt/backup/restic restore latest --target /tmp/restore-test-local --include "$TEST_FILE" >/dev/null
 LOCAL_HASH=$(sha256sum "/tmp/restore-test-local${TEST_FILE}" | cut -d' ' -f1)
-[ "$LOCAL_HASH" = "$ORIG_HASH" ] && log "LOCAL: PASS" || { log "LOCAL: FAIL"; curl -s -d "CoonNest LOCAL restore test FAILED" "$NTFY"; exit 1; }
+[ "$LOCAL_HASH" = "$ORIG_HASH" ] && log "LOCAL: PASS" || { log "LOCAL: FAIL"; curl -s -d "RaccoonNest LOCAL restore test FAILED" "$NTFY"; exit 1; }
 
 # Test B2 repo
 rm -rf /tmp/restore-test-b2
 mkdir -p /tmp/restore-test-b2
-restic -r b2:tim-coonnest-backup:/restic restore latest --target /tmp/restore-test-b2 --include "$TEST_FILE" >/dev/null
+restic -r b2:tim-raccoonnest-backup:/restic restore latest --target /tmp/restore-test-b2 --include "$TEST_FILE" >/dev/null
 B2_HASH=$(sha256sum "/tmp/restore-test-b2${TEST_FILE}" | cut -d' ' -f1)
-[ "$B2_HASH" = "$ORIG_HASH" ] && log "B2: PASS" || { log "B2: FAIL"; curl -s -d "CoonNest B2 restore test FAILED" "$NTFY"; exit 1; }
+[ "$B2_HASH" = "$ORIG_HASH" ] && log "B2: PASS" || { log "B2: FAIL"; curl -s -d "RaccoonNest B2 restore test FAILED" "$NTFY"; exit 1; }
 
 # Restic repo integrity check (B2, 5% read)
 log "Running restic check --read-data-subset=5%"
-restic -r b2:tim-coonnest-backup:/restic check --read-data-subset=5% >/dev/null && log "INTEGRITY: PASS" || { log "INTEGRITY: FAIL"; curl -s -d "CoonNest restic integrity FAILED" "$NTFY"; exit 1; }
+restic -r b2:tim-raccoonnest-backup:/restic check --read-data-subset=5% >/dev/null && log "INTEGRITY: PASS" || { log "INTEGRITY: FAIL"; curl -s -d "RaccoonNest restic integrity FAILED" "$NTFY"; exit 1; }
 
 # Cleanup
 rm -rf /tmp/restore-test-local /tmp/restore-test-b2
 
-curl -s -d "CoonNest quarterly restore test PASSED" "$NTFY"
+curl -s -d "RaccoonNest quarterly restore test PASSED" "$NTFY"
 log "=== ALL PASS ==="
 ```
 
@@ -78,7 +78,7 @@ Commit + push.
 
 ## Calendar reminder
 
-Set recurring reminder in your phone: "CoonNest restore test" on the 1st of Jan/Apr/Jul/Oct at 09:00.
+Set recurring reminder in your phone: "RaccoonNest restore test" on the 1st of Jan/Apr/Jul/Oct at 09:00.
 
 ## If a test fails
 

@@ -1,13 +1,13 @@
 # Runbook: Box Unreachable — Triage
 
 **Last updated:** 2026-04-18
-**When to use:** Uptime Kuma alerts that `coonnest-main` or `coonnest-ai-1` is down. Or you try to SSH in and it fails.
+**When to use:** Uptime Kuma alerts that `raccoonnest-main` or `raccoonnest-ai-1` is down. Or you try to SSH in and it fails.
 
 ## Triage tree
 
 ### Step 1: What does Uptime Kuma say?
 
-Check `uptime.coonnest-main.<tailnet>` (if main is alive — ironic if it's what's down).
+Check `uptime.raccoonnest-main.<tailnet>` (if main is alive — ironic if it's what's down).
 
 If all monitors are red for one box: that box is down.
 If some monitors red but box pings: specific services are broken (not the box itself).
@@ -16,9 +16,9 @@ If some monitors red but box pings: specific services are broken (not the box it
 
 From your laptop on Tailscale:
 ```bash
-ping -c 3 coonnest-main
+ping -c 3 raccoonnest-main
 # or
-ping -c 3 coonnest-ai-1
+ping -c 3 raccoonnest-ai-1
 ```
 
 **If ping succeeds:** box is up, network is fine. Services are failing. Skip to "Service-level troubleshooting."
@@ -30,7 +30,7 @@ Try LAN IP directly (if you're at home): `ping 192.168.1.50`.
 ### Step 3: Can you SSH?
 
 ```bash
-ssh tim@coonnest-main
+ssh tim@raccoonnest-main
 ```
 
 **If SSH works:** box is up; Tailscale might be glitched but SSH server is fine. See "Box works, services broken."
@@ -46,9 +46,9 @@ ssh tim@coonnest-main
 
 On the unreachable box (if you have physical access) or on the "alive" box:
 ```bash
-# From coonnest-main if troubleshooting ai-1:
-tailscale ping coonnest-ai-1
-tailscale status | grep coonnest-ai-1
+# From raccoonnest-main if troubleshooting ai-1:
+tailscale ping raccoonnest-ai-1
+tailscale status | grep raccoonnest-ai-1
 ```
 
 If status shows "offline": the box hasn't checked in recently. Box is likely down or networkless.
@@ -57,11 +57,11 @@ If status shows "offline": the box hasn't checked in recently. Box is likely dow
 
 If you have smart plugs:
 ```bash
-# From coonnest-main, cycling ai-1:
+# From raccoonnest-main, cycling ai-1:
 sudo /root/scripts/power.sh ai-1-cycle
 
 # From laptop via SSH to main:
-ssh tim@coonnest-main "sudo /root/scripts/power.sh ai-1-cycle"
+ssh tim@raccoonnest-main "sudo /root/scripts/power.sh ai-1-cycle"
 ```
 
 Wait 2 minutes. Try SSH again.
@@ -89,7 +89,7 @@ Monitor + keyboard on the box:
 SSH works, but one or more Coolify services are broken.
 
 ```bash
-# On coonnest-main:
+# On raccoonnest-main:
 docker ps  # what's running
 docker ps -a  # including stopped
 
@@ -128,5 +128,5 @@ If you found a new failure mode, add an Uptime Kuma check for it.
 ## Related
 
 - [`ups-smartplug-setup.md`](./ups-smartplug-setup.md) — P3
-- [`replace-coonnest-main.md`](./replace-coonnest-main.md) — hardware loss
-- [`replace-coonnest-ai.md`](./replace-coonnest-ai.md) — hardware loss
+- [`replace-raccoonnest-main.md`](./replace-raccoonnest-main.md) — hardware loss
+- [`replace-raccoonnest-ai.md`](./replace-raccoonnest-ai.md) — hardware loss

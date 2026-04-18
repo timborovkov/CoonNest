@@ -60,21 +60,21 @@ Rotation cadence noted where relevant.
 | KeePassXC `.kdbx` master password | `keepassxc-backpack-kdbx` | Yes |
 | `age` private key | `age-private-key` | Yes (envelope) |
 | `restic` repository passphrase | `restic-passphrase` | Yes (envelope) |
-| LUKS passphrase — coonnest-main data drive | `luks-main-data` | Yes |
-| LUKS passphrase — coonnest-main backup drive | `luks-main-backup` | Yes |
-| LUKS passphrase — coonnest-ai-1 data drive | `luks-ai-1-data` | Yes |
+| LUKS passphrase — raccoonnest-main data drive | `luks-main-data` | Yes |
+| LUKS passphrase — raccoonnest-main backup drive | `luks-main-backup` | Yes |
+| LUKS passphrase — raccoonnest-ai-1 data drive | `luks-ai-1-data` | Yes |
 | LUKS passphrase — vault SSD | `luks-vault-ssd` | Yes |
-| BIOS password — coonnest-main | `bios-main` | Yes |
-| BIOS password — coonnest-ai-1 | `bios-ai-1` | Yes |
+| BIOS password — raccoonnest-main | `bios-main` | Yes |
+| BIOS password — raccoonnest-ai-1 | `bios-ai-1` | Yes |
 
 ### SSH keys
 
 | Key | Location | Authorized on |
 |---|---|---|
-| Laptop `tim@laptop` | `~/.ssh/id_ed25519` | coonnest-main, coonnest-ai-1, Forgejo |
+| Laptop `tim@laptop` | `~/.ssh/id_ed25519` | raccoonnest-main, raccoonnest-ai-1, Forgejo |
 | iPad key (if used) | per-device | as needed |
-| `root@coonnest-main` | `/root/.ssh/id_ed25519` | coonnest-ai-1 (for rsync) |
-| Coolify-managed key | Coolify-internal | coonnest-ai-1 |
+| `root@raccoonnest-main` | `/root/.ssh/id_ed25519` | raccoonnest-ai-1 (for rsync) |
+| Coolify-managed key | Coolify-internal | raccoonnest-ai-1 |
 
 ### 2FA backups
 

@@ -5,8 +5,8 @@
 
 ## When to use this
 
-- Total loss of `coonnest-main` (theft, fire, hardware failure) — you're standing up replacement hardware
-- Total loss of `coonnest-ai-1` — same
+- Total loss of `raccoonnest-main` (theft, fire, hardware failure) — you're standing up replacement hardware
+- Total loss of `raccoonnest-ai-1` — same
 - Testing recovery (highly recommended annually)
 - Cloning a box to spare hardware for a "hot spare" configuration (rare)
 
@@ -36,7 +36,7 @@ You need:
 Plug Recovery USB. Power on hardware. Boot menu (F12/F10/F12 depending on brand) → UEFI USB.
 
 Follow standard Ubuntu Server 24.04 install (see [`full-setup-main.md`](./full-setup-main.md) Step 1):
-- Hostname: **same as before** (`coonnest-main` or `coonnest-ai-1`)
+- Hostname: **same as before** (`raccoonnest-main` or `raccoonnest-ai-1`)
 - Username: `tim`
 - LUKS encryption on data partition: yes
 - OpenSSH server: yes
@@ -56,11 +56,11 @@ sudo apt install -y age
 
 # Plug recovery USB back in
 lsblk
-# Identify the data partition (FAT32, labeled COONNEST)
+# Identify the data partition (FAT32, labeled RACCOONNEST)
 sudo mkdir -p /mnt/usb
 sudo mount /dev/sdX3 /mnt/usb
 
-ls /mnt/usb/coonnest-bootstrap/
+ls /mnt/usb/raccoonnest-bootstrap/
 ```
 
 ## Step 3: Provide age private key
@@ -94,7 +94,7 @@ Type it out carefully into `/tmp/age-key.txt`. The key is one long line. Double-
 ## Step 4: Run bootstrap
 
 ```bash
-cd /mnt/usb/coonnest-bootstrap
+cd /mnt/usb/raccoonnest-bootstrap
 sudo ./bootstrap.sh
 ```
 
@@ -103,7 +103,7 @@ Prompts:
 2. **Path to age private key?** → `/tmp/age-key.txt`
 
 The script:
-- Decrypts `coonnest-config.json.age` → `/tmp/coonnest-config.json`
+- Decrypts `raccoonnest-config.json.age` → `/tmp/raccoonnest-config.json`
 - Decrypts `secrets.env.age` → `/tmp/secrets.env`
 - Dispatches to `bootstrap-main.sh` or `bootstrap-ai.sh`
 
@@ -139,7 +139,7 @@ If not: `sudo tailscale up --ssh --auth-key=$TAILSCALE_AUTH_KEY` (re-use key fro
 
 New hardware = new MAC address. If the router had a DHCP reservation tied to the old MAC, reservations break.
 - Log into router
-- Update `coonnest-main` (or `coonnest-ai-1`) reservation to new MAC
+- Update `raccoonnest-main` (or `raccoonnest-ai-1`) reservation to new MAC
 - Verify box gets expected IP (e.g., `192.168.1.50`)
 
 ### c) Re-pair smart plugs (if P3)
@@ -150,7 +150,7 @@ curl http://192.168.1.60/status
 
 ### d) Update Cloudflare tunnel (if hardware replaced, the cloudflared token regenerates)
 If new hardware, old `cloudflared` credentials may not work. Generate a new tunnel on new hardware, OR reuse the tunnel UUID from config:
-- Cloudflare Zero Trust → Networks → Tunnels → `coonnest-main` → Configure
+- Cloudflare Zero Trust → Networks → Tunnels → `raccoonnest-main` → Configure
 - If tunnel shows "disconnected": click Install connector → rerun the install command on the new box
 
 ### e) Verify public subdomains resolve correctly
@@ -180,7 +180,7 @@ sudo /root/scripts/test-restore.sh
 
 ### i) Clean up
 ```bash
-shred -uvz /tmp/age-key.txt /tmp/coonnest-config.json /tmp/secrets.env
+shred -uvz /tmp/age-key.txt /tmp/raccoonnest-config.json /tmp/secrets.env
 ```
 
 Don't leave decrypted keys on the recovery box.
@@ -242,6 +242,6 @@ Commit and push.
 ## Related
 
 - [`recovery-usb-build.md`](./recovery-usb-build.md)
-- [`replace-coonnest-main.md`](./replace-coonnest-main.md) — full main loss scenario
-- [`replace-coonnest-ai.md`](./replace-coonnest-ai.md) — full ai loss scenario
+- [`replace-raccoonnest-main.md`](./replace-raccoonnest-main.md) — full main loss scenario
+- [`replace-raccoonnest-ai.md`](./replace-raccoonnest-ai.md) — full ai loss scenario
 - [`restore-from-backup.md`](./restore-from-backup.md) — lower-level restic detail

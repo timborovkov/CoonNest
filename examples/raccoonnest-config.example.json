@@ -1,6 +1,6 @@
 {
   "version": "0.8",
-  "_comment": "UNVERIFIED SKETCH. Shape of the central config once bootstrap lands. Copy to coonnest-config.json (gitignored) and fill with your own values.",
+  "_comment": "UNVERIFIED SKETCH. Shape of the central config once bootstrap lands. Copy to raccoonnest-config.json (gitignored) and fill with your own values.",
   "owner": {
     "name": "Your Name",
     "email": "you@your-domain.tld",
@@ -15,18 +15,18 @@
   "tailnet": "${YOUR_TAILNET_NAME}.ts.net",
   "static_public_ip": "${ISP_STATIC_IP}",
   "boxes": {
-    "coonnest-main": {
+    "raccoonnest-main": {
       "role": "main",
-      "hostname": "coonnest-main",
+      "hostname": "raccoonnest-main",
       "router_dhcp_ip": "192.168.1.50",
       "smart_plug_ip": "192.168.1.60",
       "smart_plug_label": "Smart Plug A",
       "data_mount": "/mnt/data",
       "backup_mount": "/mnt/backup"
     },
-    "coonnest-ai-1": {
+    "raccoonnest-ai-1": {
       "role": "ai",
-      "hostname": "coonnest-ai-1",
+      "hostname": "raccoonnest-ai-1",
       "ai_index": 1,
       "router_dhcp_ip": "192.168.1.51",
       "smart_plug_ip": "192.168.1.61",
@@ -38,8 +38,8 @@
   "subdomains": {
     "public_no_auth": [
       "your-domain.tld",
-      "coonnest-main.your-domain.tld",
-      "coonnest-ai-1.your-domain.tld",
+      "raccoonnest-main.your-domain.tld",
+      "raccoonnest-ai-1.your-domain.tld",
       "calendar-booking.your-domain.tld"
     ],
     "cloudflare_access": [
@@ -55,20 +55,20 @@
       "mc-admin.your-domain.tld"
     ],
     "tailnet_only": [
-      "photos.coonnest-main",
-      "files.coonnest-main",
-      "home.coonnest-main",
-      "metrics.coonnest-main",
-      "uptime.coonnest-main",
-      "logs.coonnest-main",
-      "disks.coonnest-main",
-      "rotki.coonnest-main",
-      "whisper.coonnest-ai-1",
-      "tts.coonnest-ai-1"
+      "photos.raccoonnest-main",
+      "files.raccoonnest-main",
+      "home.raccoonnest-main",
+      "metrics.raccoonnest-main",
+      "uptime.raccoonnest-main",
+      "logs.raccoonnest-main",
+      "disks.raccoonnest-main",
+      "rotki.raccoonnest-main",
+      "whisper.raccoonnest-ai-1",
+      "tts.raccoonnest-ai-1"
     ],
     "tcp_direct": {
-      "mc.your-domain.tld": {"port": 25565, "protocol": "tcp", "target": "coonnest-main:25565"},
-      "git.your-domain.tld:2222": {"port": 2222, "protocol": "tcp", "target": "coonnest-main:2222"}
+      "mc.your-domain.tld": {"port": 25565, "protocol": "tcp", "target": "raccoonnest-main:25565"},
+      "git.your-domain.tld:2222": {"port": 2222, "protocol": "tcp", "target": "raccoonnest-main:2222"}
     },
     "redirects": {
       "www.your-domain.tld": "your-domain.tld",
@@ -77,7 +77,7 @@
     }
   },
   "backup": {
-    "b2_bucket": "your-coonnest-backup",
+    "b2_bucket": "your-raccoonnest-backup",
     "b2_account_id": "${B2_ACCOUNT_ID}",
     "b2_account_key": "${B2_ACCOUNT_KEY}",
     "restic_password": "${RESTIC_PASSWORD}",
@@ -105,7 +105,7 @@
     "primary_backend": "openai",
     "fallback_backend": "ollama",
     "openai_api_key": "${OPENAI_API_KEY}",
-    "ollama_url": "http://coonnest-ai-1:11434",
+    "ollama_url": "http://raccoonnest-ai-1:11434",
     "allowed_telegram_user_ids": ["${YOUR_TELEGRAM_USER_ID}"],
     "sandbox_mode": "non-main"
   },

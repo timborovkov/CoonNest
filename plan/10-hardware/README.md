@@ -1,13 +1,13 @@
 # Hardware
 
-Physical inventory for CoonNest boxes and peripherals.
+Physical inventory for RaccoonNest boxes and peripherals.
 
 ## Boxes
 
-- [`coonnest-main.md`](./coonnest-main.md) — infrastructure mini PC
-- [`coonnest-ai-1.md`](./coonnest-ai-1.md) — AI GPU desktop
-- `coonnest-ai-N.md` — (add as additional AI boxes are deployed)
-- `coonnest-agent.md` — (add if third-box OpenClaw isolation is adopted)
+- [`raccoonnest-main.md`](./raccoonnest-main.md) — infrastructure mini PC
+- [`raccoonnest-ai-1.md`](./raccoonnest-ai-1.md) — AI GPU desktop
+- `raccoonnest-ai-N.md` — (add as additional AI boxes are deployed)
+- `raccoonnest-agent.md` — (add if third-box OpenClaw isolation is adopted)
 
 ## Peripherals inventory
 
@@ -33,7 +33,7 @@ _(Optional: a simple ASCII sketch or photo-reference of where things sit in the 
 ```
 Desk / shelf area:
 
-  [coonnest-main]  [coonnest-ai-1]
+  [raccoonnest-main]  [raccoonnest-ai-1]
   [UPS A]          [UPS B]
   
   Smart plugs A, B hidden behind strip

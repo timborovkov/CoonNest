@@ -1,12 +1,12 @@
 # Runbook: Crypto Wallet Safety (Trezor Safe 3 + Rotki)
 
 **Last updated:** 2026-04-18
-**Critical rule:** 🚨 **NEVER put private keys, seed phrases, or signing capability on CoonNest.** 🚨
+**Critical rule:** 🚨 **NEVER put private keys, seed phrases, or signing capability on RaccoonNest.** 🚨
 
 ## The hard rules
 
 1. **Seed phrase never touches a computer.** Not typed, not photographed, not stored in Vaultwarden.
-2. **Trezor never connects to CoonNest.** Only to your laptop, when sending funds.
+2. **Trezor never connects to RaccoonNest.** Only to your laptop, when sending funds.
 3. **Rotki tracks via public addresses only.** It cannot send and is never given private keys or spend-capable API keys.
 4. **Buy only from `trezor.io`.** Supply-chain attacks on hardware wallets are real.
 
@@ -27,7 +27,7 @@
    - Device asks you to confirm words back → do so on device
    - Set PIN (6+ digits, memorize)
    - Optional passphrase (25th word) — adds plausible deniability but +1 thing to remember. Skip for now; add later if you want.
-4. Name device: "CoonNest"
+4. Name device: "RaccoonNest"
 
 ## Step 3: Secure the seed
 
@@ -69,7 +69,7 @@ Trezor Safe 3 supports (for our use):
 ### Monero ⚠️
 **Not supported on Trezor Safe 3 for active use.** Monero's approach to stealth addresses and ring signatures makes hardware wallet support complex. Monero + Trezor works via Monero CLI with specific flags, but it's fragile and not recommended.
 
-**If you hold Monero:** keep it on a dedicated air-gapped laptop running Monero GUI. That laptop never connects to the internet except for blockchain sync. Not worth doing for CoonNest's purposes — document as "use a separate offline machine if needed" and move on.
+**If you hold Monero:** keep it on a dedicated air-gapped laptop running Monero GUI. That laptop never connects to the internet except for blockchain sync. Not worth doing for RaccoonNest's purposes — document as "use a separate offline machine if needed" and move on.
 
 ## Step 5: Export public info for Rotki
 
@@ -88,7 +88,7 @@ For Rotki to track balances without keys, it needs public identifiers.
 
 ## Step 6: Rotki setup
 
-Rotki deployed per the main plan (Coolify on `coonnest-main`, Tailnet-only at `rotki.coonnest-main.<tailnet>`).
+Rotki deployed per the main plan (Coolify on `raccoonnest-main`, Tailnet-only at `rotki.raccoonnest-main.<tailnet>`).
 
 First access:
 1. Set a strong password (Rotki encrypts local DB)
@@ -99,12 +99,12 @@ First access:
 3. Rotki fetches balances via public APIs
 4. Optional: Exchange accounts — for Binance/Kraken/etc, create **read-only** API key, paste. Rotki imports transactions.
 
-## Step 7: Sending funds (NEVER via CoonNest)
+## Step 7: Sending funds (NEVER via RaccoonNest)
 
 When you need to send crypto:
 
 1. Fetch Trezor from drawer / safe
-2. Plug into your **laptop** (not CoonNest)
+2. Plug into your **laptop** (not RaccoonNest)
 3. Open **Trezor Suite** for BTC/ETH/SOL native sending
 4. OR open **MetaMask with Trezor connected** for ETH + DeFi
 5. OR **Phantom with Trezor** for Solana dApps

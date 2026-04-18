@@ -45,13 +45,13 @@ When Google's email arrives:
 
 ## Phase 3 — Prepare Immich
 
-Make sure Immich is already running and you're logged in via Coolify deployment per P1 plan. Create a CoonNest API key:
+Make sure Immich is already running and you're logged in via Coolify deployment per P1 plan. Create a RaccoonNest API key:
 
 - Immich UI → Settings → API Keys → New API Key
 - Name: `google-photos-migration`
 - Copy the key, save to Vaultwarden as `immich-api-key-migration`
 
-Note the Immich URL (e.g., `https://photos.coonnest-main.<tailnet>.ts.net/api`).
+Note the Immich URL (e.g., `https://photos.raccoonnest-main.<tailnet>.ts.net/api`).
 
 ## Phase 4 — Install immich-go
 
@@ -76,7 +76,7 @@ Always dry-run to preview. Does not upload anything.
 
 ```bash
 immich-go upload from-google-photos \
-    --server https://photos.coonnest-main.<tailnet>.ts.net \
+    --server https://photos.raccoonnest-main.<tailnet>.ts.net \
     --api-key <paste key from Vaultwarden> \
     --dry-run \
     /path/to/takeout-*.zip
@@ -94,7 +94,7 @@ Read it carefully. If something looks wrong, fix the command before real run.
 
 ```bash
 immich-go upload from-google-photos \
-    --server https://photos.coonnest-main.<tailnet>.ts.net \
+    --server https://photos.raccoonnest-main.<tailnet>.ts.net \
     --api-key <key> \
     /path/to/takeout-*.zip
 ```
@@ -106,7 +106,7 @@ immich-go upload from-google-photos \
 
 You can safely Ctrl-C and restart; `immich-go` detects already-uploaded photos by hash and skips.
 
-**Tip:** do this on `coonnest-main` directly if you've rsync'd zips there — LAN upload is always faster than over WAN.
+**Tip:** do this on `raccoonnest-main` directly if you've rsync'd zips there — LAN upload is always faster than over WAN.
 
 ## Phase 7 — Verify
 

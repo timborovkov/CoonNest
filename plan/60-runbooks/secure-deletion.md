@@ -63,7 +63,7 @@ Options:
 2. Re-encrypt the data volume key: `cryptsetup luksChangeKey /dev/sda` — old encryption key is replaced, so old NAND cells become cryptographically unreadable.
 3. Accept that on a personal SSD with full-disk encryption and good OPSEC, deleted files are probably unreadable in practice. Threat model matters.
 
-## The workflow for CoonNest
+## The workflow for RaccoonNest
 
 ### Normal delete
 ```bash

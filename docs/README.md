@@ -2,7 +2,7 @@
 
 Empty on purpose.
 
-This folder is where **post-implementation documentation** lives — written based on what I actually did, not what I planned to do. It fills in as CoonNest actually gets built.
+This folder is where **post-implementation documentation** lives — written based on what I actually did, not what I planned to do. It fills in as RaccoonNest actually gets built.
 
 ## The split from `plan/`
 
@@ -15,7 +15,7 @@ The two diverge the moment anything real happens — hardware ships different fr
 
 - **Deployed-system setup guides** — the "how I actually set this up" version of each `plan/60-runbooks/*` file, with screenshots of the real UI, actual flag values, gotchas discovered, and fixes for things the plan got wrong.
 - **Operational workflows** — how to do common tasks on the running system: "add a new user to Vaultwarden", "publish a new subdomain", "restore a file from last Tuesday", "swap out a UPS battery".
-- **Configuration references** — what the actual `coonnest-config.json` looks like (sanitized), what the deployed Cloudflare Access policies are (by structure, not secret), which Coolify projects exist and what they deploy.
+- **Configuration references** — what the actual `raccoonnest-config.json` looks like (sanitized), what the deployed Cloudflare Access policies are (by structure, not secret), which Coolify projects exist and what they deploy.
 - **Troubleshooting notes** — incidents that didn't warrant a full postmortem but are worth remembering. "When X happens, check Y first."
 - **Phase retrospectives** — after each P-tier lands, a short writeup of what actually took the time, what the plan got right/wrong, what got deferred.
 

@@ -6,7 +6,7 @@
 
 ## Why
 
-Vaultwarden lives on `coonnest-main`. If CoonNest is compromised or destroyed and both Recovery USBs fail, you need an independent, offline copy of the vault. The encrypted USB in your backpack is that copy.
+Vaultwarden lives on `raccoonnest-main`. If RaccoonNest is compromised or destroyed and both Recovery USBs fail, you need an independent, offline copy of the vault. The encrypted USB in your backpack is that copy.
 
 ## Procedure
 

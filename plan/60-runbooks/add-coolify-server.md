@@ -2,24 +2,24 @@
 
 **Last updated:** 2026-04-18
 **Time:** 15 min
-**Prerequisites:** Coolify on `coonnest-main`, target box fully set up with Docker + Tailscale
+**Prerequisites:** Coolify on `raccoonnest-main`, target box fully set up with Docker + Tailscale
 
-Applies to: adding `coonnest-ai-1` (P2), future `coonnest-ai-2`, or `coonnest-agent` (optional third box).
+Applies to: adding `raccoonnest-ai-1` (P2), future `raccoonnest-ai-2`, or `raccoonnest-agent` (optional third box).
 
 ## Procedure
 
 ### Step 1: Prepare the target box
 
-On the target (e.g., `coonnest-ai-1`):
+On the target (e.g., `raccoonnest-ai-1`):
 - Docker installed
-- SSH access working from `coonnest-main` (key-based, no password)
+- SSH access working from `raccoonnest-main` (key-based, no password)
 - Tailscale joined and running
 
 ### Step 2: Add in Coolify UI
 
 1. Coolify → Servers → **Add Server**
-2. Name: `coonnest-ai-1`
-3. IP: use Tailscale hostname (`coonnest-ai-1`) — no need for LAN IP
+2. Name: `raccoonnest-ai-1`
+3. IP: use Tailscale hostname (`raccoonnest-ai-1`) — no need for LAN IP
 4. Port: 22
 5. User: `tim` (the user with sudo + docker group membership)
 6. Private Key: Coolify shows options:
@@ -32,7 +32,7 @@ Let Coolify generate a new key — keeps Coolify's identity separate from your p
 
 Copy the public key from Coolify's UI. On target:
 ```bash
-echo "ssh-ed25519 AAAA... coolify@coonnest-main" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAA... coolify@raccoonnest-main" >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
@@ -56,17 +56,17 @@ The agent is just a small daemon that reports status back to the Coolify control
 
 In Coolify, create a new app:
 - Source: Docker image `nginx:latest`
-- **Destination: `coonnest-ai-1`** (new dropdown option)
+- **Destination: `raccoonnest-ai-1`** (new dropdown option)
 - Port mapping: 8999:80
 - Deploy
 
-On `coonnest-ai-1`:
+On `raccoonnest-ai-1`:
 ```bash
 docker ps | grep nginx
 # Should show the container running
 ```
 
-From Coolify: `curl http://coonnest-ai-1:8999` returns the nginx welcome page.
+From Coolify: `curl http://raccoonnest-ai-1:8999` returns the nginx welcome page.
 
 ### Step 7: Clean up test
 
@@ -82,9 +82,9 @@ When deploying any future app/service:
 
 | Service | Server |
 |---|---|
-| Coolify itself, Vaultwarden, Immich, Syncthing, Forgejo, Cal.com, Paperless, OpenClaw, monitoring, CF Tunnel, Next.js site, status page (main) | `coonnest-main` |
-| Ollama, Open WebUI, ComfyUI, Whisper, Kokoro TTS, Jupyter, status page (ai-1) | `coonnest-ai-1` |
-| Minecraft (P3) | `coonnest-main` default, move to `coonnest-ai-1` for modded servers if you want headroom |
+| Coolify itself, Vaultwarden, Immich, Syncthing, Forgejo, Cal.com, Paperless, OpenClaw, monitoring, CF Tunnel, Next.js site, status page (main) | `raccoonnest-main` |
+| Ollama, Open WebUI, ComfyUI, Whisper, Kokoro TTS, Jupyter, status page (ai-1) | `raccoonnest-ai-1` |
+| Minecraft (P3) | `raccoonnest-main` default, move to `raccoonnest-ai-1` for modded servers if you want headroom |
 
 ## Removing a server
 

@@ -3,7 +3,7 @@
 **Last updated:** 2026-04-18
 **Applies to:** Initial Cloudflare configuration for `<primary-domain>` and `<secondary-domain>`
 **Estimated time:** 2 hours including DNS propagation wait
-**Prerequisites:** Both domains registered at Namecheap, `coonnest-main` operational and on Tailscale
+**Prerequisites:** Both domains registered at Namecheap, `raccoonnest-main` operational and on Tailscale
 
 ## Overview
 
@@ -195,7 +195,7 @@ curl -I https://www.<secondary-domain>
 ### 4.1 Enable Zero Trust
 
 1. Cloudflare dashboard → **Zero Trust** (left nav). Confirm to create a Zero Trust organization.
-2. Team name: pick something (e.g., `coonnest`). This becomes part of auth URLs.
+2. Team name: pick something (e.g., `raccoonnest`). This becomes part of auth URLs.
 3. Plan: **Free** (up to 50 users — plenty).
 
 ### 4.2 Identity provider
@@ -208,13 +208,13 @@ curl -I https://www.<secondary-domain>
 
 1. Zero Trust → **Networks → Tunnels → Create a tunnel**.
 2. Connector type: **Cloudflared**.
-3. Tunnel name: `coonnest-main`.
+3. Tunnel name: `raccoonnest-main`.
 4. Save.
 5. Next screen shows install command. Copy the Linux 64-bit command (looks like `sudo cloudflared service install eyJ...`).
 
-### 4.4 Install `cloudflared` on `coonnest-main`
+### 4.4 Install `cloudflared` on `raccoonnest-main`
 
-SSH into `coonnest-main`:
+SSH into `raccoonnest-main`:
 ```bash
 # Install cloudflared
 curl -L https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb -o /tmp/cloudflared.deb
@@ -233,7 +233,7 @@ Back in Cloudflare dashboard, the tunnel should now show as **connected**.
 
 For each public subdomain, add to the tunnel config:
 
-1. Zero Trust → Networks → Tunnels → `coonnest-main` → **Public Hostname** tab.
+1. Zero Trust → Networks → Tunnels → `raccoonnest-main` → **Public Hostname** tab.
 2. **Add a public hostname:**
    - Subdomain: `<primary-domain>` (for root) or `coolify.<primary-domain>`, etc.
    - Domain: `<primary-domain>` (dropdown)
@@ -248,16 +248,16 @@ Cloudflare auto-creates a CNAME DNS record pointing to the tunnel. You don't nee
 | Subdomain | Type | URL |
 |---|---|---|
 | `<primary-domain>` | HTTP | `localhost:3010` (Next.js site) |
-| `coonnest-main.<primary-domain>` | HTTP | `localhost:3050` (status page) |
+| `raccoonnest-main.<primary-domain>` | HTTP | `localhost:3050` (status page) |
 | `calendar-booking.<primary-domain>` | HTTP | `localhost:3020` (Cal.com) |
 | `coolify.<primary-domain>` | HTTP | `localhost:8000` |
 | `vault.<primary-domain>` | HTTP | `localhost:8100` |
 | `receipts.<primary-domain>` | HTTP | `localhost:4010` (Paperless) |
 | `git.<primary-domain>` | HTTP | `localhost:7000` (Forgejo) |
 
-For P2 (Ollama etc., running on `coonnest-ai-1`), the tunnel needs to reach those ports. Since `cloudflared` runs on `coonnest-main` and `coonnest-ai-1` is on Tailscale, use tailnet hostname in the URL:
-- `ollama-chat.<primary-domain>` → `http://coonnest-ai-1:3001`
-- `ollama-api.<primary-domain>` → `http://coonnest-ai-1:11434`
+For P2 (Ollama etc., running on `raccoonnest-ai-1`), the tunnel needs to reach those ports. Since `cloudflared` runs on `raccoonnest-main` and `raccoonnest-ai-1` is on Tailscale, use tailnet hostname in the URL:
+- `ollama-chat.<primary-domain>` → `http://raccoonnest-ai-1:3001`
+- `ollama-api.<primary-domain>` → `http://raccoonnest-ai-1:11434`
 - etc.
 
 You can add these now (they'll 502 until AI-1 is up) or wait until P2.

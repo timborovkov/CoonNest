@@ -1,4 +1,4 @@
-# Open WebUI — chat UI for Ollama, deployed on coonnest-ai-1.
+# Open WebUI — chat UI for Ollama, deployed on raccoonnest-ai-1.
 # Ollama runs bare-metal on the same host; we reach it via host.docker.internal.
 # See runbook: plan/60-runbooks/ai-services-setup.md
 
@@ -17,7 +17,7 @@ services:
     environment:
       OLLAMA_BASE_URL: "http://host.docker.internal:11434"
       WEBUI_AUTH: "true"
-      WEBUI_NAME: "CoonNest AI"
+      WEBUI_NAME: "RaccoonNest AI"
       ENABLE_SIGNUP: "false"
       DEFAULT_USER_ROLE: "user"
       # Time

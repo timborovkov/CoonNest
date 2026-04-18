@@ -1,4 +1,4 @@
-# Monitoring stack — Uptime Kuma + Dozzle + Scrutiny on coonnest-main.
+# Monitoring stack — Uptime Kuma + Dozzle + Scrutiny on raccoonnest-main.
 # Beszel is separate (has its own installer for agent). This covers the other three.
 # See runbook: plan/60-runbooks/monitoring-setup.md
 

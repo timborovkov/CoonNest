@@ -1,7 +1,7 @@
-# Runbook: Full Setup of `coonnest-main`
+# Runbook: Full Setup of `raccoonnest-main`
 
 **Last updated:** 2026-04-18
-**Applies to:** fresh hardware, bare metal to operational `coonnest-main`
+**Applies to:** fresh hardware, bare metal to operational `raccoonnest-main`
 **Estimated time:** 2-3 hours
 **Prerequisites:** Hardware assembled (Phase 2 complete), Ubuntu installer USB ready, empty data SSD installed, monitor + keyboard attached for first hour
 
@@ -24,7 +24,7 @@ This runbook takes a fresh mini PC and brings it to the state where Coolify is i
      - On the NVMe (e.g. `nvme0n1`): create Ubuntu root partition (ext4, ~all of NVMe, mount `/`). Can skip separate `/boot` partition for simplicity; modern Ubuntu handles single-partition fine.
      - On the SATA SSD (e.g. `sda`): **do not format here.** We'll LUKS-encrypt it manually post-install.
      - Swap: 2-4 GB swapfile (Ubuntu default) or a small swap partition; either is fine.
-   - Profile: Name `Tim Borovkov`, username `tim`, hostname `coonnest-main`, password strong (record in Vaultwarden once it exists; until then, on paper in your wallet)
+   - Profile: Name `Tim Borovkov`, username `tim`, hostname `raccoonnest-main`, password strong (record in Vaultwarden once it exists; until then, on paper in your wallet)
    - **SSH setup:** Install OpenSSH server: YES. "Import SSH identity from GitHub": if you want, put your GitHub username `timborovkov` here so your SSH keys autopopulate. Or skip and ssh-copy-id later.
    - **Featured server snaps:** skip all
 5. Wait for install. Reboot when prompted, **remove USB during reboot**.
@@ -70,7 +70,7 @@ ssh-keygen -t ed25519 -C "tim@laptop"
 ssh-copy-id tim@192.168.1.50
 ```
 
-On `coonnest-main`, lock down SSH:
+On `raccoonnest-main`, lock down SSH:
 ```bash
 sudo vim /etc/ssh/sshd_config
 ```
@@ -118,8 +118,8 @@ Click the URL it prints. Log in with your Google/GitHub account (stick with one 
 
 In Tailscale admin console (`login.tailscale.com`):
 - **Settings → General → MagicDNS:** enable
-- **Settings → General → HTTPS certificates:** enable (needed for `*.coonnest-main.<tailnet>.ts.net` to get real TLS)
-- **Machines → coonnest-main:** verify it shows up as online
+- **Settings → General → HTTPS certificates:** enable (needed for `*.raccoonnest-main.<tailnet>.ts.net` to get real TLS)
+- **Machines → raccoonnest-main:** verify it shows up as online
 
 Allow Tailscale through firewall:
 ```bash
@@ -130,8 +130,8 @@ Install Tailscale on your laptop and phone. Log into the same account.
 
 **Verify from phone on cellular** (turn off Wi-Fi):
 ```
-ping coonnest-main
-ssh tim@coonnest-main  # should work via Tailscale SSH
+ping raccoonnest-main
+ssh tim@raccoonnest-main  # should work via Tailscale SSH
 ```
 
 ## Step 6: Docker
@@ -145,7 +145,7 @@ exit
 
 Reconnect:
 ```bash
-ssh tim@coonnest-main
+ssh tim@raccoonnest-main
 docker run --rm hello-world
 ```
 
@@ -247,11 +247,11 @@ Wait 5-10 minutes for all Coolify services to come up. When done:
 docker ps | grep coolify
 ```
 
-Access from laptop (on Tailscale): `http://coonnest-main:8000`.
+Access from laptop (on Tailscale): `http://raccoonnest-main:8000`.
 
 First-run wizard:
 - Create admin account (use a strong password; save to Vaultwarden when up)
-- Server name: `coonnest-main`
+- Server name: `raccoonnest-main`
 - Confirm
 
 Continue configuration in [`coolify-setup.md`](./coolify-setup.md).
@@ -260,15 +260,15 @@ Continue configuration in [`coolify-setup.md`](./coolify-setup.md).
 
 From your laptop:
 ```bash
-git clone https://github.com/timborovkov/CoonNest.git ~/runbook
+git clone https://github.com/timborovkov/raccoon-nest.git ~/runbook
 ```
 
-On `coonnest-main`:
+On `raccoonnest-main`:
 ```bash
 # Also clone for a local reference
 mkdir -p ~/runbook
 cd ~/runbook
-git clone https://github.com/timborovkov/CoonNest.git .
+git clone https://github.com/timborovkov/raccoon-nest.git .
 ```
 
 Set up Syncthing (once deployed — next phase) to replicate `~/runbook` both ways.
@@ -282,7 +282,7 @@ vim CHANGELOG.md
 
 Add an entry:
 ```
-## 2026-XX-XX — coonnest-main base install
+## 2026-XX-XX — raccoonnest-main base install
 - Ubuntu 24.04 LTS installed
 - Base hardening: UFW, fail2ban, unattended-upgrades
 - SSH key auth enabled
@@ -294,13 +294,13 @@ Add an entry:
 
 ```bash
 git add CHANGELOG.md
-git commit -m "Base install of coonnest-main"
+git commit -m "Base install of raccoonnest-main"
 git push
 ```
 
 ## Verification checklist
 
-- [ ] `ssh tim@coonnest-main` works from laptop on cellular (via Tailscale)
+- [ ] `ssh tim@raccoonnest-main` works from laptop on cellular (via Tailscale)
 - [ ] `sudo ufw status` shows default deny, SSH and tailscale0 allowed
 - [ ] `sudo systemctl is-active fail2ban` returns "active"
 - [ ] `mount | grep /mnt/data` shows the data drive mounted

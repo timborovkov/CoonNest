@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-04-18
 **Time:** 2 hours (plus skill-vetting time)
-**Prerequisites:** Coolify, Cloudflare Tunnel, `coonnest-ai-1` for Ollama fallback, Telegram account, OpenAI API key
+**Prerequisites:** Coolify, Cloudflare Tunnel, `raccoonnest-ai-1` for Ollama fallback, Telegram account, OpenAI API key
 
 ## Philosophy
 
@@ -81,7 +81,7 @@ networks:
 
 ## Step 3: Egress firewall (optional, recommended)
 
-Restrict what destinations OpenClaw can reach. On `coonnest-main`:
+Restrict what destinations OpenClaw can reach. On `raccoonnest-main`:
 
 ```bash
 sudo vim /etc/docker/daemon.json
@@ -91,7 +91,7 @@ If you want fine-grained network policy, use a Docker-aware tool like `firejail`
 
 Simpler approach: allow only HTTPS outbound, block everything else:
 ```bash
-# On coonnest-main, identify openclaw-net interface:
+# On raccoonnest-main, identify openclaw-net interface:
 ip link | grep openclaw
 
 # Add iptables rule blocking local subnet from openclaw bridge:
@@ -101,13 +101,13 @@ sudo iptables -I FORWARD -i br-<openclaw-bridge-id> -d 10.0.0.0/8 -j DROP   # Ta
 
 Persist with `iptables-save` + `netfilter-persistent`.
 
-**Cleaner:** use the container option `internal: true` on the network and add explicit egress only for `api.openai.com`, `api.telegram.org`, `coonnest-ai-1:11434`. This is more setup but tighter.
+**Cleaner:** use the container option `internal: true` on the network and add explicit egress only for `api.openai.com`, `api.telegram.org`, `raccoonnest-ai-1:11434`. This is more setup but tighter.
 
 ## Step 4: Telegram bot setup
 
 1. Telegram → message **@BotFather** → `/newbot`
-2. Name: `CoonNest Agent`
-3. Username: `coonnest_tim_bot` (must be unique, end in `_bot`)
+2. Name: `RaccoonNest Agent`
+3. Username: `raccoonnest_tim_bot` (must be unique, end in `_bot`)
 4. Copy the bot token → save to Vaultwarden as `TELEGRAM_BOT_TOKEN`
 5. `/setprivacy` → disable group privacy (so bot can see commands in groups if you add it to any)
 6. Get **your Telegram user ID**: message `@userinfobot` → copy ID (a number like `123456789`)
@@ -126,7 +126,7 @@ Create `/mnt/data/openclaw/config/openclaw.json`:
     },
     "fallback": {
       "type": "openai-compatible",
-      "base_url": "http://coonnest-ai-1:11434/v1",
+      "base_url": "http://raccoonnest-ai-1:11434/v1",
       "api_key": "ollama-not-required",
       "model": "qwen2.5:14b"
     }
@@ -189,7 +189,7 @@ Open Telegram → find your bot → `/start`. OpenClaw should respond.
 
 Try:
 - "Hello, who are you?"
-- "What's my CoonNest status?" (won't work yet — no skill installed)
+- "What's my RaccoonNest status?" (won't work yet — no skill installed)
 - "What tools do you have?"
 
 ## Step 9: Install first skills
@@ -214,7 +214,7 @@ Try:
 
 | Skill | Source | What it does | Vet |
 |---|---|---|---|
-| `coonnest-status` | Write yourself | Curl status pages, report | Low risk (read-only HTTP) |
+| `raccoonnest-status` | Write yourself | Curl status pages, report | Low risk (read-only HTTP) |
 | `github-readonly` | First-party or simple custom | List issues, read repos using your PAT | Medium risk — PAT scope narrowly |
 | `calcom-check` | Custom using Cal.com API | Read calendar availability | Low risk |
 | `paperless-search` | Custom using Paperless API | Search receipts | Low risk |
@@ -236,22 +236,22 @@ Every skill installed on this OpenClaw instance, with provenance and last-vetted
 
 ## Installed
 
-### coonnest-status (custom, v1)
-- Source: `coonnest/openclaw-skills/coonnest-status/` (this repo)
+### raccoonnest-status (custom, v1)
+- Source: `raccoonnest/openclaw-skills/raccoonnest-status/` (this repo)
 - Last vetted: 2026-XX-XX
 - Capabilities: HTTP GET to status endpoints on `*.<primary-domain>`
 - Secrets used: none
 - Risk: low
 
 ### github-readonly (custom, v1)
-- Source: `coonnest/openclaw-skills/github-readonly/` (this repo)
+- Source: `raccoonnest/openclaw-skills/github-readonly/` (this repo)
 - Last vetted: 2026-XX-XX
 - Capabilities: GitHub API calls (read only: issues, repo metadata)
 - Secrets used: `GITHUB_PAT_READONLY` (scope: `repo:read`)
 - Risk: medium — token has read access; can't push/delete
 
 ### calcom-check (custom, v1)
-- Source: `coonnest/openclaw-skills/calcom-check/`
+- Source: `raccoonnest/openclaw-skills/calcom-check/`
 - Last vetted: 2026-XX-XX
 - Capabilities: HTTP GET to Cal.com API
 - Secrets used: `CALCOM_API_KEY` (read-only scope)
@@ -277,9 +277,9 @@ Every skill installed on this OpenClaw instance, with provenance and last-vetted
 
 ## Escalation: third-box isolation
 
-If Docker sandbox proves insufficient (you add a skill that breaks out, or risk tolerance demands stronger isolation), the fallback is a dedicated box `coonnest-agent`:
+If Docker sandbox proves insufficient (you add a skill that breaks out, or risk tolerance demands stronger isolation), the fallback is a dedicated box `raccoonnest-agent`:
 
-1. Buy another small mini PC (same hardware class as `coonnest-main`, ~€100-180)
+1. Buy another small mini PC (same hardware class as `raccoonnest-main`, ~€100-180)
 2. Install Ubuntu with LUKS, Docker, Tailscale
 3. Add to Coolify as a third server
 4. Move OpenClaw there — completely separate OS kernel from your primary infra

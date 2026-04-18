@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-04-18
 
-When CoonNest comes up for the first time, things from your previous life need to move into it. This runbook indexes those migrations.
+When RaccoonNest comes up for the first time, things from your previous life need to move into it. This runbook indexes those migrations.
 
 ## Sources → targets
 
@@ -44,7 +44,7 @@ No bulk import needed. Paperless-ngx is for new documents going forward.
 For old papers that you want digitized:
 1. Scan with phone (any app works — Adobe Scan, native Notes app, Microsoft Lens)
 2. Save to Syncthing-monitored folder on phone
-3. Syncthing replicates to `coonnest-main:/mnt/data/paperless/consume/`
+3. Syncthing replicates to `raccoonnest-main:/mnt/data/paperless/consume/`
 4. Paperless picks up, OCRs, ingests
 5. You tag in Paperless UI
 
@@ -81,7 +81,7 @@ For accounting records (multi-year retention) and the future custom finance tool
 Monthly cadence:
 1. Open Revolut app → Statements → download as CSV
 2. Save to a Syncthing-monitored folder, e.g., `~/Sync/financial/revolut/YYYY-MM.csv`
-3. Syncs to `coonnest-main:/mnt/data/sync/financial/revolut/`
+3. Syncs to `raccoonnest-main:/mnt/data/sync/financial/revolut/`
 4. Lives there for future custom tool to ingest
 
 Monthly calendar reminder: 5th of each month.
