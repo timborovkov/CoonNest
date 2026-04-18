@@ -33,14 +33,14 @@
 ```
 
 ```
-   ______                  _   __          __
-  / ____/___  ____  ____  / | / /__  _____/ /_
- / /   / __ \/ __ \/ __ \/  |/ / _ \/ ___/ __/
-/ /___/ /_/ / /_/ / / / / /|  /  __(__  ) /_
-\____/\____/\____/_/ /_/_/ |_/\___/____/\__/
+    ____                                       _   __          __ 
+   / __ \____ _______________  ____  ____     / | / /__  _____/ /_
+  / /_/ / __ `/ ___/ ___/ __ \/ __ \/ __ \   /  |/ / _ \/ ___/ __/
+ / _, _/ /_/ / /__/ /__/ /_/ / /_/ / / / /  / /|  /  __(__  ) /_  
+/_/ |_|\__,_/\___/\___/\____/\____/_/ /_/  /_/ |_/\___/____/\__/  
 ```
 
-# CoonNest
+# RaccoonNest
 
 **A multi-purpose home cloud — personal infrastructure, local AI, and a place to tinker.**
 
@@ -64,7 +64,7 @@ By **Tim Borovkov** · [timb.dev](https://timb.dev) · 2026
 
 ## What is this
 
-CoonNest is my home server setup. Two-to-three small boxes, always on, accessible from anywhere via Tailscale + Cloudflare Tunnel, fully recoverable from a USB stick.
+RaccoonNest is my home server setup. Two-to-three small boxes, always on, accessible from anywhere via Tailscale + Cloudflare Tunnel, fully recoverable from a USB stick.
 
 It will run:
 
@@ -80,7 +80,7 @@ It will run:
 - 📅 **Calendar booking** — Cal.com
 - 🧾 **Receipt bucket** — Paperless-ngx
 - 🔐 **Password manager** — self-hosted Vaultwarden
-- 💰 **Crypto portfolio (read-only)** — Rotki (Trezor Safe 3 for keys, never on CoonNest)
+- 💰 **Crypto portfolio (read-only)** — Rotki (Trezor Safe 3 for keys, never on RaccoonNest)
 - 🎮 **Minecraft server** — toggleable
 - 🦝 **A small ASCII raccoon, in many places**
 
@@ -99,7 +99,7 @@ It will run:
                      Home router
                           │
             ┌──────────┬──┴──┬───────────┐
-      coonnest-main (ai-1) (agent?)
+      raccoonnest-main (ai-1) (agent?)
        Mini PC     GPU    optional
                    desktop 3rd box
             │      │       │
@@ -116,14 +116,14 @@ Start with [`plan/README.md`](./plan/README.md) — it's the table of contents f
 
 You probably shouldn't follow this literally — it's tuned to my situation (EU, specific apps, specific domains, specific identity, …). But it's licensed permissively if you want to adapt it, and maybe build your home cloud with mine as a template to guide you.
 
-## Why "CoonNest"?
+## Why "RaccoonNest"?
 
 Short for "Raccoon Nest." The raccoon is the project mascot — opportunistic, scrappy, lives in your attic and figures out how to get into things. Fits the homelab vibe.
 
 ## Repo structure
 
 ```
-CoonNest/
+RaccoonNest/
 ├── README.md                        (this file)
 ├── CHANGELOG.md                     (placeholder — nothing shipped yet)
 ├── LICENSE                          MIT
@@ -169,7 +169,7 @@ The distinction between `plan/` and `docs/` is deliberate: `plan/` is what I *in
 | Git + Registry | Forgejo |
 | Calendar | Cal.com |
 | Receipts | Paperless-ngx |
-| Crypto tracking | Rotki + Trezor Safe 3 (wallet never touches CoonNest) |
+| Crypto tracking | Rotki + Trezor Safe 3 (wallet never touches RaccoonNest) |
 | Build pipeline | GitHub Actions → GHCR / Forgejo → Coolify pull |
 
 ## Secrets

@@ -5,7 +5,7 @@
 
 ## Context
 
-CoonNest needs:
+RaccoonNest needs:
 - A stable public IP for DNS A records (Minecraft, Forgejo SSH port forward)
 - Client IP whitelisting (Azure, AWS, database access for client work — avoids the "my VPN exit IP changes and my access breaks" problem)
 - Reliable fibre with low contention

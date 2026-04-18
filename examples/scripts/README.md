@@ -1,21 +1,21 @@
 # Scripts
 
-Operational scripts for CoonNest. Designed to be run on the boxes, not your laptop (with exceptions noted).
+Operational scripts for RaccoonNest. Designed to be run on the boxes, not your laptop (with exceptions noted).
 
 ## Overview
 
 | Script | Runs on | Invoked by | Purpose |
 |---|---|---|---|
 | `bootstrap.sh` | fresh recovery target | you, manually from recovery USB | Dispatcher: detects box, decrypts config, calls sub-script |
-| `bootstrap-main.sh` | fresh `coonnest-main` | `bootstrap.sh` | Provisions main box from scratch |
-| `bootstrap-ai.sh` | fresh `coonnest-ai-N` | `bootstrap.sh` | Provisions any AI box (handles NVIDIA stack) |
-| `backup.sh` | `coonnest-main` | cron (03:00 nightly) | Postgres dumps → rsync from ai-1 → restic local + B2 → retention |
-| `test-restore.sh` | `coonnest-main` | cron quarterly + manual | Verifies restore actually works (local + B2 + integrity) |
-| `backup-status.sh` | `coonnest-main` | manual + quarterly | Snapshot count vs policy; repo sizes; free space |
-| `power.sh` | `coonnest-main` | you, via SSH | Smart-plug remote power control |
-| `disk-alert.sh` | `coonnest-main` + `coonnest-ai-1` | cron hourly | Ntfy alert if any mount >85% |
+| `bootstrap-main.sh` | fresh `raccoonnest-main` | `bootstrap.sh` | Provisions main box from scratch |
+| `bootstrap-ai.sh` | fresh `raccoonnest-ai-N` | `bootstrap.sh` | Provisions any AI box (handles NVIDIA stack) |
+| `backup.sh` | `raccoonnest-main` | cron (03:00 nightly) | Postgres dumps → rsync from ai-1 → restic local + B2 → retention |
+| `test-restore.sh` | `raccoonnest-main` | cron quarterly + manual | Verifies restore actually works (local + B2 + integrity) |
+| `backup-status.sh` | `raccoonnest-main` | manual + quarterly | Snapshot count vs policy; repo sizes; free space |
+| `power.sh` | `raccoonnest-main` | you, via SSH | Smart-plug remote power control |
+| `disk-alert.sh` | `raccoonnest-main` + `raccoonnest-ai-1` | cron hourly | Ntfy alert if any mount >85% |
 | `status.sh` | any box | you, via SSH | One-screen health overview |
-| `generate-banner.sh` | laptop (or any) | you | Regenerate figlet CoonNest title |
+| `generate-banner.sh` | laptop (or any) | you | Regenerate figlet RaccoonNest title |
 
 ## Running these scripts
 
@@ -26,7 +26,7 @@ All require `bash`, most require `sudo` (they modify system state or read root-o
 `bootstrap*.sh`:
 - fresh Ubuntu 24.04 LTS with sudo-capable user
 - age CLI (installed by the dispatcher if missing)
-- `coonnest-config.json.age` and `secrets.env.age` in the working directory
+- `raccoonnest-config.json.age` and `secrets.env.age` in the working directory
 - age private key path (prompted)
 
 `backup.sh`, `test-restore.sh`:
@@ -62,13 +62,13 @@ cp scripts/status.sh /root/scripts/
 chmod +x /root/scripts/*.sh
 ```
 
-Or let `bootstrap-main.sh` install them from `/tmp/coonnest-repo/scripts/` as part of provisioning.
+Or let `bootstrap-main.sh` install them from `/tmp/raccoonnest-repo/scripts/` as part of provisioning.
 
 ## Scheduling (cron)
 
 After `backup.sh` is installed, crontab:
 ```
-# CoonNest nightly backup
+# RaccoonNest nightly backup
 0 3 * * * /root/scripts/backup.sh
 
 # Disk usage hourly

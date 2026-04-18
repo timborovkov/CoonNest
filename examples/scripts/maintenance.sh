@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# maintenance.sh — Weekly automated maintenance for CoonNest.
+# maintenance.sh — Weekly automated maintenance for RaccoonNest.
 #
 # Cron: 0 6 * * 0 (Sunday 06:00)
 #
@@ -16,9 +16,9 @@
 
 set -euo pipefail
 
-LOG="/var/log/coonnest-maintenance-$(date +%Y-%m-%d).log"
+LOG="/var/log/raccoonnest-maintenance-$(date +%Y-%m-%d).log"
 NTFY_URL="https://ntfy.sh/$(cat /root/.ntfy-topic)"
-CONFIG="/root/.coonnest-config.json"
+CONFIG="/root/.raccoonnest-config.json"
 
 log()  { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$LOG"; }
 warn() { echo "$(date '+%Y-%m-%d %H:%M:%S') WARN: $*" | tee -a "$LOG"; }
@@ -76,7 +76,7 @@ if [ -f /root/.restic-env ]; then
         BUDGET_GB=600   # adjust per your plan; ntfy if exceeded
         log "    B2 usage: ${SIZE_GB}GB (budget ${BUDGET_GB}GB)"
         if [ -n "$SIZE_GB" ] && (( $(echo "$SIZE_GB > $BUDGET_GB * 0.8" | bc -l 2>/dev/null) )); then
-            notify "CoonNest: B2 usage at ${SIZE_GB}GB (>80% of ${BUDGET_GB}GB budget)"
+            notify "RaccoonNest: B2 usage at ${SIZE_GB}GB (>80% of ${BUDGET_GB}GB budget)"
         fi
     else
         warn "could not get B2 stats"
@@ -97,7 +97,7 @@ if command -v fwupdmgr > /dev/null 2>&1; then
     UPDATES=$(fwupdmgr get-updates --json 2>/dev/null | jq -r '.Devices[]?.Releases[]?.Version' 2>/dev/null | wc -l)
     if [ "$UPDATES" -gt 0 ]; then
         log "    $UPDATES firmware updates available — review with: sudo fwupdmgr get-updates"
-        notify "CoonNest [$(hostname)]: $UPDATES firmware updates available"
+        notify "RaccoonNest [$(hostname)]: $UPDATES firmware updates available"
     else
         log "    no firmware updates"
     fi
@@ -110,4 +110,4 @@ fi
 log "==================== Maintenance complete ===================="
 log "Report at $LOG"
 
-notify "CoonNest weekly maintenance: OK ($(date '+%Y-%m-%d'))"
+notify "RaccoonNest weekly maintenance: OK ($(date '+%Y-%m-%d'))"

@@ -1,17 +1,17 @@
-# Runbook: Full Setup of `coonnest-ai-1`
+# Runbook: Full Setup of `raccoonnest-ai-1`
 
 **Last updated:** 2026-04-18
 **Time:** 2-3 hours
-**Prerequisites:** Hardware assembled (GPU installed), Ubuntu installer USB, `coonnest-main` operational and on Tailscale
+**Prerequisites:** Hardware assembled (GPU installed), Ubuntu installer USB, `raccoonnest-main` operational and on Tailscale
 
 ## Overview
 
-Same base setup as `coonnest-main` (Ubuntu + SSH + UFW + Tailscale + Docker) plus NVIDIA drivers and container toolkit. See [`full-setup-main.md`](./full-setup-main.md) for the shared steps — this runbook covers **only what's different**.
+Same base setup as `raccoonnest-main` (Ubuntu + SSH + UFW + Tailscale + Docker) plus NVIDIA drivers and container toolkit. See [`full-setup-main.md`](./full-setup-main.md) for the shared steps — this runbook covers **only what's different**.
 
 ## Step 1: Ubuntu install
 
 Identical to `full-setup-main.md` Step 1, except:
-- Hostname: **`coonnest-ai-1`**
+- Hostname: **`raccoonnest-ai-1`**
 - **Do not install NVIDIA drivers during Ubuntu installer** — we'll do it cleanly post-install
 - Import SSH keys from GitHub: yes (`timborovkov`)
 
@@ -21,7 +21,7 @@ Verify IP matches router DHCP reservation (e.g., `192.168.1.51`).
 
 Follow `full-setup-main.md` Steps 2-5 identically (apt upgrade, essential tools, SSH key lockdown, UFW, Tailscale with `--ssh`).
 
-**One difference:** do NOT yet deploy Coolify here. Coolify runs on `coonnest-main` only; this box will be added as a "Coolify Server" later.
+**One difference:** do NOT yet deploy Coolify here. Coolify runs on `raccoonnest-main` only; this box will be added as a "Coolify Server" later.
 
 ## Step 3: NVIDIA drivers
 
@@ -105,7 +105,7 @@ echo "/dev/mapper/data /mnt/data ext4 defaults,nofail 0 2" | sudo tee -a /etc/fs
 sudo update-initramfs -u
 ```
 
-No separate `/mnt/backup` — AI-1 doesn't need a local backup drive. Its data is backed up by `coonnest-main` via rsync over tailnet.
+No separate `/mnt/backup` — AI-1 doesn't need a local backup drive. Its data is backed up by `raccoonnest-main` via rsync over tailnet.
 
 ## Step 7: Service directories
 
@@ -114,11 +114,11 @@ sudo mkdir -p /mnt/data/{notebooks,lora-outputs,training-data,models,comfyui,whi
 sudo chown -R $USER:$USER /mnt/data
 ```
 
-## Step 8: SSH key from `coonnest-main` for rsync backups
+## Step 8: SSH key from `raccoonnest-main` for rsync backups
 
-So `coonnest-main`'s backup script can pull data from here:
+So `raccoonnest-main`'s backup script can pull data from here:
 
-On `coonnest-main`:
+On `raccoonnest-main`:
 ```bash
 # If not already generated:
 sudo ssh-keygen -t ed25519 -f /root/.ssh/id_ed25519 -N ""
@@ -127,16 +127,16 @@ sudo ssh-keygen -t ed25519 -f /root/.ssh/id_ed25519 -N ""
 sudo cat /root/.ssh/id_ed25519.pub
 ```
 
-On `coonnest-ai-1`, add that pubkey to `~/.ssh/authorized_keys` for user `tim`:
+On `raccoonnest-ai-1`, add that pubkey to `~/.ssh/authorized_keys` for user `tim`:
 ```bash
-echo "ssh-ed25519 AAAAC... root@coonnest-main" >> ~/.ssh/authorized_keys
+echo "ssh-ed25519 AAAAC... root@raccoonnest-main" >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-Test from `coonnest-main`:
+Test from `raccoonnest-main`:
 ```bash
-sudo ssh tim@coonnest-ai-1 "hostname"
-# Should print: coonnest-ai-1
+sudo ssh tim@raccoonnest-ai-1 "hostname"
+# Should print: raccoonnest-ai-1
 ```
 
 ## Step 9: Install Ollama (bare-metal, not containerized)
@@ -183,12 +183,12 @@ sudo apt install -y figlet landscape-common
 
 ## Step 11: Verification
 
-- [ ] `ssh tim@coonnest-ai-1` works from phone on cellular (via Tailscale)
+- [ ] `ssh tim@raccoonnest-ai-1` works from phone on cellular (via Tailscale)
 - [ ] `nvidia-smi` shows GPU
 - [ ] `docker run --rm --gpus all nvidia/cuda:12.4.0-base-ubuntu22.04 nvidia-smi` works
 - [ ] `mount | grep /mnt/data` shows data drive
 - [ ] `curl http://localhost:11434/api/tags` lists pulled models
-- [ ] `ssh tim@coonnest-ai-1` works from `coonnest-main` passwordlessly (key auth)
+- [ ] `ssh tim@raccoonnest-ai-1` works from `raccoonnest-main` passwordlessly (key auth)
 - [ ] Reboot: everything comes back automatically
 
 ## Troubleshooting

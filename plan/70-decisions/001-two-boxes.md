@@ -5,7 +5,7 @@
 
 ## Context
 
-CoonNest needs to provide always-on personal infrastructure (cloud, VPN, hosting, backups) AND local AI compute (LLMs, image gen, voice). These have different lifecycles, power profiles, and reliability needs:
+RaccoonNest needs to provide always-on personal infrastructure (cloud, VPN, hosting, backups) AND local AI compute (LLMs, image gen, voice). These have different lifecycles, power profiles, and reliability needs:
 
 - **Infra** wants: cheap, low-power (10W idle), boring, always running
 - **AI** wants: GPU, lots of power (70W+ idle, 350W+ under load), upgradeable, occasional restarts
@@ -19,12 +19,12 @@ Putting both on one box means:
 
 Two physical boxes:
 
-- **`coonnest-main`** — used mini PC (Lenovo M720q class), ~€100-180, i5 8th gen+, no GPU. Runs infrastructure: Coolify controller, Immich, Syncthing, Forgejo, Cal.com, OpenClaw, Rotki, Paperless, monitoring, backups, Cloudflare Tunnel.
-- **`coonnest-ai-1`** — used SFF workstation + GPU, ~€464-818 total (with 3060). Runs AI services: Ollama, Open WebUI, ComfyUI, Whisper, TTS, Jupyter.
+- **`raccoonnest-main`** — used mini PC (Lenovo M720q class), ~€100-180, i5 8th gen+, no GPU. Runs infrastructure: Coolify controller, Immich, Syncthing, Forgejo, Cal.com, OpenClaw, Rotki, Paperless, monitoring, backups, Cloudflare Tunnel.
+- **`raccoonnest-ai-1`** — used SFF workstation + GPU, ~€464-818 total (with 3060). Runs AI services: Ollama, Open WebUI, ComfyUI, Whisper, TTS, Jupyter.
 
-Both always on. Both on Tailscale. Coolify on `coonnest-main` manages deployments to both.
+Both always on. Both on Tailscale. Coolify on `raccoonnest-main` manages deployments to both.
 
-Optional third box (`coonnest-agent`, P3 upgrade) if OpenClaw sandboxing on `coonnest-main` proves insufficient.
+Optional third box (`raccoonnest-agent`, P3 upgrade) if OpenClaw sandboxing on `raccoonnest-main` proves insufficient.
 
 ## Consequences
 
@@ -34,7 +34,7 @@ Optional third box (`coonnest-agent`, P3 upgrade) if OpenClaw sandboxing on `coo
 - Lifecycle separation: swap GPU without disrupting backups/services
 - Incremental purchase: buy main first (P1), AI when funds allow (P2)
 - Power efficiency for the always-on workloads
-- Room to grow: more AI boxes added as servers in Coolify (`coonnest-ai-2`, etc.)
+- Room to grow: more AI boxes added as servers in Coolify (`raccoonnest-ai-2`, etc.)
 
 ### Negative
 

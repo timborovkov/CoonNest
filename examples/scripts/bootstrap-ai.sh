@@ -1,17 +1,17 @@
 #!/bin/bash
 #
-# bootstrap-ai.sh — provision a fresh coonnest-ai-N box.
+# bootstrap-ai.sh — provision a fresh raccoonnest-ai-N box.
 #
 # Called by bootstrap.sh. Receives:
 #   $1 = box suffix (e.g., "ai-1", "ai-2")
-#   $2 = path to decrypted coonnest-config.json
+#   $2 = path to decrypted raccoonnest-config.json
 #   $3 = path to decrypted secrets.env
 #
 # Works for any AI box number. Just make sure the box has an entry in
-# coonnest-config.json under `boxes` with hostname "coonnest-$1".
+# raccoonnest-config.json under `boxes` with hostname "raccoonnest-$1".
 #
 # What this does:
-#   1. Set hostname (coonnest-ai-N)
+#   1. Set hostname (raccoonnest-ai-N)
 #   2. apt upgrade + install base packages
 #   3. Harden SSH
 #   4. UFW + fail2ban
@@ -21,11 +21,11 @@
 #   8. Install Docker
 #   9. LUKS-format + mount data drive
 #   10. Install Ollama (bare-metal)
-#   11. Accept coonnest-main's SSH key for rsync
+#   11. Accept raccoonnest-main's SSH key for rsync
 #
 # Idempotent. AI boxes don't restore from B2 directly — their data is
-# mirrored to coonnest-main and backed up from there; on fresh AI box,
-# rsync from coonnest-main's ai-mirror/ repopulates.
+# mirrored to raccoonnest-main and backed up from there; on fresh AI box,
+# rsync from raccoonnest-main's ai-mirror/ repopulates.
 
 set -euo pipefail
 
@@ -42,7 +42,7 @@ ok()   { echo -e "\033[0;32m✓\033[0m $*"; }
 warn() { echo -e "\033[0;33m⚠\033[0m $*"; }
 fail() { echo -e "\033[0;31m✗\033[0m $*" >&2; exit 1; }
 
-HOSTNAME="coonnest-$BOX_SUFFIX"
+HOSTNAME="raccoonnest-$BOX_SUFFIX"
 LINUX_USER=$(jq -r '.owner.linux_user' "$CONFIG")
 
 [ -z "$LINUX_USER" ] && fail "linux_user not in config"
@@ -71,7 +71,7 @@ ok "base packages installed"
 # --- 3. SSH hardening ---
 
 log "[3/11] SSH hardening..."
-cat > /etc/ssh/sshd_config.d/coonnest.conf <<EOF
+cat > /etc/ssh/sshd_config.d/raccoonnest.conf <<EOF
 PermitRootLogin no
 PasswordAuthentication no
 PubkeyAuthentication yes
@@ -174,7 +174,7 @@ else
     if [ "$CONFIRM" = "yes" ]; then
         echo -n "$LUKS_DATA_PASSPHRASE" | cryptsetup luksFormat "$DATA_DISK" --key-file=-
         echo -n "$LUKS_DATA_PASSPHRASE" | cryptsetup luksOpen "$DATA_DISK" data --key-file=-
-        mkfs.ext4 -L coonnest-ai-data /dev/mapper/data > /dev/null
+        mkfs.ext4 -L raccoonnest-ai-data /dev/mapper/data > /dev/null
         mkdir -p /mnt/data
         mount /dev/mapper/data /mnt/data
 
@@ -216,21 +216,21 @@ systemctl restart ollama
 ufw allow in on tailscale0 to any port 11434 > /dev/null
 ok "Ollama configured (listen 0.0.0.0:11434, models at /mnt/data/models)"
 
-# --- 11. Accept coonnest-main's key for rsync ---
+# --- 11. Accept raccoonnest-main's key for rsync ---
 
-log "[11/11] Authorizing coonnest-main for rsync..."
-if [ -n "${COONNEST_MAIN_PUBKEY:-}" ]; then
+log "[11/11] Authorizing raccoonnest-main for rsync..."
+if [ -n "${RACCOONNEST_MAIN_PUBKEY:-}" ]; then
     AUTH_KEYS="/home/$LINUX_USER/.ssh/authorized_keys"
     mkdir -p "/home/$LINUX_USER/.ssh"
     chmod 700 "/home/$LINUX_USER/.ssh"
-    if ! grep -qF "$COONNEST_MAIN_PUBKEY" "$AUTH_KEYS" 2>/dev/null; then
-        echo "$COONNEST_MAIN_PUBKEY" >> "$AUTH_KEYS"
+    if ! grep -qF "$RACCOONNEST_MAIN_PUBKEY" "$AUTH_KEYS" 2>/dev/null; then
+        echo "$RACCOONNEST_MAIN_PUBKEY" >> "$AUTH_KEYS"
     fi
     chmod 600 "$AUTH_KEYS"
     chown -R "$LINUX_USER:$LINUX_USER" "/home/$LINUX_USER/.ssh"
-    ok "coonnest-main SSH key authorized for rsync"
+    ok "raccoonnest-main SSH key authorized for rsync"
 else
-    warn "COONNEST_MAIN_PUBKEY not in secrets.env — add manually before backup runs"
+    warn "RACCOONNEST_MAIN_PUBKEY not in secrets.env — add manually before backup runs"
 fi
 
 # --- Done ---
@@ -241,11 +241,11 @@ echo
 echo "Next manual steps:"
 echo "  1. Reboot (required for NVIDIA drivers): sudo reboot"
 echo "  2. After reboot, verify: nvidia-smi && docker run --rm --gpus all nvidia/cuda:12.4.0-base-ubuntu22.04 nvidia-smi"
-echo "  3. In Coolify UI on coonnest-main: Servers → Add Server: $HOSTNAME"
+echo "  3. In Coolify UI on raccoonnest-main: Servers → Add Server: $HOSTNAME"
 echo "     (see runbook: add-coolify-server.md)"
 echo "  4. Deploy AI services via Coolify targeting this box"
 echo "     (see runbook: ai-services-setup.md)"
-echo "  5. From coonnest-main: verify rsync works:"
+echo "  5. From raccoonnest-main: verify rsync works:"
 echo "       sudo ssh $LINUX_USER@$HOSTNAME hostname"
 echo "  6. Pull starter Ollama models:"
 echo "       ollama pull llama3.2:3b qwen2.5:7b qwen2.5:14b"

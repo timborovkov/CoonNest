@@ -31,7 +31,7 @@ services:
       SMTP_PORT: "587"
       SMTP_SECURITY: "starttls"
       SMTP_FROM: "vault@<primary-domain>"
-      SMTP_FROM_NAME: "CoonNest Vault"
+      SMTP_FROM_NAME: "RaccoonNest Vault"
       SMTP_USERNAME: "resend"
       SMTP_PASSWORD: "${RESEND_API_KEY}"
 

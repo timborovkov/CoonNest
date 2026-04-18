@@ -1,4 +1,4 @@
-# Hardware: `coonnest-ai-1`
+# Hardware: `raccoonnest-ai-1`
 
 **Last updated:** 2026-04-18 (template — fill in after purchase)
 
@@ -24,12 +24,12 @@
 
 ## Physical location
 
-_(e.g., "next to coonnest-main on the same shelf, left side")_
+_(e.g., "next to raccoonnest-main on the same shelf, left side")_
 
 ## Network
 
 - DHCP reservation: `192.168.1.51`
-- MAC address: _(private, in `coonnest-config.json`)_
+- MAC address: _(private, in `raccoonnest-config.json`)_
 
 ## Power
 
@@ -95,7 +95,7 @@ _(log as discovered)_
 
 ## Related
 
-- [`10-hardware/coonnest-main.md`](./coonnest-main.md)
+- [`10-hardware/raccoonnest-main.md`](./raccoonnest-main.md)
 - [`60-runbooks/full-setup-ai.md`](../60-runbooks/full-setup-ai.md)
 - [`60-runbooks/swap-gpu.md`](../60-runbooks/swap-gpu.md)
-- [`60-runbooks/replace-coonnest-ai.md`](../60-runbooks/replace-coonnest-ai.md)
+- [`60-runbooks/replace-raccoonnest-ai.md`](../60-runbooks/replace-raccoonnest-ai.md)

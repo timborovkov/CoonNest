@@ -1,9 +1,9 @@
 #!/bin/bash
 #
-# bootstrap-main.sh — provision a fresh coonnest-main box.
+# bootstrap-main.sh — provision a fresh raccoonnest-main box.
 #
 # Called by bootstrap.sh. Receives:
-#   $1 = path to decrypted coonnest-config.json
+#   $1 = path to decrypted raccoonnest-config.json
 #   $2 = path to decrypted secrets.env
 #
 # What this does:
@@ -36,7 +36,7 @@ fail() { echo -e "\033[0;31m✗\033[0m $*" >&2; exit 1; }
 
 # --- Extract config values ---
 
-HOSTNAME=$(jq -r '.boxes."coonnest-main".hostname' "$CONFIG")
+HOSTNAME=$(jq -r '.boxes."raccoonnest-main".hostname' "$CONFIG")
 LINUX_USER=$(jq -r '.owner.linux_user' "$CONFIG")
 OWNER_EMAIL=$(jq -r '.owner.email' "$CONFIG")
 B2_BUCKET=$(jq -r '.backup.b2_bucket' "$CONFIG")
@@ -78,8 +78,8 @@ ok "unattended-upgrades configured"
 # --- 3. SSH hardening ---
 
 log "[3/10] Hardening SSH..."
-cat > /etc/ssh/sshd_config.d/coonnest.conf <<EOF
-# CoonNest SSH hardening
+cat > /etc/ssh/sshd_config.d/raccoonnest.conf <<EOF
+# RaccoonNest SSH hardening
 PermitRootLogin no
 PasswordAuthentication no
 PubkeyAuthentication yes
@@ -165,7 +165,7 @@ else
         if [ "$CONFIRM" = "yes" ]; then
             echo -n "$LUKS_DATA_PASSPHRASE" | cryptsetup luksFormat "$DATA_DISK" --key-file=-
             echo -n "$LUKS_DATA_PASSPHRASE" | cryptsetup luksOpen "$DATA_DISK" data --key-file=-
-            mkfs.ext4 -L coonnest-data /dev/mapper/data > /dev/null
+            mkfs.ext4 -L raccoonnest-data /dev/mapper/data > /dev/null
             mkdir -p /mnt/data
             mount /dev/mapper/data /mnt/data
 
@@ -207,7 +207,7 @@ else
     if [ "$CONFIRM" = "yes" ]; then
         echo -n "$LUKS_BACKUP_PASSPHRASE" | cryptsetup luksFormat "$BACKUP_DISK" --key-file=-
         echo -n "$LUKS_BACKUP_PASSPHRASE" | cryptsetup luksOpen "$BACKUP_DISK" backup --key-file=-
-        mkfs.ext4 -L coonnest-backup /dev/mapper/backup > /dev/null
+        mkfs.ext4 -L raccoonnest-backup /dev/mapper/backup > /dev/null
         mkdir -p /mnt/backup
         mount /dev/mapper/backup /mnt/backup
 
@@ -295,20 +295,20 @@ log "[10/10] Installing cron jobs..."
 echo "$NTFY_TOPIC" > /root/.ntfy-topic
 chmod 600 /root/.ntfy-topic
 
-# Copy scripts from /tmp/coonnest-repo/scripts/ if present
-if [ -d /tmp/coonnest-repo/scripts ]; then
+# Copy scripts from /tmp/raccoonnest-repo/scripts/ if present
+if [ -d /tmp/raccoonnest-repo/scripts ]; then
     mkdir -p /root/scripts
-    cp /tmp/coonnest-repo/scripts/backup.sh /root/scripts/ 2>/dev/null || true
-    cp /tmp/coonnest-repo/scripts/test-restore.sh /root/scripts/ 2>/dev/null || true
-    cp /tmp/coonnest-repo/scripts/power.sh /root/scripts/ 2>/dev/null || true
-    cp /tmp/coonnest-repo/scripts/disk-alert.sh /root/scripts/ 2>/dev/null || true
+    cp /tmp/raccoonnest-repo/scripts/backup.sh /root/scripts/ 2>/dev/null || true
+    cp /tmp/raccoonnest-repo/scripts/test-restore.sh /root/scripts/ 2>/dev/null || true
+    cp /tmp/raccoonnest-repo/scripts/power.sh /root/scripts/ 2>/dev/null || true
+    cp /tmp/raccoonnest-repo/scripts/disk-alert.sh /root/scripts/ 2>/dev/null || true
     chmod +x /root/scripts/*.sh 2>/dev/null || true
     ok "scripts installed to /root/scripts/"
 fi
 
 # Install crontab
 cat > /tmp/root.crontab <<EOF
-# CoonNest nightly backup
+# RaccoonNest nightly backup
 0 3 * * * /root/scripts/backup.sh
 # Disk usage check hourly
 0 * * * * /root/scripts/disk-alert.sh 2>/dev/null
@@ -333,6 +333,6 @@ echo "  3. Log into Coolify at http://$HOSTNAME:8000 — restore admin account"
 echo "  4. Follow cloudflare-setup.md to re-link Tunnel to this box"
 echo "  5. In Cloudflare Zero Trust: re-issue cloudflared install command, run here"
 echo "  6. Test one public subdomain: curl -I https://coolify.<primary-domain>"
-echo "  7. Rotate all secrets per replace-coonnest-main.md Step 4"
+echo "  7. Rotate all secrets per replace-raccoonnest-main.md Step 4"
 echo "  8. Update CHANGELOG, commit, push"
 echo

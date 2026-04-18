@@ -48,7 +48,7 @@ If step 4 fails, DON'T continue to step 5. Roll back and debug first.
 **Generate:**
 ```
 platform.openai.com → API keys → + Create new secret key
-Name: "coonnest-openclaw-YYYY-Q_N"
+Name: "raccoonnest-openclaw-YYYY-Q_N"
 Permission: Restricted → minimum needed (probably just "Model capabilities: write", "All endpoints: read")
 ```
 
@@ -114,7 +114,7 @@ Used by OpenClaw to read GitHub data.
 **Generate:**
 - `github.com/settings/tokens` → Generate new token (classic) → Fine-grained
 - Scope: read:repo, read:user, minimal
-- Name: "coonnest-openclaw-YYYY"
+- Name: "raccoonnest-openclaw-YYYY"
 - Expiry: 90 days (so you're forced to rotate)
 
 **Configure:**
@@ -139,11 +139,11 @@ Your ntfy topic name is effectively a shared secret — anyone who knows it can 
 ```bash
 openssl rand -hex 10
 ```
-Prefix with `tim-coonnest-` for readability.
+Prefix with `tim-raccoonnest-` for readability.
 
 **Configure:**
 ```bash
-echo "tim-coonnest-<new-random>" | sudo tee /root/.ntfy-topic
+echo "tim-raccoonnest-<new-random>" | sudo tee /root/.ntfy-topic
 ```
 
 **Verify:**
@@ -191,12 +191,12 @@ openssl rand -base64 48
 
 **Generate:**
 - b2 dashboard → App Keys → Add New
-- Scope: just the `tim-coonnest-backup` bucket, Read+Write, no expiry (we rotate manually)
-- Name: "coonnest-main-restic-YYYY"
+- Scope: just the `tim-raccoonnest-backup` bucket, Read+Write, no expiry (we rotate manually)
+- Name: "raccoonnest-main-restic-YYYY"
 
 **Configure:**
 - Vaultwarden: update "b2-application-key" (keyID + application key)
-- On coonnest-main:
+- On raccoonnest-main:
 ```bash
 sudo vim /root/.restic-env
 # update B2_ACCOUNT_ID and B2_ACCOUNT_KEY
@@ -217,7 +217,7 @@ sudo chmod 600 /root/.restic-env
 
 **Generate:**
 - resend.com → API Keys → Create
-- Name: "coonnest-sending-YYYY"
+- Name: "raccoonnest-sending-YYYY"
 - Scope: sending only, domain `<primary-domain>`
 
 **Configure:**
@@ -292,7 +292,7 @@ Used for programmatic access to `ollama-api.<primary-domain>` (by OpenCode on la
 
 The disk already auto-unlocks via keyfile (not the passphrase), so the passphrase is only used if the keyfile ever fails. Rotating means: add new passphrase, remove old.
 
-**On coonnest-main:**
+**On raccoonnest-main:**
 ```bash
 # For /dev/sda (data drive):
 sudo cryptsetup luksAddKey /dev/sda
@@ -310,7 +310,7 @@ sudo cryptsetup luksRemoveKey /dev/sda
 # Update paper envelope
 ```
 
-Same for `/dev/sdb` (backup drive) and coonnest-ai-1's data drive.
+Same for `/dev/sdb` (backup drive) and raccoonnest-ai-1's data drive.
 
 ---
 
@@ -328,7 +328,7 @@ chmod 600 /tmp/new-restic-pass
 
 # Add new passphrase to both repos
 restic -r /mnt/backup/restic key add --new-password-file /tmp/new-restic-pass
-restic -r b2:tim-coonnest-backup:/restic key add --new-password-file /tmp/new-restic-pass
+restic -r b2:tim-raccoonnest-backup:/restic key add --new-password-file /tmp/new-restic-pass
 
 # Verify — list keys
 restic -r /mnt/backup/restic key list
@@ -344,7 +344,7 @@ restic -r /mnt/backup/restic snapshots | head -5
 # Remove old key
 # Find old key ID in key list output above, then:
 restic -r /mnt/backup/restic key remove <old-key-id>
-restic -r b2:tim-coonnest-backup:/restic key remove <old-key-id>
+restic -r b2:tim-raccoonnest-backup:/restic key remove <old-key-id>
 
 # Update Vaultwarden: "restic-passphrase"
 # Update paper envelope (CRITICAL — this is the key to B2 recovery)
@@ -429,4 +429,4 @@ Every rotation gets a CHANGELOG entry so there's an audit trail:
 
 - [`../50-credentials.md`](../50-credentials.md) — inventory of all secrets and where they live
 - [`ongoing-maintenance.md`](./ongoing-maintenance.md) — schedule context
-- [`replace-coonnest-main.md`](./replace-coonnest-main.md) — rotation checklist after total loss
+- [`replace-raccoonnest-main.md`](./replace-raccoonnest-main.md) — rotation checklist after total loss

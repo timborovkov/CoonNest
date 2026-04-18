@@ -6,7 +6,7 @@
 
 ## Pattern
 
-GitHub Actions builds image → pushes to GHCR → Coolify pulls and deploys. Zero build load on `coonnest-main`.
+GitHub Actions builds image → pushes to GHCR → Coolify pulls and deploys. Zero build load on `raccoonnest-main`.
 
 ## Step 1: Dockerize the Next.js app (in your site repo)
 
@@ -97,7 +97,7 @@ Make package public in GitHub: repo → Packages → select the package → Pack
 Coolify → Projects → `web-presence` → New Resource → **Public Repository** → Docker Image:
 - Image: `ghcr.io/timborovkov/timb-dev-site:latest`
 - Port: 3000 in container, **3010** on host
-- Destination: `coonnest-main`
+- Destination: `raccoonnest-main`
 - Environment variables: whatever your Next.js app needs (NEXT_PUBLIC_*, API keys if any — set via Coolify UI, not Dockerfile)
 - Deploy
 
@@ -124,7 +124,7 @@ local edit → git push → GHA builds (~3 min) → Coolify pulls (~30s) → liv
 If a bad deploy ships:
 
 ```bash
-# On coonnest-main:
+# On raccoonnest-main:
 docker ps --format '{{.ID}} {{.Image}}' | grep timb-dev-site
 # Note the current image digest
 

@@ -1,4 +1,4 @@
-# Hardware: `coonnest-main`
+# Hardware: `raccoonnest-main`
 
 **Last updated:** 2026-04-18 (template — fill in after purchase)
 
@@ -27,7 +27,7 @@ _Where exactly does it sit in the apartment? (e.g., "on the shelf above the desk
 ## Network
 
 - DHCP reservation: `192.168.1.50`
-- MAC address: _(private, in `coonnest-config.json`)_
+- MAC address: _(private, in `raccoonnest-config.json`)_
 - Ethernet cable length: _(e.g., 2m Cat 6)_
 
 ## Power
@@ -67,6 +67,6 @@ _(log hardware-specific quirks as discovered — e.g., "NVMe runs hot; needs the
 
 ## Related
 
-- [`10-hardware/coonnest-ai-1.md`](./coonnest-ai-1.md)
+- [`10-hardware/raccoonnest-ai-1.md`](./raccoonnest-ai-1.md)
 - [`60-runbooks/full-setup-main.md`](../60-runbooks/full-setup-main.md)
-- [`60-runbooks/replace-coonnest-main.md`](../60-runbooks/replace-coonnest-main.md)
+- [`60-runbooks/replace-raccoonnest-main.md`](../60-runbooks/replace-raccoonnest-main.md)

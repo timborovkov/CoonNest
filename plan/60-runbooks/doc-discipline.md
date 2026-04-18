@@ -4,7 +4,7 @@
 
 ## The purpose of these docs
 
-These docs exist because you're sometimes away from CoonNest for months. Future-you in a hotel at 2 AM needs to debug something without context. These docs are that context.
+These docs exist because you're sometimes away from RaccoonNest for months. Future-you in a hotel at 2 AM needs to debug something without context. These docs are that context.
 
 Docs are worthless if out of date. Maintenance is the hard part.
 
@@ -43,7 +43,7 @@ When you edit the doc, update the date. Helps future-you know how stale.
 
 Every runbook should be usable by you-in-6-months with zero recent context. If you find yourself writing "obviously X," stop and write out what X is.
 
-Good test: could someone technical but unfamiliar with CoonNest follow this runbook to success?
+Good test: could someone technical but unfamiliar with RaccoonNest follow this runbook to success?
 
 ### 6. Screenshots for anything visual
 
@@ -64,7 +64,7 @@ Store in `plan/assets/screenshots/<service>-<YYYY-MM>/<name>.png`. Don't bloat t
 - Rotated ntfy topic (reason: accidental leak in chat screenshot)
 
 ## 2026-04-15
-- Initial coonnest-main install complete
+- Initial raccoonnest-main install complete
 - Base hardening done
 - Tailscale joined
 ```
@@ -128,7 +128,7 @@ Every postmortem produces at least one action item. Close them.
 
 ### 10. Syncthing the repo to your laptop for offline access
 
-On laptop, Syncthing share `~/runbook/` two-ways with `coonnest-main:/home/tim/runbook/`. When you're on a plane without internet, `~/runbook` is your entire operational knowledge base.
+On laptop, Syncthing share `~/runbook/` two-ways with `raccoonnest-main:/home/tim/runbook/`. When you're on a plane without internet, `~/runbook` is your entire operational knowledge base.
 
 ### 11. Print the current architecture doc
 
@@ -146,7 +146,7 @@ Every service in Coolify gets a file at `plan/30-services/<service>.md`:
 # <service>
 
 **Deployed:** 2026-XX-XX
-**Box:** coonnest-main
+**Box:** raccoonnest-main
 **Port:** 4010
 **Subdomain:** receipts.<primary-domain>
 **Access:** CF Access (<your-inbox>)

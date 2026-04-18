@@ -22,42 +22,42 @@
 
 Coolify → New → Application → One-click templates → Beszel.
 
-- Deploy to: `coonnest-main`, port 8090
-- Domain: `metrics.coonnest-main.<tailnet>.ts.net` (Tailscale MagicDNS cert)
+- Deploy to: `raccoonnest-main`, port 8090
+- Domain: `metrics.raccoonnest-main.<tailnet>.ts.net` (Tailscale MagicDNS cert)
 - Volume: `/mnt/data/coolify/beszel` → `/beszel_data`
 
 First access → create admin → save to Vaultwarden.
 
-Install Beszel agent on `coonnest-main` itself:
+Install Beszel agent on `raccoonnest-main` itself:
 ```bash
 # Beszel UI will show you the install command with a token
 curl -sL https://get.beszel.dev/agent.sh | sudo bash -s -- --key <agent-key-from-ui>
 ```
 
-When `coonnest-ai-1` comes online (P2), repeat the agent install there. GPU metrics collected automatically if NVIDIA Container Toolkit is installed.
+When `raccoonnest-ai-1` comes online (P2), repeat the agent install there. GPU metrics collected automatically if NVIDIA Container Toolkit is installed.
 
 ## Step 2: Uptime Kuma
 
 Coolify → New → Uptime Kuma template.
 - Port 8091
-- Domain: `uptime.coonnest-main.<tailnet>.ts.net`
+- Domain: `uptime.raccoonnest-main.<tailnet>.ts.net`
 - Volume: `/mnt/data/coolify/uptime` → `/app/data`
 
 First access → create admin.
 
-### P1 monitors (CoonNest group)
+### P1 monitors (RaccoonNest group)
 
 | Monitor | Type | Interval |
 |---|---|---|
-| `coonnest-main` ping | Ping via tailnet | 60s |
-| `coonnest-main` disk >85% | Push (from cron) | 1h |
+| `raccoonnest-main` ping | Ping via tailnet | 60s |
+| `raccoonnest-main` disk >85% | Push (from cron) | 1h |
 | Coolify | HTTP `coolify.<primary-domain>` 200 | 5min |
 | Vaultwarden | HTTP `vault.<primary-domain>` 200 | 5min |
 | Paperless | HTTP `receipts.<primary-domain>` 200 | 5min |
 | Cal.com | HTTP `calendar-booking.<primary-domain>` 200 | 5min |
 | Forgejo | HTTP `git.<primary-domain>` 200 | 5min |
 | Next.js site | HTTP `<primary-domain>` 200 | 5min |
-| Status page (main) | HTTP `coonnest-main.<primary-domain>` 200 | 5min |
+| Status page (main) | HTTP `raccoonnest-main.<primary-domain>` 200 | 5min |
 | Cert expiry | Cert monitor for each public subdomain | 24h, alert <30d |
 | Public IP | HTTP `ifconfig.me` reachable | 5min |
 
@@ -65,8 +65,8 @@ First access → create admin.
 
 | Monitor | Type | Interval |
 |---|---|---|
-| `coonnest-ai-1` ping | Ping | 60s |
-| `coonnest-ai-1` GPU temp >80°C | Push from cron | 5min |
+| `raccoonnest-ai-1` ping | Ping | 60s |
+| `raccoonnest-ai-1` GPU temp >80°C | Push from cron | 5min |
 | Ollama API | HTTP `ollama-api.<primary-domain>/api/tags` with bearer | 5min |
 | Open WebUI | HTTP `ollama-chat.<primary-domain>` 200 | 5min |
 
@@ -103,7 +103,7 @@ Generate password hash:
 docker run --rm amir20/dozzle generate tim --password 'YOUR_PASSWORD'
 ```
 
-Domain: `logs.coonnest-main.<tailnet>.ts.net`.
+Domain: `logs.raccoonnest-main.<tailnet>.ts.net`.
 
 For multi-host logs (AI-1 too), deploy Dozzle Agent on AI-1 and add as remote host in Dozzle config.
 
@@ -127,7 +127,7 @@ services:
     restart: unless-stopped
 ```
 
-Domain: `disks.coonnest-main.<tailnet>.ts.net`.
+Domain: `disks.raccoonnest-main.<tailnet>.ts.net`.
 
 Scrutiny collects S.M.A.R.T. daily, warns on failing predictors (bad sectors, reallocated sectors, temperature).
 
@@ -135,7 +135,7 @@ Configure webhook to ntfy in Scrutiny settings.
 
 ## Step 5: Disk-usage push monitors
 
-Cron on `coonnest-main`:
+Cron on `raccoonnest-main`:
 ```bash
 sudo vim /root/scripts/disk-alert.sh
 ```
@@ -159,11 +159,11 @@ sudo crontab -e
 0 * * * * /root/scripts/disk-alert.sh
 ```
 
-Same script on `coonnest-ai-1` when it's online.
+Same script on `raccoonnest-ai-1` when it's online.
 
 ## Step 6: GPU temp alert (AI-1, P2)
 
-On `coonnest-ai-1`:
+On `raccoonnest-ai-1`:
 ```bash
 sudo vim /root/scripts/gpu-alert.sh
 ```
@@ -174,7 +174,7 @@ THRESHOLD=80
 NTFY="https://ntfy.sh/$(cat /root/.ntfy-topic)"
 TEMP=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits | head -1)
 if [ "$TEMP" -gt "$THRESHOLD" ]; then
-    curl -s -d "GPU temp ${TEMP}C on coonnest-ai-1" "$NTFY"
+    curl -s -d "GPU temp ${TEMP}C on raccoonnest-ai-1" "$NTFY"
 fi
 ```
 
@@ -240,14 +240,14 @@ In the relevant scripts, after the ntfy curl, add:
 curl -X POST "https://api.resend.com/emails" \
     -H "Authorization: Bearer $(cat /root/.resend-key)" \
     -H "Content-Type: application/json" \
-    -d "{\"from\":\"alerts@<primary-domain>\",\"to\":\"<your-inbox>\",\"subject\":\"CoonNest alert\",\"text\":\"$MESSAGE\"}"
+    -d "{\"from\":\"alerts@<primary-domain>\",\"to\":\"<your-inbox>\",\"subject\":\"RaccoonNest alert\",\"text\":\"$MESSAGE\"}"
 ```
 
 Store Resend API key at `/root/.resend-key` (mode 600).
 
 ## Verification
 
-- [ ] Beszel shows metrics for `coonnest-main` (graphs updating)
+- [ ] Beszel shows metrics for `raccoonnest-main` (graphs updating)
 - [ ] Uptime Kuma monitors all green
 - [ ] ntfy push arrives on phone from test alert
 - [ ] Resend email arrives from test alert

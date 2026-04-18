@@ -101,7 +101,7 @@ docker ps | grep coolify
 
 In Coolify UI:
 - Dashboard loads
-- Servers list shows coonnest-main + coonnest-ai-1 (if added)
+- Servers list shows raccoonnest-main + raccoonnest-ai-1 (if added)
 - All projects and apps visible
 - Recent deployments still listed
 

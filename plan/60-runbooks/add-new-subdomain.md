@@ -22,7 +22,7 @@ Does this need to be reachable from the internet?
 
 Zero configuration beyond the service itself. Tailscale MagicDNS automatically gives you `<service>.<hostname>.<tailnet>.ts.net`.
 
-Example: Beszel on `coonnest-main:8090` → `metrics.coonnest-main.<tailnet>.ts.net` works automatically.
+Example: Beszel on `raccoonnest-main:8090` → `metrics.raccoonnest-main.<tailnet>.ts.net` works automatically.
 
 Just add a DNS entry in Homepage dashboard for convenience.
 
@@ -35,11 +35,11 @@ Rare — only for truly public things (your site, public status page, public cal
 ### Steps
 
 1. **Cloudflare Tunnel** — add public hostname
-   - Cloudflare → Zero Trust → Networks → Tunnels → `coonnest-main` → Public Hostname → Add
+   - Cloudflare → Zero Trust → Networks → Tunnels → `raccoonnest-main` → Public Hostname → Add
    - Subdomain: `example` (for `example.<primary-domain>`)
    - Domain: `<primary-domain>`
    - Type: HTTP
-   - URL: `http://localhost:<port>` if on coonnest-main, or `http://coonnest-ai-1:<port>` if tunneling through
+   - URL: `http://localhost:<port>` if on raccoonnest-main, or `http://raccoonnest-ai-1:<port>` if tunneling through
 2. **Verify DNS** — Cloudflare auto-creates CNAME; confirm in DNS panel
 3. **Test** — `curl -I https://example.<primary-domain>` returns 200 (or your service's response)
 4. **Update port registry + service doc**

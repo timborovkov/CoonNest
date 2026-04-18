@@ -5,7 +5,7 @@
 
 ## Context
 
-Coolify builds Docker images on the same machine that runs the apps. For heavy builds (Next.js with many pages, Rust projects, Node projects with large dep trees), this spikes CPU/RAM and can disrupt running services on `coonnest-main`.
+Coolify builds Docker images on the same machine that runs the apps. For heavy builds (Next.js with many pages, Rust projects, Node projects with large dep trees), this spikes CPU/RAM and can disrupt running services on `raccoonnest-main`.
 
 Want pay-as-you-go cost model, not monthly subscriptions.
 

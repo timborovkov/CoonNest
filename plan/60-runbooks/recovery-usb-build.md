@@ -10,7 +10,7 @@
 USB stick (64 GB, Ubuntu-bootable)
 ├── [bootable partition with Ubuntu Server 24.04 ISO]
 └── [data partition with:]
-    └── coonnest-bootstrap/
+    └── raccoonnest-bootstrap/
         ├── README.txt                        Plain-text "if you're reading this..."
         ├── 00-architecture.pdf               Printed plan (PDF for bootability)
         ├── full-setup-main.pdf
@@ -18,12 +18,12 @@ USB stick (64 GB, Ubuntu-bootable)
         ├── restore-from-backup.pdf
         ├── cloudflare-setup.pdf
         ├── backups-setup.pdf
-        ├── coonnest-config.json.age          age-encrypted real config
+        ├── raccoonnest-config.json.age          age-encrypted real config
         ├── secrets.env.age                   age-encrypted secrets bundle
         ├── bootstrap.sh                      Top-level dispatcher
         ├── bootstrap-main.sh                 Main-specific
         ├── bootstrap-ai.sh                   Any AI box
-        └── coonnest-snapshot.tar.gz          Latest repo snapshot
+        └── raccoonnest-snapshot.tar.gz          Latest repo snapshot
 ```
 
 **The age private key is NOT on the USB.** It lives in:
@@ -62,7 +62,7 @@ sudo fdisk /dev/sdX
 # Press: t (change type), choose 'c' (W95 FAT32 LBA)
 # Press: w (write)
 
-sudo mkfs.vfat -F 32 -n COONNEST /dev/sdX3  # or whatever the new partition is
+sudo mkfs.vfat -F 32 -n RACCOONNEST /dev/sdX3  # or whatever the new partition is
 ```
 
 Mount and add bootstrap files:
@@ -76,8 +76,8 @@ sudo mount /dev/sdX3 /mnt/usb
 On your laptop, outside the repo:
 
 ```bash
-mkdir coonnest-bootstrap
-cd coonnest-bootstrap
+mkdir raccoonnest-bootstrap
+cd raccoonnest-bootstrap
 ```
 
 ### Snapshot the repo
@@ -85,8 +85,8 @@ cd coonnest-bootstrap
 ```bash
 cd ~/runbook
 git pull
-tar --exclude='.git' -czf ../coonnest-bootstrap/coonnest-snapshot.tar.gz .
-cd ../coonnest-bootstrap
+tar --exclude='.git' -czf ../raccoonnest-bootstrap/raccoonnest-snapshot.tar.gz .
+cd ../raccoonnest-bootstrap
 ```
 
 ### Export PDFs of key docs
@@ -109,11 +109,11 @@ chmod +x bootstrap*.sh
 
 ### age-encrypt the config + secrets
 
-The "real" `coonnest-config.json` and `secrets.env` are on `coonnest-main` (gitignored). Fetch them:
+The "real" `raccoonnest-config.json` and `secrets.env` are on `raccoonnest-main` (gitignored). Fetch them:
 
 ```bash
-# On coonnest-main:
-sudo cat /home/tim/runbook/coonnest-config.json  # copy to laptop
+# On raccoonnest-main:
+sudo cat /home/tim/runbook/raccoonnest-config.json  # copy to laptop
 sudo cat /root/secrets.env  # if it exists; otherwise build from Vaultwarden contents
 ```
 
@@ -136,21 +136,21 @@ EOF
 Encrypt:
 ```bash
 AGE_PUB=$(cat ~/age-public-key.txt)
-age -r "$AGE_PUB" -o coonnest-config.json.age coonnest-config.json
+age -r "$AGE_PUB" -o raccoonnest-config.json.age raccoonnest-config.json
 age -r "$AGE_PUB" -o secrets.env.age secrets.env
 
 # Securely delete plaintext
-shred -uvz coonnest-config.json secrets.env
+shred -uvz raccoonnest-config.json secrets.env
 ```
 
 ### Write README.txt
 
 ```bash
 cat > README.txt << 'EOF'
-CoonNest Recovery USB
+RaccoonNest Recovery USB
 =====================
 
-This USB can rehydrate a CoonNest box from a fresh machine.
+This USB can rehydrate a RaccoonNest box from a fresh machine.
 
 If you're reading this in an emergency:
 
@@ -161,7 +161,7 @@ If you're reading this in an emergency:
 4. Once installed and rebooted into Ubuntu:
    - Plug USB back in
    - sudo mount /dev/sdX3 /mnt/usb   (find right device via lsblk)
-   - cd /mnt/usb/coonnest-bootstrap
+   - cd /mnt/usb/raccoonnest-bootstrap
    - You need the age private key. It's in:
        * Bitwarden/Vaultwarden → Emergency Kit → age-private-key
        * VeraCrypt USB in Tim's backpack → age-key.txt
@@ -176,14 +176,14 @@ Rough timeline:
 
 Contact: <your-inbox> / +358 400 998404
 
-Full repo: github.com/timborovkov/CoonNest
+Full repo: github.com/timborovkov/raccoon-nest
 EOF
 ```
 
 ## Step 4: Copy everything to USB
 
 ```bash
-sudo cp -r coonnest-bootstrap /mnt/usb/
+sudo cp -r raccoonnest-bootstrap /mnt/usb/
 sudo sync
 sudo umount /mnt/usb
 ```
@@ -191,7 +191,7 @@ sudo umount /mnt/usb
 ## Step 5: Label the USB
 
 Physical sticker on the USB:
-- "CoonNest Recovery · MAIN" (or AI)
+- "RaccoonNest Recovery · MAIN" (or AI)
 - Date: `2026-04-18`
 - Tiny text: "age key required — Vaultwarden or backpack"
 
@@ -201,14 +201,14 @@ On a spare machine or a VM:
 1. Boot from USB
 2. Start Ubuntu install (don't complete — just verify installer loads and installer can see the USB's data partition)
 3. Press Ctrl+Alt+T in installer to drop to shell
-4. `mount /dev/sdX3 /tmp/usb && ls /tmp/usb/coonnest-bootstrap/`
+4. `mount /dev/sdX3 /tmp/usb && ls /tmp/usb/raccoonnest-bootstrap/`
 5. Should see all the files
 
 Don't complete a real install on your spare. Just verify the USB is usable.
 
 ## Step 7: Repeat for second USB
 
-Do exactly the same for the AI stick, labeling it "CoonNest Recovery · AI".
+Do exactly the same for the AI stick, labeling it "RaccoonNest Recovery · AI".
 
 Contents are **the same** on both sticks (one is redundancy for the other). The label tells you which box it's intended for, but either stick can rehydrate either box via the `bootstrap.sh` dispatcher.
 
@@ -219,13 +219,13 @@ Contents are **the same** on both sticks (one is redundancy for the other). The 
 
 ## Step 9: Calendar reminder
 
-Set recurring calendar event: "Rebuild CoonNest Recovery USBs" every 3 months.
+Set recurring calendar event: "Rebuild RaccoonNest Recovery USBs" every 3 months.
 
 ## Verification
 
 - [ ] Both sticks built, labeled
-- [ ] `coonnest-bootstrap/` directory present on the data partition
-- [ ] `coonnest-config.json.age` and `secrets.env.age` present (and not their plaintext versions)
+- [ ] `raccoonnest-bootstrap/` directory present on the data partition
+- [ ] `raccoonnest-config.json.age` and `secrets.env.age` present (and not their plaintext versions)
 - [ ] Snapshot tarball extractable (test on laptop)
 - [ ] USB boots to Ubuntu installer when you insert it
 - [ ] README.txt readable

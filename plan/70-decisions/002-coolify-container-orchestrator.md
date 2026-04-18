@@ -14,9 +14,9 @@ Need a PaaS layer over Docker for easier deployments, service templates, backups
 Rationale:
 - Apache 2.0 licensed, self-hostable forever
 - ~50k GitHub stars, larger community and ecosystem than Dokploy (~15k)
-- 280+ service templates (Immich, Vaultwarden, Paperless, Cal.com, Forgejo, etc. — everything CoonNest needs)
+- 280+ service templates (Immich, Vaultwarden, Paperless, Cal.com, Forgejo, etc. — everything RaccoonNest needs)
 - Built-in S3 backups (connects directly to Backblaze B2 — dual backup layer alongside restic)
-- Multi-server support — one Coolify controls deployments to both `coonnest-main` and `coonnest-ai-1` from one UI
+- Multi-server support — one Coolify controls deployments to both `raccoonnest-main` and `raccoonnest-ai-1` from one UI
 - Active development, well-documented auto-update flow
 - API for automation (future OpenClaw skill integration)
 

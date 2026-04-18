@@ -4,13 +4,13 @@
 
 ## Purpose
 
-A small USB-C SSD (Samsung T7 250GB), LUKS-encrypted, used only for **genuinely sensitive** data that needs physical separation. Passport scans, banking docs, original signing PDFs, anything where "encrypted on CoonNest's data drive" isn't enough because you want "physically not there when not in use."
+A small USB-C SSD (Samsung T7 250GB), LUKS-encrypted, used only for **genuinely sensitive** data that needs physical separation. Passport scans, banking docs, original signing PDFs, anything where "encrypted on RaccoonNest's data drive" isn't enough because you want "physically not there when not in use."
 
 ## First-time setup
 
 **⚠️ This wipes the SSD. Make sure it's the right one.**
 
-Plug SSD into `coonnest-main`:
+Plug SSD into `raccoonnest-main`:
 ```bash
 lsblk
 # Identify the SSD — e.g., /dev/sdc

@@ -1,20 +1,20 @@
 # Runbooks
 
-40+ procedures covering everything that happens during and after the build of CoonNest.
+40+ procedures covering everything that happens during and after the build of RaccoonNest.
 
 Use the index to find the runbook for what you're doing.
 
-> **Placeholders.** Runbooks use `<primary-domain>`, `<secondary-domain>`, `<your-inbox>`, `<tailnet>`, `${STATIC_IP}`, and `${MAC}` where a value is deployment-specific. Replace with yours when executing. The author's own values live in "In my implementation" callouts in [`../00-architecture.md`](../00-architecture.md) and in private `coonnest-config.json` (gitignored).
+> **Placeholders.** Runbooks use `<primary-domain>`, `<secondary-domain>`, `<your-inbox>`, `<tailnet>`, `${STATIC_IP}`, and `${MAC}` where a value is deployment-specific. Replace with yours when executing. The author's own values live in "In my implementation" callouts in [`../00-architecture.md`](../00-architecture.md) and in private `raccoonnest-config.json` (gitignored).
 
 ## Setup & operations
 
 | Runbook | When to use |
 |---|---|
-| [`full-setup-main.md`](./full-setup-main.md) | Bare metal → operational `coonnest-main` |
-| [`full-setup-ai.md`](./full-setup-ai.md) | Bare metal → operational `coonnest-ai-1` (or any ai-N) |
+| [`full-setup-main.md`](./full-setup-main.md) | Bare metal → operational `raccoonnest-main` |
+| [`full-setup-ai.md`](./full-setup-ai.md) | Bare metal → operational `raccoonnest-ai-1` (or any ai-N) |
 | [`cloudflare-setup.md`](./cloudflare-setup.md) | DNS, Email Routing, Tunnel, Access — full Cloudflare bringup |
 | [`coolify-setup.md`](./coolify-setup.md) | Post-install Coolify configuration (B2 backups, notifications, build caps) |
-| [`add-coolify-server.md`](./add-coolify-server.md) | Adding `coonnest-ai-1` (or future boxes) as Coolify-managed server |
+| [`add-coolify-server.md`](./add-coolify-server.md) | Adding `raccoonnest-ai-1` (or future boxes) as Coolify-managed server |
 | [`add-new-service.md`](./add-new-service.md) | Generic new-service deployment checklist |
 | [`add-new-subdomain.md`](./add-new-subdomain.md) | Decision tree for picking access pattern for new subdomain |
 | [`upgrade-coolify.md`](./upgrade-coolify.md) | Coolify minor + major upgrades |
@@ -32,8 +32,8 @@ Use the index to find the runbook for what you're doing.
 | [`recovery-usb-build.md`](./recovery-usb-build.md) | Initial Recovery USB construction |
 | [`recovery-usb-use.md`](./recovery-usb-use.md) | How to rehydrate a box from a Recovery USB |
 | [`recovery-usb-rebuild.md`](./recovery-usb-rebuild.md) | Quarterly USB refresh |
-| [`replace-coonnest-main.md`](./replace-coonnest-main.md) | Total `coonnest-main` loss |
-| [`replace-coonnest-ai.md`](./replace-coonnest-ai.md) | Total `coonnest-ai-1` loss |
+| [`replace-raccoonnest-main.md`](./replace-raccoonnest-main.md) | Total `raccoonnest-main` loss |
+| [`replace-raccoonnest-ai.md`](./replace-raccoonnest-ai.md) | Total `raccoonnest-ai-1` loss |
 | [`swap-gpu.md`](./swap-gpu.md) | GPU upgrade or replacement |
 | [`succession.md`](./succession.md) | Setting up + maintaining the "what if I die" envelope |
 
@@ -48,7 +48,7 @@ Use the index to find the runbook for what you're doing.
 | [`calcom-setup.md`](./calcom-setup.md) | Deploy Cal.com booking |
 | [`forgejo-setup.md`](./forgejo-setup.md) | Self-hosted Git + container registry |
 | [`deploy-personal-site.md`](./deploy-personal-site.md) | Next.js → `<primary-domain>` via GHCR |
-| [`ai-services-setup.md`](./ai-services-setup.md) | Open WebUI, LibreChat, ComfyUI, Whisper, Kokoro, Jupyter on coonnest-ai-1 |
+| [`ai-services-setup.md`](./ai-services-setup.md) | Open WebUI, LibreChat, ComfyUI, Whisper, Kokoro, Jupyter on raccoonnest-ai-1 |
 | [`opencode-setup.md`](./opencode-setup.md) | Laptop OpenCode → remote Ollama |
 | [`openclaw-setup.md`](./openclaw-setup.md) | Sandboxed personal AI agent on Telegram |
 | [`minecraft-toggle.md`](./minecraft-toggle.md) | Toggleable Minecraft server with Crafty |

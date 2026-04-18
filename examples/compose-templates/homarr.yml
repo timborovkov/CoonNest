@@ -1,9 +1,9 @@
-# Homarr — modern self-hosted dashboard for CoonNest.
+# Homarr — modern self-hosted dashboard for RaccoonNest.
 # Apache 2.0, drag-and-drop, 40+ integrations, auth built in.
 # Repo: https://github.com/homarr-labs/homarr
 # Docs: https://homarr.dev
 #
-# Tailnet-only by default at home.coonnest-main.<tailnet>.ts.net
+# Tailnet-only by default at home.raccoonnest-main.<tailnet>.ts.net
 # (No Cloudflare Tunnel — internal dashboard, not for public consumption.)
 
 services:

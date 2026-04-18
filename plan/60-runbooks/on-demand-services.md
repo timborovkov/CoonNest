@@ -118,7 +118,7 @@ Tap → wait 30s → service is up. Faster than opening Coolify UI.
 
 ## OpenClaw integration
 
-OpenClaw can have a skill: `start-comfyui`, `stop-comfyui`, etc. Just calls the same `svc.sh` via the OpenClaw shell tool. Then "Hey CoonNest, fire up ComfyUI for me" via Telegram works.
+OpenClaw can have a skill: `start-comfyui`, `stop-comfyui`, etc. Just calls the same `svc.sh` via the OpenClaw shell tool. Then "Hey RaccoonNest, fire up ComfyUI for me" via Telegram works.
 
 Add the skill once you've vetted it (per [`openclaw-setup.md`](./openclaw-setup.md) skill-vetting process).
 

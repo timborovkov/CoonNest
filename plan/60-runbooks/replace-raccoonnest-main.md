@@ -1,7 +1,7 @@
-# Runbook: Replace `coonnest-main` (Total Loss)
+# Runbook: Replace `raccoonnest-main` (Total Loss)
 
 **Last updated:** 2026-04-18
-**Scenario:** `coonnest-main` is gone — theft, fire, catastrophic hardware failure, or you're upgrading to new hardware
+**Scenario:** `raccoonnest-main` is gone — theft, fire, catastrophic hardware failure, or you're upgrading to new hardware
 
 ## High-level
 
@@ -29,7 +29,7 @@ Follow [`recovery-usb-use.md`](./recovery-usb-use.md) end-to-end.
 
 Key steps:
 1. Boot from Recovery USB · MAIN
-2. Install Ubuntu 24.04 LTS, hostname `coonnest-main`, LUKS on data partition
+2. Install Ubuntu 24.04 LTS, hostname `raccoonnest-main`, LUKS on data partition
 3. Boot fresh Ubuntu
 4. Mount USB data partition
 5. Get age private key from Vaultwarden / backpack USB / paper
@@ -50,12 +50,12 @@ Expected duration: 60-120 minutes total.
 ### Update router DHCP reservation
 
 New hardware = new MAC. In your router admin:
-- Update reservation for `coonnest-main` to new MAC → `192.168.1.50`
+- Update reservation for `raccoonnest-main` to new MAC → `192.168.1.50`
 
 ### Re-register cloudflared
 
 Cloudflare Tunnels tie to a specific machine. Options:
-- **Regenerate tunnel** (simpler): Cloudflare Zero Trust → Networks → Tunnels → `coonnest-main` → Configure → get new install command → run on new box
+- **Regenerate tunnel** (simpler): Cloudflare Zero Trust → Networks → Tunnels → `raccoonnest-main` → Configure → get new install command → run on new box
 - **Reuse existing tunnel** (slightly more fiddly): restore `/etc/cloudflared/` from restic backup, restart cloudflared
 
 Either way, verify tunnel shows "connected" after.
@@ -69,7 +69,7 @@ Coolify UI at `coolify.<primary-domain>`:
 
 Public URLs all return:
 ```bash
-for url in <primary-domain> coolify.<primary-domain> vault.<primary-domain> receipts.<primary-domain> git.<primary-domain> calendar-booking.<primary-domain> coonnest-main.<primary-domain>; do
+for url in <primary-domain> coolify.<primary-domain> vault.<primary-domain> receipts.<primary-domain> git.<primary-domain> calendar-booking.<primary-domain> raccoonnest-main.<primary-domain>; do
     echo -n "$url: "
     curl -sI "https://$url" | head -1
 done
@@ -81,7 +81,7 @@ done
 tailscale status
 ```
 
-`coonnest-main` should be online, other devices reachable.
+`raccoonnest-main` should be online, other devices reachable.
 
 ## Step 4: Rotate secrets
 
@@ -91,7 +91,7 @@ Immediately rotate (in rough priority order):
 
 - [ ] **LUKS passphrases** — the old drive might still be decryptable if attacker has the passphrase
 - [ ] **Tailscale auth key** — revoke old auth key, generate new
-- [ ] **Tailscale device** — deauthorize the "old coonnest-main" entry in Tailscale admin, keep only the new one
+- [ ] **Tailscale device** — deauthorize the "old raccoonnest-main" entry in Tailscale admin, keep only the new one
 - [ ] **Coolify admin password**
 - [ ] **Vaultwarden admin token**
 - [ ] **B2 application key** — generate new, old one gets revoked
@@ -113,7 +113,7 @@ Update Vaultwarden with new values. Re-encrypt secrets bundle on Recovery USBs (
 
 ## Step 6: Postmortem
 
-Document thoroughly in `plan/80-postmortems/YYYY-MM-DD-coonnest-main-replacement.md`:
+Document thoroughly in `plan/80-postmortems/YYYY-MM-DD-raccoonnest-main-replacement.md`:
 - What happened
 - Timeline
 - Recovery duration
@@ -124,7 +124,7 @@ Document thoroughly in `plan/80-postmortems/YYYY-MM-DD-coonnest-main-replacement
 ## Step 7: CHANGELOG
 
 ```
-## 2026-XX-XX — coonnest-main replaced
+## 2026-XX-XX — raccoonnest-main replaced
 - Hardware: new <model>
 - Reason: <why>
 - Recovery duration: N hours

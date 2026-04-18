@@ -9,8 +9,8 @@
 ```
 Wall outlet
   └── Surge-protected power strip
-        ├── Smart Plug A → UPS A (APC BX950MI) → coonnest-main
-        └── Smart Plug B → UPS B (APC BR1500MI) → coonnest-ai-1
+        ├── Smart Plug A → UPS A (APC BX950MI) → raccoonnest-main
+        └── Smart Plug B → UPS B (APC BR1500MI) → raccoonnest-ai-1
 ```
 
 Smart plug is BEFORE the UPS so cycling the smart plug also power-cycles the UPS (recovery from hung UPS state).
@@ -41,7 +41,7 @@ Per plug:
 
 ## Step 3: Install `apcupsd` on each box
 
-On `coonnest-main`:
+On `raccoonnest-main`:
 ```bash
 sudo apt install -y apcupsd
 sudo vim /etc/apcupsd/apcupsd.conf
@@ -49,7 +49,7 @@ sudo vim /etc/apcupsd/apcupsd.conf
 
 Set:
 ```
-UPSNAME coonnest-main-ups
+UPSNAME raccoonnest-main-ups
 UPSCABLE usb
 UPSTYPE usb
 DEVICE
@@ -71,11 +71,11 @@ sudo apcaccess status
 
 Should show `STATUS : ONLINE`, `LINEV`, `BCHARGE` etc.
 
-Repeat on `coonnest-ai-1`.
+Repeat on `raccoonnest-ai-1`.
 
 ## Step 4: Power control script
 
-On `coonnest-main` (`/root/scripts/power.sh`):
+On `raccoonnest-main` (`/root/scripts/power.sh`):
 
 ```bash
 #!/bin/bash
@@ -118,8 +118,8 @@ sudo chmod +x /root/scripts/power.sh
 
 Usage (from anywhere with Tailscale):
 ```bash
-ssh tim@coonnest-main "sudo /root/scripts/power.sh status"
-ssh tim@coonnest-main "sudo /root/scripts/power.sh ai-1-cycle"
+ssh tim@raccoonnest-main "sudo /root/scripts/power.sh status"
+ssh tim@raccoonnest-main "sudo /root/scripts/power.sh ai-1-cycle"
 ```
 
 ## Step 5: ntfy alerts for UPS events

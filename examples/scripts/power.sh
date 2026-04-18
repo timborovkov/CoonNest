@@ -1,11 +1,11 @@
 #!/bin/bash
 #
-# power.sh — Remote power cycle for CoonNest boxes via Shelly Plug S local API.
+# power.sh — Remote power cycle for RaccoonNest boxes via Shelly Plug S local API.
 #
 # Smart plugs sit between the wall (or surge strip) and the UPS.
 # Cycling the plug power-cycles UPS + box — useful when SSH is dead.
 #
-# Note: NO main-off option — turning off coonnest-main while SSH'd into it
+# Note: NO main-off option — turning off raccoonnest-main while SSH'd into it
 # would kill your connection. Only cycle (off → wait → on) for main, because
 # the auto-resume via BIOS "AC Power Recovery: Always On" brings it back.
 # For AI-1, standalone off/on is fine since you can still reach main.
@@ -36,7 +36,7 @@ Examples:
   $0 ai-1-cycle
 
 Via SSH from anywhere:
-  ssh tim@coonnest-main "sudo /root/scripts/power.sh ai-1-cycle"
+  ssh tim@raccoonnest-main "sudo /root/scripts/power.sh ai-1-cycle"
 EOF
 }
 
@@ -82,7 +82,7 @@ case "${1:-}" in
         show_status
         ;;
     main-cycle)
-        cycle "$SHELLY_MAIN" "coonnest-main"
+        cycle "$SHELLY_MAIN" "raccoonnest-main"
         ;;
     ai-1-off)
         echo "[$(date '+%H:%M:%S')] ai-1: turning OFF..."
@@ -95,7 +95,7 @@ case "${1:-}" in
         echo "[$(date '+%H:%M:%S')] ai-1: on. Give it 30-60s to boot."
         ;;
     ai-1-cycle)
-        cycle "$SHELLY_AI_1" "coonnest-ai-1"
+        cycle "$SHELLY_AI_1" "raccoonnest-ai-1"
         ;;
     -h|--help|help|"")
         usage

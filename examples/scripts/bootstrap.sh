@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# CoonNest bootstrap dispatcher.
+# RaccoonNest bootstrap dispatcher.
 #
 # Runs on a freshly installed Ubuntu Server 24.04 LTS box.
 # Reads encrypted config + secrets, delegates to the right sub-script.
@@ -9,7 +9,7 @@
 #   - Fresh Ubuntu install with ssh user created, sudo access
 #   - The age private key available somewhere (paper, backpack USB, Vaultwarden)
 #   - Internet connectivity
-#   - This script run from the coonnest-bootstrap/ directory on the recovery USB
+#   - This script run from the raccoonnest-bootstrap/ directory on the recovery USB
 #
 # Usage:
 #   sudo ./bootstrap.sh
@@ -39,7 +39,7 @@ if [ -f ./ascii/raccoon.txt ]; then
 fi
 echo
 echo "=============================================="
-echo "         CoonNest Bootstrap Dispatcher"
+echo "         RaccoonNest Bootstrap Dispatcher"
 echo "=============================================="
 echo
 
@@ -68,11 +68,11 @@ fi
 
 echo
 echo "Which box is this?"
-echo "  1) main     — coonnest-main  (small mini PC, infrastructure)"
-echo "  2) ai-1     — coonnest-ai-1  (GPU desktop)"
-echo "  3) ai-2     — coonnest-ai-2  (additional AI box)"
-echo "  4) ai-N     — coonnest-ai-N  (enter N manually)"
-echo "  5) agent    — coonnest-agent (dedicated OpenClaw isolation box)"
+echo "  1) main     — raccoonnest-main  (small mini PC, infrastructure)"
+echo "  2) ai-1     — raccoonnest-ai-1  (GPU desktop)"
+echo "  3) ai-2     — raccoonnest-ai-2  (additional AI box)"
+echo "  4) ai-N     — raccoonnest-ai-N  (enter N manually)"
+echo "  5) agent    — raccoonnest-agent (dedicated OpenClaw isolation box)"
 echo
 
 read -rp "Choice [1-5]: " BOX_CHOICE
@@ -120,14 +120,14 @@ ok "age key loaded"
 
 # --- Decrypt config + secrets ---
 
-log "Decrypting coonnest-config.json.age..."
-if [ ! -f coonnest-config.json.age ]; then
-    fail "coonnest-config.json.age not found in current directory"
+log "Decrypting raccoonnest-config.json.age..."
+if [ ! -f raccoonnest-config.json.age ]; then
+    fail "raccoonnest-config.json.age not found in current directory"
 fi
-age -d -i "$AGE_KEY_PATH" -o /tmp/coonnest-config.json coonnest-config.json.age || \
+age -d -i "$AGE_KEY_PATH" -o /tmp/raccoonnest-config.json raccoonnest-config.json.age || \
     fail "Could not decrypt config — wrong age key?"
-chmod 600 /tmp/coonnest-config.json
-ok "config decrypted to /tmp/coonnest-config.json"
+chmod 600 /tmp/raccoonnest-config.json
+ok "config decrypted to /tmp/raccoonnest-config.json"
 
 log "Decrypting secrets.env.age..."
 if [ ! -f secrets.env.age ]; then
@@ -139,7 +139,7 @@ chmod 600 /tmp/secrets.env
 ok "secrets decrypted to /tmp/secrets.env"
 
 # Sanity check: config is valid JSON
-if ! jq empty /tmp/coonnest-config.json > /dev/null 2>&1; then
+if ! jq empty /tmp/raccoonnest-config.json > /dev/null 2>&1; then
     fail "Decrypted config is not valid JSON"
 fi
 ok "config validated"
@@ -155,14 +155,14 @@ ok "secrets validated (at minimum B2, restic, tailscale present)"
 
 # --- Extract repo snapshot ---
 
-if [ -f coonnest-snapshot.tar.gz ]; then
-    log "Extracting repo snapshot to /tmp/coonnest-repo..."
-    rm -rf /tmp/coonnest-repo
-    mkdir -p /tmp/coonnest-repo
-    tar -xzf coonnest-snapshot.tar.gz -C /tmp/coonnest-repo
-    ok "repo snapshot at /tmp/coonnest-repo"
+if [ -f raccoonnest-snapshot.tar.gz ]; then
+    log "Extracting repo snapshot to /tmp/raccoonnest-repo..."
+    rm -rf /tmp/raccoonnest-repo
+    mkdir -p /tmp/raccoonnest-repo
+    tar -xzf raccoonnest-snapshot.tar.gz -C /tmp/raccoonnest-repo
+    ok "repo snapshot at /tmp/raccoonnest-repo"
 else
-    warn "No coonnest-snapshot.tar.gz — skipping repo extraction"
+    warn "No raccoonnest-snapshot.tar.gz — skipping repo extraction"
     warn "Bootstrap will clone from GitHub instead"
 fi
 
@@ -176,18 +176,18 @@ echo
 case "$BOX" in
     main)
         if [ ! -f ./bootstrap-main.sh ]; then fail "bootstrap-main.sh not found"; fi
-        bash ./bootstrap-main.sh /tmp/coonnest-config.json /tmp/secrets.env
+        bash ./bootstrap-main.sh /tmp/raccoonnest-config.json /tmp/secrets.env
         ;;
     ai-*)
         if [ ! -f ./bootstrap-ai.sh ]; then fail "bootstrap-ai.sh not found"; fi
-        bash ./bootstrap-ai.sh "$BOX" /tmp/coonnest-config.json /tmp/secrets.env
+        bash ./bootstrap-ai.sh "$BOX" /tmp/raccoonnest-config.json /tmp/secrets.env
         ;;
     agent)
         if [ ! -f ./bootstrap-agent.sh ]; then
             warn "bootstrap-agent.sh not written yet — deploy OpenClaw sandbox on main instead"
             fail "bootstrap-agent.sh not found"
         fi
-        bash ./bootstrap-agent.sh /tmp/coonnest-config.json /tmp/secrets.env
+        bash ./bootstrap-agent.sh /tmp/raccoonnest-config.json /tmp/secrets.env
         ;;
 esac
 
@@ -196,7 +196,7 @@ esac
 log "Cleaning up decrypted files from /tmp..."
 shred -uvz /tmp/secrets.env 2>/dev/null || rm -f /tmp/secrets.env
 # Config isn't secret once deployed, but still good hygiene
-shred -uvz /tmp/coonnest-config.json 2>/dev/null || rm -f /tmp/coonnest-config.json
+shred -uvz /tmp/raccoonnest-config.json 2>/dev/null || rm -f /tmp/raccoonnest-config.json
 ok "cleaned up"
 
 echo

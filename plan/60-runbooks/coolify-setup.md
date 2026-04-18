@@ -6,7 +6,7 @@
 
 ## Step 1: First-run wizard
 
-Access `http://coonnest-main:8000`. Create admin account with strong password → save to Vaultwarden.
+Access `http://raccoonnest-main:8000`. Create admin account with strong password → save to Vaultwarden.
 
 ## Step 2: Expose via Cloudflare Tunnel
 
@@ -22,7 +22,7 @@ Coolify has its own S3 backup layer, parallel to restic.
 
 Settings → Backups → S3:
 - **Endpoint:** `https://s3.eu-central-003.backblazeb2.com` (or your B2 region's endpoint)
-- **Bucket:** `tim-coonnest-backup`
+- **Bucket:** `tim-raccoonnest-backup`
 - **Path prefix:** `/coolify/`
 - **Access Key ID:** your B2 key ID
 - **Secret Access Key:** your B2 application key
@@ -83,11 +83,11 @@ See [`plan/35-guest-access/README.md`](../35-guest-access/README.md).
 
 ## Step 9: Create first destination server
 
-Even though you're deploying locally on `coonnest-main`, Coolify requires a "destination":
+Even though you're deploying locally on `raccoonnest-main`, Coolify requires a "destination":
 
 Servers → default "localhost" server should already exist. Verify it's green.
 
-Later, add `coonnest-ai-1` via [`add-coolify-server.md`](./add-coolify-server.md).
+Later, add `raccoonnest-ai-1` via [`add-coolify-server.md`](./add-coolify-server.md).
 
 ## Step 10: Project structure
 

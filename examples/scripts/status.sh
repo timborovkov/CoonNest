@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # status.sh — Quick health overview of this box.
-# Run on any CoonNest box for a one-screen summary.
+# Run on any RaccoonNest box for a one-screen summary.
 
 set -euo pipefail
 
@@ -17,7 +17,7 @@ HOSTNAME=$(hostname)
 
 echo
 echo -e "${CC}============================${C0}"
-echo -e "${CC}  CoonNest Status: $HOSTNAME${C0}"
+echo -e "${CC}  RaccoonNest Status: $HOSTNAME${C0}"
 echo -e "${CC}============================${C0}"
 echo
 
@@ -83,8 +83,8 @@ if command -v ollama > /dev/null 2>&1 && curl -s --max-time 2 http://localhost:1
 fi
 
 # --- Last backup (only check if log exists, i.e. we're probably main) ---
-if [ -f /var/log/coonnest-backup.log ]; then
-    LAST=$(tail -100 /var/log/coonnest-backup.log 2>/dev/null | grep -E "Backup OK|BACKUP FAILED" | tail -1)
+if [ -f /var/log/raccoonnest-backup.log ]; then
+    LAST=$(tail -100 /var/log/raccoonnest-backup.log 2>/dev/null | grep -E "Backup OK|BACKUP FAILED" | tail -1)
     if [ -n "$LAST" ]; then
         if echo "$LAST" | grep -q "OK"; then
             echo -e "${CB}last backup${C0}: ${CG}$LAST${C0}"

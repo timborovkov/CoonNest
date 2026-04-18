@@ -15,14 +15,14 @@ Preference: no monthly SaaS fees, open source, own infrastructure.
 
 ## Decision
 
-**Self-hosted Vaultwarden.** Deploy via Coolify on `coonnest-main` at `vault.<your-domain>` behind Cloudflare Access.
+**Self-hosted Vaultwarden.** Deploy via Coolify on `raccoonnest-main` at `vault.<your-domain>` behind Cloudflare Access.
 
 ## Consequences
 
 ### Positive
 
 - Zero SaaS cost
-- All data in CoonNest's backup stack (`app-data` tag, 36-month monthly retention on `vault` path)
+- All data in RaccoonNest's backup stack (`app-data` tag, 36-month monthly retention on `vault` path)
 - Bitwarden clients work natively against Vaultwarden; no lock-in
 - Full control over admin config, push notifications, SMTP via own Resend
 
@@ -35,7 +35,7 @@ Preference: no monthly SaaS fees, open source, own infrastructure.
 ### Mitigations
 
 - Vaultwarden backed up in both local restic AND B2 restic under `app-data`, with 36-month retention
-- Quarterly encrypted JSON export to VeraCrypt USB in backpack (cold backup independent of CoonNest)
+- Quarterly encrypted JSON export to VeraCrypt USB in backpack (cold backup independent of RaccoonNest)
 - Printed master password + admin token in sealed envelope at home
 - Clients (laptop browser, phone app) cache vault locally for 30+ days of offline access
 - If Vaultwarden totally dies: stand up new instance, import from backup JSON

@@ -2,11 +2,11 @@
 
 **Last updated:** 2026-04-18
 **Time:** 15 min
-**Prerequisites:** `coonnest-ai-1` running Ollama, `ollama-api.<primary-domain>` exposed via Cloudflare Tunnel with Access service token
+**Prerequisites:** `raccoonnest-ai-1` running Ollama, `ollama-api.<primary-domain>` exposed via Cloudflare Tunnel with Access service token
 
 ## Purpose
 
-Agentic coding on your laptop using local inference on `coonnest-ai-1`. No OpenAI API cost, full privacy.
+Agentic coding on your laptop using local inference on `raccoonnest-ai-1`. No OpenAI API cost, full privacy.
 
 ## Step 1: Install OpenCode on laptop
 
@@ -83,7 +83,7 @@ opencode --model capable  # 32B if you have a 3090 — complex refactors
 
 ## Step 6: Offline fallback
 
-If `coonnest-ai-1` is unreachable (travel, outage), you have options:
+If `raccoonnest-ai-1` is unreachable (travel, outage), you have options:
 1. Use a smaller local model on your laptop directly (if laptop has GPU or CPU is fine)
 2. Temporarily use OpenAI API backend
 

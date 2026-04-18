@@ -22,8 +22,8 @@ sudo -E restic -r /mnt/backup/restic restore latest --target /tmp/restore --incl
 sudo -E restic -r /mnt/backup/restic restore abc123def --target /tmp/restore
 
 # Restore from B2 instead of local (identical syntax, different repo path)
-sudo -E restic -r b2:tim-coonnest-backup:/restic snapshots
-sudo -E restic -r b2:tim-coonnest-backup:/restic restore latest --target /tmp/restore --include /mnt/data/sync/some/file.txt
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic snapshots
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic restore latest --target /tmp/restore --include /mnt/data/sync/some/file.txt
 ```
 
 Environment variables come from `/root/.restic-env` — source it first or use `sudo -E`.
@@ -50,11 +50,11 @@ Output looks like:
 ```
 ID        Time                 Host           Tags                   Paths
 ----------------------------------------------------------------------------
-a1b2c3d4  2026-04-17 03:00:01  coonnest-main  files                  /mnt/data/sync
-a1b2c3d5  2026-04-17 03:00:02  coonnest-main  immich                 /mnt/data/immich/library
-a1b2c3d6  2026-04-17 03:00:03  coonnest-main  dbs                    /mnt/data/dbdumps
+a1b2c3d4  2026-04-17 03:00:01  raccoonnest-main  files                  /mnt/data/sync
+a1b2c3d5  2026-04-17 03:00:02  raccoonnest-main  immich                 /mnt/data/immich/library
+a1b2c3d6  2026-04-17 03:00:03  raccoonnest-main  dbs                    /mnt/data/dbdumps
 ...
-b2c3d4e5  2026-04-18 03:00:01  coonnest-main  files                  /mnt/data/sync
+b2c3d4e5  2026-04-18 03:00:01  raccoonnest-main  files                  /mnt/data/sync
 ```
 
 The `files` tag covers `/mnt/data/sync`. You want one from **before** the delete — say the 2026-04-17 snapshot. Note the ID (`a1b2c3d4`).
@@ -160,8 +160,8 @@ Same commands, different repo. Use when you're at fresh hardware without the loc
 source /root/.restic-env
 
 # Then all commands use the B2 repo
-sudo -E restic -r b2:tim-coonnest-backup:/restic snapshots
-sudo -E restic -r b2:tim-coonnest-backup:/restic restore latest --target /tmp/restore --include /mnt/data/sync/...
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic snapshots
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic restore latest --target /tmp/restore --include /mnt/data/sync/...
 ```
 
 **B2 restore is slower** — proportional to your internet download speed. Expect 10-30 MB/s on a 1 Gbps fibre connection; a 100 GB restore takes 1-3 hours.
@@ -173,23 +173,23 @@ sudo -E restic -r b2:tim-coonnest-backup:/restic restore latest --target /tmp/re
 Used during `recovery-usb-use.md` flow. This runbook focuses on the restic portion:
 
 ```bash
-# Assuming fresh coonnest-main with Docker + restic installed,
+# Assuming fresh raccoonnest-main with Docker + restic installed,
 # and /mnt/data mounted empty:
 
 source /root/.restic-env
 
 # List snapshots to confirm access
-sudo -E restic -r b2:tim-coonnest-backup:/restic snapshots
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic snapshots
 
 # Restore everything
-sudo -E restic -r b2:tim-coonnest-backup:/restic restore latest --target /
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic restore latest --target /
 
 # This writes to /mnt/data/* per the original paths
 ```
 
 For large restores, use `--verify` after to check integrity:
 ```bash
-sudo -E restic -r b2:tim-coonnest-backup:/restic check --read-data-subset=5%
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic check --read-data-subset=5%
 ```
 
 ---
@@ -207,7 +207,7 @@ ORIG_HASH=$(sha256sum "$FILE" | cut -d' ' -f1)
 
 # Restore to tmp
 mkdir -p /tmp/restore-test
-sudo -E restic -r b2:tim-coonnest-backup:/restic restore latest \
+sudo -E restic -r b2:tim-raccoonnest-backup:/restic restore latest \
     --target /tmp/restore-test \
     --include "$FILE"
 

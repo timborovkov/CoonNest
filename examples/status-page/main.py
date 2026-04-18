@@ -1,8 +1,8 @@
 """
-CoonNest public status page.
+RaccoonNest public status page.
 
 A tiny FastAPI app that serves a single dark-themed page with:
-  - The raccoon ASCII + CoonNest title
+  - The raccoon ASCII + RaccoonNest title
   - Box name, location
   - Safe live stats: uptime, CPU%, RAM%, disk%, Tailscale online indicator
   - Link to the public repo
@@ -11,8 +11,8 @@ Never exposes: internal IPs, software versions, service URLs, container names,
 log contents, or anything that would help an attacker fingerprint the box.
 
 Deploy one instance per box:
-  - coonnest-main:3050 → coonnest-main.<primary-domain>
-  - coonnest-ai-1:3050 → coonnest-ai-1.<primary-domain>
+  - raccoonnest-main:3050 → raccoonnest-main.<primary-domain>
+  - raccoonnest-ai-1:3050 → raccoonnest-ai-1.<primary-domain>
 """
 
 import os
@@ -25,13 +25,13 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 import psutil
 
-app = FastAPI(title="CoonNest Status", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="RaccoonNest Status", docs_url=None, redoc_url=None, openapi_url=None)
 
 HOSTNAME = socket.gethostname()
-LOCATION = os.getenv("COONNEST_LOCATION", "Your City, CC")
-DATA_PATH = os.getenv("COONNEST_DATA_PATH", "/mnt/data")
-REPO_URL = os.getenv("COONNEST_REPO_URL", "https://github.com/timborovkov/CoonNest")
-ASCII_DIR = Path(os.getenv("COONNEST_ASCII_DIR", "/app/ascii"))
+LOCATION = os.getenv("RACCOONNEST_LOCATION", "Your City, CC")
+DATA_PATH = os.getenv("RACCOONNEST_DATA_PATH", "/mnt/data")
+REPO_URL = os.getenv("RACCOONNEST_REPO_URL", "https://github.com/timborovkov/raccoon-nest")
+ASCII_DIR = Path(os.getenv("RACCOONNEST_ASCII_DIR", "/app/ascii"))
 
 _cache = {"html": None, "fetched_at": 0.0}
 CACHE_TTL = 60.0  # seconds
@@ -86,7 +86,7 @@ def render_html(stats: dict, raccoon: str, title: str) -> str:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>{stats['hostname']} · CoonNest</title>
+    <title>{stats['hostname']} · RaccoonNest</title>
     <style>
         * {{ box-sizing: border-box; }}
         html, body {{
@@ -178,7 +178,7 @@ def index():
         return _cache["html"]
 
     raccoon = read_text(ASCII_DIR / "raccoon.txt") or "( raccoon ascii unavailable )"
-    title = read_text(ASCII_DIR / "coonnest-title.txt") or "CoonNest"
+    title = read_text(ASCII_DIR / "raccoonnest-title.txt") or "RaccoonNest"
     stats = collect_stats()
 
     html = render_html(stats, raccoon, title)

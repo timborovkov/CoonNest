@@ -1,4 +1,4 @@
-# CoonNest
+# RaccoonNest
 
 ```
              %@                                          @%@            
@@ -35,11 +35,11 @@
 ```
 
 ```
-   ______                  _   __          __
-  / ____/___  ____  ____  / | / /__  _____/ /_
- / /   / __ \/ __ \/ __ \/  |/ / _ \/ ___/ __/
-/ /___/ /_/ / /_/ / / / / /|  /  __(__  ) /_
-\____/\____/\____/_/ /_/_/ |_/\___/____/\__/
+    ____                                       _   __          __ 
+   / __ \____ _______________  ____  ____     / | / /__  _____/ /_
+  / /_/ / __ `/ ___/ ___/ __ \/ __ \/ __ \   /  |/ / _ \/ ___/ __/
+ / _, _/ /_/ / /__/ /__/ /_/ / /_/ / / / /  / /|  /  __(__  ) /_  
+/_/ |_|\__,_/\___/\___/\____/\____/_/ /_/  /_/ |_/\___/____/\__/  
 ```
 
 **A multi-purpose home cloud — personal infrastructure, local AI, and a place to tinker.**
@@ -48,7 +48,7 @@
 |---|---|
 | Author | **Tim Borovkov** — [timb.dev](https://timb.dev) · [@timborovkov](https://github.com/timborovkov) |
 | Plan version | **0.9.1** (2026-04-18) |
-| Repo | [github.com/timborovkov/CoonNest](https://github.com/timborovkov/CoonNest) |
+| Repo | [github.com/timborovkov/raccoon-nest](https://github.com/timborovkov/raccoon-nest) |
 | License | MIT |
 
 > **In my implementation.** I live in Tallinn, Estonia. My primary domain is `timb.dev` (personal site + service subdomains), with `borovkov.me` as a redirect + catch-all email domain. Inbound mail forwards to `tim@irmin.co`. My ISP is Telia Business Internet, billed to an Estonian OÜ for tax-deductibility. Wherever this plan describes specifics — a domain, an address, an ISP, a tax retention requirement, a euro cost — it reflects that setup. Swap in your own as you adapt it.
@@ -59,12 +59,12 @@
 
 If you're reading this because something went wrong, or because future-you wants to remember why a decision was made, start here.
 
-**What is CoonNest?** A home server setup — two small always-on boxes (a mini PC for infrastructure, a GPU desktop for AI) plus optional peripherals. Runs personal cloud (photos, files), a public website, local LLMs, calendar booking, self-hosted Git, a password manager, a personal AI agent, and a few other things. Fully recoverable from a USB stick + cloud backups. Costs ~€55-90/month to run (mostly internet).
+**What is RaccoonNest?** A home server setup — two small always-on boxes (a mini PC for infrastructure, a GPU desktop for AI) plus optional peripherals. Runs personal cloud (photos, files), a public website, local LLMs, calendar booking, self-hosted Git, a password manager, a personal AI agent, and a few other things. Fully recoverable from a USB stick + cloud backups. Costs ~€55-90/month to run (mostly internet).
 
 **What are the boxes?**
-- **`coonnest-main`** — mini PC (Lenovo M720q class), always on, ~10W idle, runs infrastructure
-- **`coonnest-ai-1`** — SFF workstation + GPU, always on, ~70W idle, runs AI services
-- **`coonnest-agent`** — optional third box for OpenClaw isolation (P3)
+- **`raccoonnest-main`** — mini PC (Lenovo M720q class), always on, ~10W idle, runs infrastructure
+- **`raccoonnest-ai-1`** — SFF workstation + GPU, always on, ~70W idle, runs AI services
+- **`raccoonnest-agent`** — optional third box for OpenClaw isolation (P3)
 
 **How is it accessed?** Three independent layers, each with its own purpose:
 - **SSH** — direct administrative access to the boxes. Standard OpenSSH on port 22, key auth only, non-root user `tim` with sudo, UFW + fail2ban. Reachable from LAN and via Tailscale; not exposed to the public internet.
@@ -108,8 +108,8 @@ Plain English: **Tailscale = VPN to home network. SSH = direct admin access. Clo
 - [SSH](#ssh)
 
 **Software phase (build in priority order)**
-- [Phase 3 — P1: coonnest-main operational](#phase-3--p1-coonnest-main-operational)
-- [Phase 3 — P2: coonnest-ai-1 operational](#phase-3--p2-coonnest-ai-1-operational)
+- [Phase 3 — P1: raccoonnest-main operational](#phase-3--p1-raccoonnest-main-operational)
+- [Phase 3 — P2: raccoonnest-ai-1 operational](#phase-3--p2-raccoonnest-ai-1-operational)
 - [Phase 3 — P2.5: OpenClaw sandboxed](#phase-3--p25-openclaw-sandboxed)
 - [Phase 3 — P3: nice-to-haves](#phase-3--p3-nice-to-haves)
 - [Phase 3 — P4: optional services](#phase-3--p4-optional-services)
@@ -179,7 +179,7 @@ What this setup must provide, with the associated tool choice and one-line ratio
 3. **Build off-platform when possible.** GitHub Actions → GHCR / Forgejo registry. Coolify pulls, doesn't build. [ADR 005](./70-decisions/005-builds-off-platform.md).
 4. **Multi-tier backups with bounded retention.** restic's `forget --prune` keeps storage stable. Never 1,000+ versions of anything.
 5. **Document as we build.** Single public GitHub repo. Secrets never committed. Dated entries in CHANGELOG.
-6. **No hot crypto keys, ever.** Hardware wallet off-box; CoonNest only tracks public addresses. [ADR 004](./70-decisions/004-rotki-for-crypto-portfolio-tracking.md).
+6. **No hot crypto keys, ever.** Hardware wallet off-box; RaccoonNest only tracks public addresses. [ADR 004](./70-decisions/004-rotki-for-crypto-portfolio-tracking.md).
 7. **Verify every phase before moving on.** Each phase below ends with a verification section — checks you must pass before starting the next.
 8. **On-demand where it makes sense.** GPU services and games stopped when idle. [See on-demand section](#on-demand-vs-always-on-services).
 
@@ -202,7 +202,7 @@ What this setup must provide, with the associated tool choice and one-line ratio
                           │
             ┌──────────┬──┴──┬───────────┐
             │          │     │           │
-     coonnest-main (ai-1) (agent?)   (future)
+     raccoonnest-main (ai-1) (agent?)   (future)
        Mini PC    GPU    optional
                   desktop 3rd box
             │      │       │
@@ -221,8 +221,8 @@ Executed in strict order. Don't start a later tier before the earlier one is gre
 
 | Tier | Contents | Purpose | Gate |
 |---|---|---|---|
-| **P1** | `coonnest-main` operational + Cloudflare/DNS/email + core services + backups + docs | Photos flowing, files syncing, VPN working, public site up, backups tested | All P1 verifications pass |
-| **P2** | `coonnest-ai-1` live, joined to Coolify | LLM inference, image gen, Jupyter, OpenCode on laptop using remote Ollama | All P2 verifications pass |
+| **P1** | `raccoonnest-main` operational + Cloudflare/DNS/email + core services + backups + docs | Photos flowing, files syncing, VPN working, public site up, backups tested | All P1 verifications pass |
+| **P2** | `raccoonnest-ai-1` live, joined to Coolify | LLM inference, image gen, Jupyter, OpenCode on laptop using remote Ollama | All P2 verifications pass |
 | **P2.5** | OpenClaw deployed sandboxed | Telegram personal agent, vetted skills | Main + AI stable for ≥1 month |
 | **P3** | UPS, smart plugs, hardware wallet, Rotki, Minecraft, vault SSD, Recovery USBs, succession | Resilience + completeness | Applied ad-hoc when convenient |
 | **P4** | Optional apps (Memos, Vikunja, n8n, etc.) | Bonus | Deploy when there's genuine need |
@@ -234,7 +234,7 @@ Executed in strict order. Don't start a later tier before the earlier one is gre
 Quick map of what's where:
 
 ```
-CoonNest/
+RaccoonNest/
 ├── README.md                          Project intro + stack table
 ├── CHANGELOG.md                       Placeholder (nothing shipped yet)
 ├── LICENSE                            MIT
@@ -254,7 +254,7 @@ CoonNest/
 ├── docs/                              Post-implementation — filled as things actually ship
 ├── examples/                          Unverified sketches of artifacts
 │   ├── README.md                     Disclaimer + promotion policy
-│   ├── coonnest-config.example.json  Shape of the central config
+│   ├── raccoonnest-config.example.json  Shape of the central config
 │   ├── scripts/                      bootstrap, backup, power, status…
 │   ├── compose-templates/            Docker compose per service
 │   └── status-page/                  FastAPI public status page
@@ -265,7 +265,7 @@ For a detailed inventory of runbooks and what each covers, see [`60-runbooks/REA
 
 ### What the config file will look like
 
-The central config is a single JSON file (`coonnest-config.json`, gitignored at runtime) that ties together owner info, hardware hostnames, and subdomain mappings. Each bootstrap script reads it plus an `age`-encrypted secrets file. Rough shape:
+The central config is a single JSON file (`raccoonnest-config.json`, gitignored at runtime) that ties together owner info, hardware hostnames, and subdomain mappings. Each bootstrap script reads it plus an `age`-encrypted secrets file. Rough shape:
 
 ```jsonc
 {
@@ -279,8 +279,8 @@ The central config is a single JSON file (`coonnest-config.json`, gitignored at 
     "static_public_ip": "${ISP_STATIC_IP}"
   },
   "hardware": {
-    "coonnest-main": { "lan_ip": "192.168.1.50", "role": "infra" },
-    "coonnest-ai-1": { "lan_ip": "192.168.1.51", "role": "ai", "gpu": "RTX-3060-12GB" }
+    "raccoonnest-main": { "lan_ip": "192.168.1.50", "role": "infra" },
+    "raccoonnest-ai-1": { "lan_ip": "192.168.1.51", "role": "ai", "gpu": "RTX-3060-12GB" }
   },
   "domains": {
     "primary": "your-domain.tld",
@@ -294,7 +294,7 @@ The central config is a single JSON file (`coonnest-config.json`, gitignored at 
 }
 ```
 
-Full sketch in [`../examples/coonnest-config.example.json`](../examples/coonnest-config.example.json). Not wired to anything yet — it's what the config *will* look like once bootstrap scripts are promoted out of `examples/`.
+Full sketch in [`../examples/raccoonnest-config.example.json`](../examples/raccoonnest-config.example.json). Not wired to anything yet — it's what the config *will* look like once bootstrap scripts are promoted out of `examples/`.
 
 ---
 
@@ -338,7 +338,7 @@ Full sketch in [`../examples/coonnest-config.example.json`](../examples/coonnest
 | Off-site backup | External HDD ≥2 TB (rotate quarterly to relative) | €60-100 |
 | 2FA (optional) | [YubiKey 5C NFC](https://www.yubico.com/product/yubikey-5c-nfc/) × 2 — from [yubico.com](https://yubico.com) | €110-150 |
 | Future | Second GPU (3090) | €600-800 |
-| Future | Third box (`coonnest-agent`) | €100-180 |
+| Future | Third box (`raccoonnest-agent`) | €100-180 |
 
 YubiKeys are optional — TOTP via Aegis/Raivo is fine for most accounts. Hardware keys are an upgrade, not a requirement.
 
@@ -346,11 +346,11 @@ YubiKeys are optional — TOTP via Aegis/Raivo is fine for most accounts. Hardwa
 
 | Label | Size | Purpose | Location | P-tier |
 |---|---|---|---|---|
-| CoonNest Installer | 16 GB+ | Ubuntu Server 24.04 ISO | Desk drawer | P1 |
-| CoonNest Recovery · MAIN | 64 GB | Bootable Ubuntu + bootstrap for `coonnest-main` | Desk drawer | P3 |
-| CoonNest Recovery · AI | 64 GB | Same bootstrap, labeled for AI | Different drawer | P3 |
-| CoonNest Vault Backup | 16-32 GB VeraCrypt | KeePassXC `.kdbx` + age private key + emergency kit | Backpack | P3 |
-| CoonNest Vault SSD | 250 GB USB-C | LUKS for sensitive files | Drawer or backpack | P3 |
+| RaccoonNest Installer | 16 GB+ | Ubuntu Server 24.04 ISO | Desk drawer | P1 |
+| RaccoonNest Recovery · MAIN | 64 GB | Bootable Ubuntu + bootstrap for `raccoonnest-main` | Desk drawer | P3 |
+| RaccoonNest Recovery · AI | 64 GB | Same bootstrap, labeled for AI | Different drawer | P3 |
+| RaccoonNest Vault Backup | 16-32 GB VeraCrypt | KeePassXC `.kdbx` + age private key + emergency kit | Backpack | P3 |
+| RaccoonNest Vault SSD | 250 GB USB-C | LUKS for sensitive files | Drawer or backpack | P3 |
 
 ## Where to buy
 
@@ -368,14 +368,14 @@ YubiKeys are optional — TOTP via Aegis/Raivo is fine for most accounts. Hardwa
 
 **Runbook:** See the relevant setup runbook for full steps — [`60-runbooks/full-setup-main.md`](./60-runbooks/full-setup-main.md) or [`60-runbooks/full-setup-ai.md`](./60-runbooks/full-setup-ai.md). Also read [`20-setup/pre-install-checklist.md`](./20-setup/pre-install-checklist.md) and [`20-setup/bios-settings.md`](./20-setup/bios-settings.md) before install day.
 
-### `coonnest-main` assembly
+### `raccoonnest-main` assembly
 
 1. Open mini PC (one or two screws)
 2. Install 2.5" SATA SSD in internal bay
 3. Verify RAM seated
 4. Close, place on shelf with airflow
 
-### `coonnest-ai-1` assembly (P2)
+### `raccoonnest-ai-1` assembly (P2)
 
 1. Open desktop
 2. Install GPU in top PCIe x16 slot, connect PCIe power cables
@@ -391,8 +391,8 @@ P1 minimal: boxes plug directly into wall (accepted risk; AC Power Recovery miti
 P3 full:
 ```
 Wall → Surge strip
-       ├── Smart plug A → UPS A → coonnest-main
-       └── Smart plug B → UPS B → coonnest-ai-1
+       ├── Smart plug A → UPS A → raccoonnest-main
+       └── Smart plug B → UPS B → raccoonnest-ai-1
 ```
 
 ### Network
@@ -426,7 +426,7 @@ See [ADR 003](./70-decisions/003-business-internet-and-static-ip.md) for the ful
 ### Verification (Internet)
 
 - [ ] Contract active, billing confirmed
-- [ ] Static IP confirmed via `curl https://ifconfig.me` — value recorded in `coonnest-config.json`
+- [ ] Static IP confirmed via `curl https://ifconfig.me` — value recorded in `raccoonnest-config.json`
 - [ ] Static IP whitelisted at ≥1 client system (proves it actually works)
 
 ---
@@ -441,7 +441,7 @@ Summary:
 
 You'll want at least one primary domain (personal site + all service subdomains). A secondary redirect-and-email-only domain is optional but handy as a "vanity/alias" identity.
 
-**Move DNS to Cloudflare** for any domain you point at CoonNest (keep the registrar wherever you already have it — see [domain renewals](#domain-renewals) below). Cloudflare DNS is free, fast, and unlocks everything else in this section.
+**Move DNS to Cloudflare** for any domain you point at RaccoonNest (keep the registrar wherever you already have it — see [domain renewals](#domain-renewals) below). Cloudflare DNS is free, fast, and unlocks everything else in this section.
 
 > **In my implementation.** Primary: `timb.dev` (personal site, all service subdomains, outbound email). Secondary: `borovkov.me` (redirect-only + catch-all email forwarding, points at `timb.dev`). Both registered at [Namecheap](https://www.namecheap.com), DNS on Cloudflare.
 
@@ -485,7 +485,7 @@ Free via Cloudflare Redirect Rules (www → apex, and secondary-domain → prima
 
 ## Cloudflare Tunnel
 
-[Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) runs `cloudflared` on `coonnest-main`, presents public subdomains without opening any port. Public hostnames added via Zero Trust UI.
+[Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) runs `cloudflared` on `raccoonnest-main`, presents public subdomains without opening any port. Public hostnames added via Zero Trust UI.
 
 ## Cloudflare Access
 
@@ -515,7 +515,7 @@ Low priority. Namecheap auto-renew on. Calendar reminder 60 days ahead. Option t
 
 Simple. No overthinking.
 
-- **Servers** (`coonnest-main`, `coonnest-ai-1`): SSH key auth only, no passwords. UFW + fail2ban. No 2FA — keys + firewall is the strategy.
+- **Servers** (`raccoonnest-main`, `raccoonnest-ai-1`): SSH key auth only, no passwords. UFW + fail2ban. No 2FA — keys + firewall is the strategy.
 - **Per-service**: each service either provides 2FA or doesn't. Enable it where offered (GitHub, Cloudflare, Bitwarden, Tailscale, Backblaze, OpenAI, Resend, Namecheap).
 - **TOTP app**: [Aegis](https://getaegis.app) (Android) or [Raivo](https://raivo-otp.com) (iOS). Both open source, encrypted backup to file.
 - **Backup codes**: print all critical accounts' backup codes, store in the sealed paper envelope at home.
@@ -537,7 +537,7 @@ Three layers. Lose any one, still safe.
 
 The master Vaultwarden password is **never** stored digitally — memorized + on paper.
 
-Everything else (service passwords, API keys, LUKS passphrases) lives in Vaultwarden. The `restic` repo is encrypted with a passphrase also in Vaultwarden + on paper — so B2 backups are safe even if every CoonNest disk is lost.
+Everything else (service passwords, API keys, LUKS passphrases) lives in Vaultwarden. The `restic` repo is encrypted with a passphrase also in Vaultwarden + on paper — so B2 backups are safe even if every RaccoonNest disk is lost.
 
 **Crucial design note:** the `restic` repo passphrase is **separately storable** from everything else, so if you lose Vaultwarden, you can still decrypt B2 with the paper-envelope copy. This is what makes catastrophic-loss recovery possible.
 
@@ -547,7 +547,7 @@ Full inventory with rotation cadence in [`50-credentials.md`](./50-credentials.m
 
 # Data migration plan
 
-Moving existing data into CoonNest. Documented per source; full details in [`60-runbooks/data-migration.md`](./60-runbooks/data-migration.md).
+Moving existing data into RaccoonNest. Documented per source; full details in [`60-runbooks/data-migration.md`](./60-runbooks/data-migration.md).
 
 | Source | Target | Priority | How |
 |---|---|---|---|
@@ -595,7 +595,7 @@ Central inventory so it doesn't become a mess. Master copy in [`50-credentials.m
 | Laptop (primary) | `~/.ssh/id_ed25519` | main, ai-1, Forgejo, GitHub, all client VPSs |
 | iPad / secondary | `~/.ssh/id_ed25519` (per-device) | main, ai-1, Forgejo, GitHub |
 | Phone | `~/.ssh/id_ed25519` inside [Termius](https://termius.com) (or [Blink](https://blink.sh) on iOS) | main, ai-1 (when on tailnet) |
-| `tim@coonnest-main` | `~/.ssh/id_ed25519` | ai-1 (for nightly rsync backups) |
+| `tim@raccoonnest-main` | `~/.ssh/id_ed25519` | ai-1 (for nightly rsync backups) |
 | Coolify-managed | Coolify's own key | ai-1 (Coolify's deploy access) |
 
 Rules:
@@ -611,16 +611,16 @@ Full procedures: [`60-runbooks/ssh-key-management.md`](./60-runbooks/ssh-key-man
 
 Two options:
 
-1. **Tailscale** (recommended) — `ssh tim@coonnest-main` works from anywhere if your device is on the tailnet. Real SSH, real keys, just reachable through Tailscale's VPN. This is the primary remote-access path.
+1. **Tailscale** (recommended) — `ssh tim@raccoonnest-main` works from anywhere if your device is on the tailnet. Real SSH, real keys, just reachable through Tailscale's VPN. This is the primary remote-access path.
 2. **Forgejo SSH on port 2222** — only for git operations on Forgejo, exposed publicly via router port-forward. Not a general SSH path.
 
 There's no general public SSH on port 22. If Tailscale is unreachable for some reason (rare), you have to be physically at home or at a known LAN.
 
 ---
 
-# Phase 3 — P1: coonnest-main operational
+# Phase 3 — P1: raccoonnest-main operational
 
-**Goal:** `coonnest-main` fully operational, backed up, monitored, documented. Public website live.
+**Goal:** `raccoonnest-main` fully operational, backed up, monitored, documented. Public website live.
 
 Runbooks executed in order:
 
@@ -708,7 +708,7 @@ Runbook: [`60-runbooks/monitoring-setup.md`](./60-runbooks/monitoring-setup.md)
 Compose sketch: [`monitoring-stack.yml`](../examples/compose-templates/monitoring-stack.yml)
 
 ### Step 8 — Status page
-FastAPI app sketch in [`examples/status-page/`](../examples/status-page/), deployed as a Coolify app on `coonnest-main:3050`, exposed at `coonnest-main.<your-domain>`.
+FastAPI app sketch in [`examples/status-page/`](../examples/status-page/), deployed as a Coolify app on `raccoonnest-main:3050`, exposed at `raccoonnest-main.<your-domain>`.
 
 ### Step 9 — Documentation discipline
 Runbook: [`60-runbooks/doc-discipline.md`](./60-runbooks/doc-discipline.md)
@@ -717,7 +717,7 @@ Establishes the rules for keeping docs current: same-day updates, CHANGELOG per 
 
 ## Verification (P1 — "Done When")
 
-- [ ] SSH `coonnest-main` from phone on cellular works (via Tailscale)
+- [ ] SSH `raccoonnest-main` from phone on cellular works (via Tailscale)
 - [ ] Photos auto-upload from phone to Immich
 - [ ] Syncthing mirrors laptop + phone + main
 - [ ] `<primary-domain>` serves Next.js site
@@ -728,7 +728,7 @@ Establishes the rules for keeping docs current: same-day updates, CHANGELOG per 
 - [ ] `git.<primary-domain>` hosts ≥1 repo and ≥1 container image
 - [ ] `coolify.<primary-domain>` accessible behind CF Access
 - [ ] `vault.<primary-domain>` runs Vaultwarden; clients pointing at it
-- [ ] `home.coonnest-main.<tailnet>` shows Homarr dashboard
+- [ ] `home.raccoonnest-main.<tailnet>` shows Homarr dashboard
 - [ ] `restic snapshots` shows nightly backups with per-tag retention working
 - [ ] Coolify's S3 backup to B2 runs nightly
 - [ ] **Restore test successful** (deleted file restored from B2)
@@ -739,7 +739,7 @@ Establishes the rules for keeping docs current: same-day updates, CHANGELOG per 
 
 ---
 
-# Phase 3 — P2: coonnest-ai-1 operational
+# Phase 3 — P2: raccoonnest-ai-1 operational
 
 **Goal:** AI box live, added to Coolify, AI services accessible, OpenCode on laptop using remote Ollama.
 
@@ -783,14 +783,14 @@ Runbook: [`60-runbooks/opencode-setup.md`](./60-runbooks/opencode-setup.md)
 Laptop's [OpenCode](https://opencode.ai) configured with CF Access service token and `ollama-api.<primary-domain>` as backend.
 
 ### Step 5 — Status page + monitoring agents
-Same FastAPI status page, deployed on ai-1 at `coonnest-ai-1.<primary-domain>`. Beszel agent installed, reports GPU metrics.
+Same FastAPI status page, deployed on ai-1 at `raccoonnest-ai-1.<primary-domain>`. Beszel agent installed, reports GPU metrics.
 
 ## Verification (P2)
 
-- [ ] SSH `coonnest-ai-1` from phone on cellular works
+- [ ] SSH `raccoonnest-ai-1` from phone on cellular works
 - [ ] `nvidia-smi` shows GPU
 - [ ] `docker run --rm --gpus all nvidia/cuda:12.4.0-base-ubuntu22.04 nvidia-smi` works
-- [ ] `curl http://coonnest-ai-1:11434/api/tags` lists Ollama models
+- [ ] `curl http://raccoonnest-ai-1:11434/api/tags` lists Ollama models
 - [ ] `ollama-chat.<primary-domain>` talks to Ollama from Open WebUI
 - [ ] `librechat.<primary-domain>` talks to Ollama from LibreChat
 - [ ] OpenCode on laptop uses `ollama-api.<primary-domain>` end-to-end
@@ -807,13 +807,13 @@ Same FastAPI status page, deployed on ai-1 at `coonnest-ai-1.<primary-domain>`. 
 Runbook: [`60-runbooks/openclaw-setup.md`](./60-runbooks/openclaw-setup.md). Compose sketch: [`openclaw.yml`](../examples/compose-templates/openclaw.yml).
 
 Key decisions:
-- Deployed on `coonnest-main` with heavy Docker hardening (`read_only`, `cap_drop: ALL`, `no-new-privileges`, dedicated network, resource caps)
+- Deployed on `raccoonnest-main` with heavy Docker hardening (`read_only`, `cap_drop: ALL`, `no-new-privileges`, dedicated network, resource caps)
 - Telegram bot only (your user ID on allowlist, everyone else rejected)
 - OpenAI API primary, Ollama fallback for privacy-sensitive tasks
 - Every skill vetted with [Cisco Skill Scanner](https://github.com/cisco-foundation-ai/skill-scanner) before installation
 - Auto-update via Watchtower
 
-Escalation path: dedicated third box (`coonnest-agent`) if Docker sandbox proves insufficient. P3 decision.
+Escalation path: dedicated third box (`raccoonnest-agent`) if Docker sandbox proves insufficient. P3 decision.
 
 ## Verification (P2.5)
 
@@ -906,7 +906,7 @@ Lower-priority apps. Deploy any subset — they're independent. Each decision li
 - [Vikunja](https://github.com/go-vikunja/vikunja) — task management with kanban, lists, calendars. AGPL, 10k+ stars, active. **Winner over Planka** — more features, more active, supports both list and board views.
 
 **Development:**
-- [code-server](https://github.com/coder/code-server) — VS Code in browser. MIT, 70k+ stars, actively maintained. **Winner over Gitpod self-hosted** — Gitpod Self-Managed is more complex and moving away from self-hosting. Deploy on `coonnest-ai-1` to get GPU access for AI-assisted coding.
+- [code-server](https://github.com/coder/code-server) — VS Code in browser. MIT, 70k+ stars, actively maintained. **Winner over Gitpod self-hosted** — Gitpod Self-Managed is more complex and moving away from self-hosting. Deploy on `raccoonnest-ai-1` to get GPU access for AI-assisted coding.
 - [n8n](https://github.com/n8n-io/n8n) — workflow automation. Sustainable use license (free for personal use). Only worth deploying once you have specific workflows in mind. Ideas: scheduled GitHub issue creation, Revolut CSV auto-archive to Paperless, periodic health-check composition.
 - [Excalidraw](https://github.com/excalidraw/excalidraw) — sketchy hand-drawn style diagramming. Quick whiteboard-vibe sketches, brainstorming, rough architecture. You already use it. Self-hostable container available.
 - [Drawio (drawio-desktop)](https://github.com/jgraph/drawio-desktop) / [drawio web](https://github.com/jgraph/drawio) — structured diagramming with shape libraries (UML, AWS/Azure/GCP icons, BPMN, network diagrams). Different purpose from Excalidraw: Drawio for "I need a precise architecture diagram with the right cloud icons," Excalidraw for "let me think this through visually." Both worth having.
@@ -999,7 +999,7 @@ What you actually need to do manually, and when. Everything that can be automate
 
 ## Automated (scripts + cron)
 
-Runs without your involvement on `coonnest-main`:
+Runs without your involvement on `raccoonnest-main`:
 
 | Frequency | Task | Script / mechanism |
 |---|---|---|
@@ -1111,9 +1111,9 @@ Not much more needed. The only genuinely-public services are the personal site a
 | Item | Monthly | Notes |
 |---|---|---|
 | Business internet + static IP | €40-60 | Varies by country/ISP |
-| Electricity `coonnest-main` (~10W, 7 kWh/mo) | €1-2 | — |
-| Electricity `coonnest-ai-1` (~70W average, ~50 kWh/mo) | €8-12 | — |
-| Electricity `coonnest-agent` (~10W, if deployed) | €1-2 | — |
+| Electricity `raccoonnest-main` (~10W, 7 kWh/mo) | €1-2 | — |
+| Electricity `raccoonnest-ai-1` (~70W average, ~50 kWh/mo) | €8-12 | — |
+| Electricity `raccoonnest-agent` (~10W, if deployed) | €1-2 | — |
 | Backblaze B2 (~300-600 GB) | €2-5 | — |
 | Domains (primary + optional secondary) | ~€2-3 | Amortized from yearly renewals |
 | Cloudflare | €0 | Free tier |
@@ -1137,10 +1137,10 @@ Tagged by severity. Mitigations in place unless noted.
 
 | Risk | Mitigation |
 |---|---|
-| Total `coonnest-main` loss (theft, fire, disk failure) | Recovery USB + B2 backups + GitHub docs → rehydrate in ~1 hour; verified quarterly |
+| Total `raccoonnest-main` loss (theft, fire, disk failure) | Recovery USB + B2 backups + GitHub docs → rehydrate in ~1 hour; verified quarterly |
 | Vaultwarden compromised | 2FA on master account, emergency kit on paper, quarterly cold backup on backpack USB |
 | GitHub account compromised | 2FA + YubiKey + printed recovery codes |
-| Crypto wallet compromised | Keys never on CoonNest; hardware wallet + seed offsite |
+| Crypto wallet compromised | Keys never on RaccoonNest; hardware wallet + seed offsite |
 | LUKS passphrase forgotten | restic repo independently keyed; same passphrase also on paper |
 | Container compromised + exfil data | Trivy weekly + vnstat + UFW + network isolation for OpenClaw |
 | You forget passphrases | Sealed paper envelope at home + backpack USB |
@@ -1161,7 +1161,7 @@ Tagged by severity. Mitigations in place unless noted.
 
 | Risk | Mitigation |
 |---|---|
-| `coonnest-ai-1` GPU dies | Main keeps running; replace GPU when home |
+| `raccoonnest-ai-1` GPU dies | Main keeps running; replace GPU when home |
 | Box hangs | Smart plug cycle (P3); AC Power Recovery on first boot attempt |
 | Power outage | AC Power Recovery: Always On; P3 UPS adds ~15-30 min margin |
 | UPS fails | Smart plug cycle (P3) |
@@ -1204,7 +1204,7 @@ Rules that keep this repo useful. Full details in [`60-runbooks/doc-discipline.m
 
 See [`60-runbooks/succession.md`](./60-runbooks/succession.md) for full procedure. Summary:
 
-- Successor (trusted person — partner/sibling/lawyer) knows: there's a sealed envelope at home, the repo at `github.com/timborovkov/CoonNest`, and one technical friend to call
+- Successor (trusted person — partner/sibling/lawyer) knows: there's a sealed envelope at home, the repo at `github.com/timborovkov/raccoon-nest`, and one technical friend to call
 - Envelope contains: master passwords, recovery codes, Trezor seed location (or the seed itself if you trust the sealing), BIOS passwords, LUKS passphrases, age private key, enough instructions to recover photos + documents
 - Vaultwarden Emergency Access configured for digital path (7-day grace period)
 - Envelope refreshed every 6 months

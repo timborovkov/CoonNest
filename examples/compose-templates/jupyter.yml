@@ -1,4 +1,4 @@
-# Jupyter with PyTorch + CUDA, for experiments on coonnest-ai-1.
+# Jupyter with PyTorch + CUDA, for experiments on raccoonnest-ai-1.
 # Cloudflare Access in front + Jupyter token for belt-and-braces auth.
 
 services:

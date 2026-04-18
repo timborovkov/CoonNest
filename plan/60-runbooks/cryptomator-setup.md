@@ -10,7 +10,7 @@ Not for: single-file quick encryption (use `age`). Not for: physical-separation 
 
 ## Option A: Cryptomator on your laptop/phone only
 
-Simplest. No deployment on CoonNest.
+Simplest. No deployment on RaccoonNest.
 
 1. Install Cryptomator app: `cryptomator.org/downloads/`
    - Mac/Windows/Linux desktop
@@ -20,12 +20,12 @@ Simplest. No deployment on CoonNest.
 4. Cryptomator creates an encrypted folder structure (random-named files, no filenames leaked)
 5. Unlock it in the app → it mounts as a drive/folder (`V:` on Windows, `/Volumes/vault` on Mac)
 6. Drop files in — they're encrypted on disk automatically
-7. Syncthing replicates the encrypted blobs to `coonnest-main` and other devices
+7. Syncthing replicates the encrypted blobs to `raccoonnest-main` and other devices
 8. On phone: same Syncthing folder syncs → open vault in phone Cryptomator app with passphrase
 
 ## Option B: Cryptomator as a Coolify service
 
-If you want vault-serving directly from CoonNest (rare, only if you want to access via browser / API):
+If you want vault-serving directly from RaccoonNest (rare, only if you want to access via browser / API):
 
 Coolify → Docker Compose:
 

@@ -1,6 +1,6 @@
-# The CoonNest plan
+# The RaccoonNest plan
 
-This folder is the implementation plan: prioritized, step-by-step guides for how I'm going to set up CoonNest — the shopping lists, the architecture, the hardware inventory, the network topology, the service-by-service setup runbooks, the decisions and the failsafes.
+This folder is the implementation plan: prioritized, step-by-step guides for how I'm going to set up RaccoonNest — the shopping lists, the architecture, the hardware inventory, the network topology, the service-by-service setup runbooks, the decisions and the failsafes.
 
 It's written before anything is built. Everything here reflects intent, not reality. Once a phase actually ships on real hardware, the post-implementation writeup lives in [`../docs/`](../docs/), and verified artifacts get promoted out of [`../examples/`](../examples/).
 

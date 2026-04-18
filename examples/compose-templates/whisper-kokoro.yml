@@ -1,4 +1,4 @@
-# Whisper (STT) and Kokoro (TTS) on coonnest-ai-1.
+# Whisper (STT) and Kokoro (TTS) on raccoonnest-ai-1.
 # Both tailnet-only; no Cloudflare Tunnel.
 
 services:

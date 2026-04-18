@@ -23,7 +23,7 @@ Need a hardware wallet for BTC, ETH + ERC-20, Solana. Top picks: Trezor Safe 3 v
 
 ### Positive
 
-- Keys never touch CoonNest (device never plugs into it)
+- Keys never touch RaccoonNest (device never plugs into it)
 - Compromised laptop can't sign transactions without physical button press
 - Auditable firmware — security researchers can verify
 

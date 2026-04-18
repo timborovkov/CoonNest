@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-04-18
 
-Central reference for everything that needs to happen after CoonNest is built. Most is automated; this runbook tells you which bits aren't.
+Central reference for everything that needs to happen after RaccoonNest is built. Most is automated; this runbook tells you which bits aren't.
 
 ## The `maintenance.sh` script
 
@@ -14,11 +14,11 @@ What it does:
 1. Prunes old Docker images + volumes (`docker system prune -af`)
 2. Trims systemd journal to 14 days
 3. Runs `apt autoremove` if any packages accumulating
-4. Ollama: compares pulled models against your canonical list in `coonnest-config.json`, pulls updates, removes retired ones
+4. Ollama: compares pulled models against your canonical list in `raccoonnest-config.json`, pulls updates, removes retired ones
 5. Checks B2 bucket usage, warns via ntfy if >80% of your capacity budget
 6. Checks Cloudflare DNS against a committed baseline, warns on drift
 7. Refreshes `fwupdmgr` and logs any firmware updates available
-8. Generates a weekly summary report at `/var/log/coonnest-maintenance-YYYY-MM-DD.log`
+8. Generates a weekly summary report at `/var/log/raccoonnest-maintenance-YYYY-MM-DD.log`
 
 ## Quarterly checklist (manual)
 
@@ -38,7 +38,7 @@ Should report PASS for local + B2 + integrity. If not, investigate before anythi
 ### 2. Rebuild Recovery USBs (45 min)
 Runbook: [`recovery-usb-rebuild.md`](./recovery-usb-rebuild.md)
 
-Both sticks get fresh repo snapshot + freshly encrypted `secrets.env` and `coonnest-config.json`.
+Both sticks get fresh repo snapshot + freshly encrypted `secrets.env` and `raccoonnest-config.json`.
 
 ### 3. Refresh Vaultwarden cold backup (10 min)
 Runbook: [`bitwarden-cold-backup.md`](./bitwarden-cold-backup.md)
@@ -60,7 +60,7 @@ Open [`../50-credentials.md`](../50-credentials.md). For each guest access entry
 - Token nearing expiry? Rotate.
 
 ### 7. Hardware inventory tidy (5 min)
-Open [`../10-hardware/coonnest-main.md`](../10-hardware/coonnest-main.md) and `coonnest-ai-1.md`.
+Open [`../10-hardware/raccoonnest-main.md`](../10-hardware/raccoonnest-main.md) and `raccoonnest-ai-1.md`.
 - Anything changed? (added RAM, swapped drive, replaced UPS battery, etc.)
 - Update the relevant fields. Commit.
 
@@ -78,7 +78,7 @@ ollama list
 ```
 - Any old models you don't use? `ollama rm <model>`
 - Any models you meant to try but haven't? Pull them now or remove from the to-try list
-- Update the canonical model list in `coonnest-config.json` if it's drifted
+- Update the canonical model list in `raccoonnest-config.json` if it's drifted
 
 ### 11. Commit + CHANGELOG (5 min)
 ```bash

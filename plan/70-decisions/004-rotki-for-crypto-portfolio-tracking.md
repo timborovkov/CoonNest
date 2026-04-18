@@ -7,11 +7,11 @@
 
 Want portfolio visibility (balances, PnL, tax reports) across BTC, ETH + ERC-20, Solana. Optionally tracking exchange holdings too.
 
-The obvious-but-wrong path: a hot wallet on CoonNest (MetaMask server, keystore file, etc.) with spend capability so I can send from anywhere.
+The obvious-but-wrong path: a hot wallet on RaccoonNest (MetaMask server, keystore file, etc.) with spend capability so I can send from anywhere.
 
 ## Decision
 
-**Rotki on `coonnest-main`, read-only.** Sending funds requires a Trezor Safe 3 on my laptop, never on CoonNest.
+**Rotki on `raccoonnest-main`, read-only.** Sending funds requires a Trezor Safe 3 on my laptop, never on RaccoonNest.
 
 - Rotki gets: BTC xpub (extended public key), ETH address, Solana address, read-only exchange API keys
 - Rotki cannot sign transactions — by design
@@ -21,7 +21,7 @@ The obvious-but-wrong path: a hot wallet on CoonNest (MetaMask server, keystore 
 
 ### Positive
 
-- CoonNest compromise = no crypto loss, because there are no keys there
+- RaccoonNest compromise = no crypto loss, because there are no keys there
 - Full portfolio visibility + tax reports still available
 - Rotki backed up under `financial` retention alongside Paperless receipts and future invoicing data
 
@@ -38,7 +38,7 @@ The obvious-but-wrong path: a hot wallet on CoonNest (MetaMask server, keystore 
 
 ## Alternatives considered
 
-- **Hot wallet on CoonNest** — rejected: single credential compromise = total loss
+- **Hot wallet on RaccoonNest** — rejected: single credential compromise = total loss
 - **Exchange-only (no self-custody)** — rejected: defeats the point of holding crypto
 - **Multi-sig without hardware wallet** — rejected: more operational complexity without matching hardware-wallet security
 

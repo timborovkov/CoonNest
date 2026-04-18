@@ -11,12 +11,12 @@
 set -euo pipefail
 source /root/.restic-env
 
-LOG="/var/log/coonnest-test-restore.log"
+LOG="/var/log/raccoonnest-test-restore.log"
 NTFY_URL="https://ntfy.sh/$(cat /root/.ntfy-topic)"
 
 log()   { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" | tee -a "$LOG"; }
 fail_test() {
-    curl -s -d "CoonNest restore test FAILED: $1" "$NTFY_URL" > /dev/null || true
+    curl -s -d "RaccoonNest restore test FAILED: $1" "$NTFY_URL" > /dev/null || true
     exit 1
 }
 
@@ -90,4 +90,4 @@ rm -rf /tmp/restore-test-local /tmp/restore-test-b2
 # --- Success ---
 
 log "==================== ALL PASS ===================="
-curl -s -d "CoonNest quarterly restore test PASSED ($(date '+%Y-%m-%d'))" "$NTFY_URL" > /dev/null || true
+curl -s -d "RaccoonNest quarterly restore test PASSED ($(date '+%Y-%m-%d'))" "$NTFY_URL" > /dev/null || true

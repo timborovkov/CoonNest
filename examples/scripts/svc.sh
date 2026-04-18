@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# svc.sh — start/stop CoonNest services and profiles.
+# svc.sh — start/stop RaccoonNest services and profiles.
 #
 # Reads /root/scripts/svc-config.yml for service + profile definitions.
 # Services are addressed by their docker container name.

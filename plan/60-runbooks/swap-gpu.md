@@ -1,4 +1,4 @@
-# Runbook: Swap or Upgrade GPU on `coonnest-ai-1`
+# Runbook: Swap or Upgrade GPU on `raccoonnest-ai-1`
 
 **Last updated:** 2026-04-18
 **When:** Upgrading 3060 → 3090 (or replacing a failed card)
@@ -14,16 +14,16 @@ Check current PSU wattage label. If insufficient, order new PSU first and swap b
 ### 2. Full backup of AI-1 state
 
 - Ollama models are large but re-downloadable (`ollama pull`)
-- Notebooks, LoRA outputs, training data in `/mnt/data/{notebooks,lora-outputs,training-data}` — backed up via `coonnest-main`'s rsync-over-tailnet already
+- Notebooks, LoRA outputs, training data in `/mnt/data/{notebooks,lora-outputs,training-data}` — backed up via `raccoonnest-main`'s rsync-over-tailnet already
 - Trigger manual backup:
   ```bash
-  ssh tim@coonnest-main "sudo /root/scripts/backup.sh"
+  ssh tim@raccoonnest-main "sudo /root/scripts/backup.sh"
   ```
 
 ### 3. Note current config
 
 ```bash
-ssh tim@coonnest-ai-1 "nvidia-smi"
+ssh tim@raccoonnest-ai-1 "nvidia-smi"
 ```
 
 Save output for comparison.
@@ -33,7 +33,7 @@ Save output for comparison.
 ### 1. Stop services + shut down
 
 ```bash
-ssh tim@coonnest-ai-1
+ssh tim@raccoonnest-ai-1
 
 # Stop AI services gracefully
 docker stop open-webui comfyui whisper kokoro-tts jupyter
@@ -114,7 +114,7 @@ Update the canonical model list in `plan/30-services/ollama.md`.
 
 ## Update documentation
 
-- `plan/10-hardware/coonnest-ai-1.md` — new GPU model, VRAM
+- `plan/10-hardware/raccoonnest-ai-1.md` — new GPU model, VRAM
 - `plan/70-decisions/NNN-gpu-upgrade.md` — why you did it
 - CHANGELOG entry
 

@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-04-18
 **Time:** 2 hours
-**Prerequisites:** `coonnest-ai-1` fully set up per [`full-setup-ai.md`](./full-setup-ai.md), added as Coolify server per [`add-coolify-server.md`](./add-coolify-server.md)
+**Prerequisites:** `raccoonnest-ai-1` fully set up per [`full-setup-ai.md`](./full-setup-ai.md), added as Coolify server per [`add-coolify-server.md`](./add-coolify-server.md)
 
 ## Services
 
@@ -12,8 +12,8 @@
 | Open WebUI | 3001 | `ollama-chat.<primary-domain>` | CF Access user auth | yes |
 | LibreChat | 3081 | `librechat.<primary-domain>` | CF Access user auth | yes (or on-demand) |
 | ComfyUI | 8188 | `comfyui.<primary-domain>` | CF Access user auth | **on-demand** |
-| Whisper | 9000 | `whisper.coonnest-ai-1.<tailnet>` | Tailnet-only | yes |
-| Kokoro TTS | 8880 | `tts.coonnest-ai-1.<tailnet>` | Tailnet-only | yes |
+| Whisper | 9000 | `whisper.raccoonnest-ai-1.<tailnet>` | Tailnet-only | yes |
+| Kokoro TTS | 8880 | `tts.raccoonnest-ai-1.<tailnet>` | Tailnet-only | yes |
 | Jupyter | 8888 | `jupyter.<primary-domain>` | CF Access + Jupyter token | **on-demand** |
 
 **Two chat UIs side-by-side, intentional:**
@@ -28,8 +28,8 @@ For on-demand services (ComfyUI, Jupyter), see [`on-demand-services.md`](./on-de
 
 Expose via Cloudflare Tunnel for API access from laptop / OpenCode:
 
-In Cloudflare tunnel config on `coonnest-main`, add hostname:
-- `ollama-api.<primary-domain>` → `http://coonnest-ai-1:11434`
+In Cloudflare tunnel config on `raccoonnest-main`, add hostname:
+- `ollama-api.<primary-domain>` → `http://raccoonnest-ai-1:11434`
 
 CF Access policy:
 - Service token (for automated API calls from OpenCode, etc.)
@@ -41,7 +41,7 @@ CF Access policy:
 
 Compose sketch: [`../../examples/compose-templates/open-webui.yml`](../../examples/compose-templates/open-webui.yml)
 
-Deploy via Coolify on `coonnest-ai-1`:
+Deploy via Coolify on `raccoonnest-ai-1`:
 
 ```yaml
 services:
@@ -53,7 +53,7 @@ services:
     environment:
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
       - WEBUI_AUTH=true
-      - WEBUI_NAME=CoonNest AI
+      - WEBUI_NAME=RaccoonNest AI
       - ENABLE_SIGNUP=false
       - DEFAULT_USER_ROLE=user
     extra_hosts:
@@ -62,7 +62,7 @@ services:
       - /mnt/data/open-webui:/app/backend/data
 ```
 
-Cloudflare Tunnel hostname: `ollama-chat.<primary-domain>` → `http://coonnest-ai-1:3001` with CF Access (your real inbox).
+Cloudflare Tunnel hostname: `ollama-chat.<primary-domain>` → `http://raccoonnest-ai-1:3001` with CF Access (your real inbox).
 
 First access: create admin account → save to Vaultwarden. Disable signup in admin settings.
 
@@ -70,7 +70,7 @@ First access: create admin account → save to Vaultwarden. Disable signup in ad
 
 Compose sketch: [`../../examples/compose-templates/librechat.yml`](../../examples/compose-templates/librechat.yml)
 
-Deploy via Coolify on `coonnest-ai-1`. The compose template includes the required MongoDB and Meilisearch sidecars.
+Deploy via Coolify on `raccoonnest-ai-1`. The compose template includes the required MongoDB and Meilisearch sidecars.
 
 **Required env vars** (generate each, save to Vaultwarden, paste into Coolify):
 ```bash
@@ -103,7 +103,7 @@ endpoints:
 
 Restart the container after creating the config file. See [LibreChat docs on Ollama integration](https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/ollama) for full options (multimodal, embedding endpoints, etc.).
 
-Cloudflare Tunnel hostname: `librechat.<primary-domain>` → `http://coonnest-ai-1:3081` with CF Access.
+Cloudflare Tunnel hostname: `librechat.<primary-domain>` → `http://raccoonnest-ai-1:3081` with CF Access.
 
 First access: register first user (becomes admin), then disable registration in env vars (`ALLOW_REGISTRATION=false` already set in template) and redeploy.
 
@@ -126,7 +126,7 @@ services:
 
 Pull initial models into `/mnt/data/comfyui/models/checkpoints/` (SDXL, Flux, etc.).
 
-Cloudflare Tunnel hostname: `comfyui.<primary-domain>` → `http://coonnest-ai-1:8188` with CF Access.
+Cloudflare Tunnel hostname: `comfyui.<primary-domain>` → `http://raccoonnest-ai-1:8188` with CF Access.
 
 ## Whisper (STT)
 
@@ -146,11 +146,11 @@ services:
       - /mnt/data/whisper-cache:/root/.cache
 ```
 
-Tailnet-only — no Cloudflare tunnel. Access via `http://coonnest-ai-1:9000` from your laptop when on tailnet.
+Tailnet-only — no Cloudflare tunnel. Access via `http://raccoonnest-ai-1:9000` from your laptop when on tailnet.
 
 Test:
 ```bash
-curl -F "audio_file=@test.mp3" http://coonnest-ai-1:9000/asr?task=transcribe&language=en
+curl -F "audio_file=@test.mp3" http://raccoonnest-ai-1:9000/asr?task=transcribe&language=en
 ```
 
 ## Kokoro TTS
@@ -169,7 +169,7 @@ services:
       - /mnt/data/kokoro-cache:/root/.cache
 ```
 
-Tailnet-only. API at `http://coonnest-ai-1:8880/v1/audio/speech` (OpenAI-compatible).
+Tailnet-only. API at `http://raccoonnest-ai-1:8880/v1/audio/speech` (OpenAI-compatible).
 
 ## Jupyter
 
@@ -192,11 +192,11 @@ services:
     command: start-notebook.sh --NotebookApp.token='${JUPYTER_TOKEN}' --NotebookApp.allow_root=True
 ```
 
-Cloudflare Tunnel: `jupyter.<primary-domain>` → `http://coonnest-ai-1:8888` with CF Access **and** Jupyter token in URL: `https://jupyter.<primary-domain>/?token=<token>`.
+Cloudflare Tunnel: `jupyter.<primary-domain>` → `http://raccoonnest-ai-1:8888` with CF Access **and** Jupyter token in URL: `https://jupyter.<primary-domain>/?token=<token>`.
 
 ## Verification
 
-- [ ] `curl http://coonnest-ai-1:11434/api/tags` lists models
+- [ ] `curl http://raccoonnest-ai-1:11434/api/tags` lists models
 - [ ] `ollama-chat.<primary-domain>` behind CF Access, chats with Ollama
 - [ ] `comfyui.<primary-domain>` renders test image
 - [ ] Whisper transcribes test audio

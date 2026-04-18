@@ -1,15 +1,15 @@
-# Runbook: Replace `coonnest-ai-1` (Total Loss)
+# Runbook: Replace `raccoonnest-ai-1` (Total Loss)
 
 **Last updated:** 2026-04-18
 **Scenario:** GPU desktop gone, hardware failure, or swapping chassis
 
 ## Good news
 
-`coonnest-ai-1` holds less irreplaceable state than main. Most of what it has:
+`raccoonnest-ai-1` holds less irreplaceable state than main. Most of what it has:
 - **Re-downloadable:** Ollama models, container images, HuggingFace cache
-- **Backed up elsewhere:** notebooks, LoRA outputs, training-data mirrored to `coonnest-main:/mnt/data/ai-mirror/` nightly
+- **Backed up elsewhere:** notebooks, LoRA outputs, training-data mirrored to `raccoonnest-main:/mnt/data/ai-mirror/` nightly
 
-So recovery is faster than `coonnest-main`. Typical: 1-2 hours.
+So recovery is faster than `raccoonnest-main`. Typical: 1-2 hours.
 
 ## Step 1: Replacement hardware
 
@@ -32,22 +32,22 @@ Follow [`recovery-usb-use.md`](./recovery-usb-use.md). Pick **`ai-1`** at the `b
 - Ollama install (bare-metal)
 - Docker
 
-Does NOT run a B2 restic restore — because AI-1 data is mirrored to `coonnest-main` and backed up from there.
+Does NOT run a B2 restic restore — because AI-1 data is mirrored to `raccoonnest-main` and backed up from there.
 
 ## Step 3: Restore mirrored data
 
-On `coonnest-main`:
+On `raccoonnest-main`:
 
 ```bash
 # Copy mirrored ai-1 data back to fresh ai-1
-rsync -avz /mnt/data/ai-mirror/notebooks/     tim@coonnest-ai-1:/mnt/data/notebooks/
-rsync -avz /mnt/data/ai-mirror/lora-outputs/  tim@coonnest-ai-1:/mnt/data/lora-outputs/
-rsync -avz /mnt/data/ai-mirror/training-data/ tim@coonnest-ai-1:/mnt/data/training-data/
+rsync -avz /mnt/data/ai-mirror/notebooks/     tim@raccoonnest-ai-1:/mnt/data/notebooks/
+rsync -avz /mnt/data/ai-mirror/lora-outputs/  tim@raccoonnest-ai-1:/mnt/data/lora-outputs/
+rsync -avz /mnt/data/ai-mirror/training-data/ tim@raccoonnest-ai-1:/mnt/data/training-data/
 ```
 
 ## Step 4: Re-pull models
 
-On fresh `coonnest-ai-1`:
+On fresh `raccoonnest-ai-1`:
 ```bash
 # Match your standard model list from plan/30-services/ollama.md
 ollama pull llama3.2:3b
@@ -62,7 +62,7 @@ Takes 20-60 min depending on bandwidth.
 ## Step 5: Redeploy AI services via Coolify
 
 From `coolify.<primary-domain>`:
-- Server `coonnest-ai-1` should show online (via Tailscale)
+- Server `raccoonnest-ai-1` should show online (via Tailscale)
 - If it shows offline: remove + re-add per [`add-coolify-server.md`](./add-coolify-server.md)
 - For each AI app (Open WebUI, ComfyUI, Whisper, Kokoro, Jupyter): Redeploy
 
@@ -74,7 +74,7 @@ If a service has config that was lost (e.g., ComfyUI custom nodes, Jupyter insta
 
 ## Step 7: Update cloudflared routes
 
-`coonnest-main`'s cloudflared tunnel forwards to `coonnest-ai-1` for AI subdomains. Since `coonnest-ai-1` has same tailnet hostname, no config change needed — tailnet address is stable.
+`raccoonnest-main`'s cloudflared tunnel forwards to `raccoonnest-ai-1` for AI subdomains. Since `raccoonnest-ai-1` has same tailnet hostname, no config change needed — tailnet address is stable.
 
 Verify:
 ```bash
@@ -86,7 +86,7 @@ curl -I https://ollama-chat.<primary-domain>  # should 200 or redirect to CF Acc
 - [ ] Open WebUI admin password
 - [ ] Jupyter token
 - [ ] Bearer token for Ollama API (update `ollama-api.<primary-domain>` service token in Cloudflare)
-- [ ] SSH key for `coonnest-main → coonnest-ai-1` rsync (old key might be on old disk)
+- [ ] SSH key for `raccoonnest-main → raccoonnest-ai-1` rsync (old key might be on old disk)
 
 ## Step 9: Verify
 
@@ -95,7 +95,7 @@ curl -I https://ollama-chat.<primary-domain>  # should 200 or redirect to CF Acc
 - [ ] `ollama-chat.<primary-domain>` responds
 - [ ] ComfyUI renders test image
 - [ ] Jupyter accessible, `!nvidia-smi` works in a cell
-- [ ] `coonnest-ai-1.<primary-domain>` status page works
+- [ ] `raccoonnest-ai-1.<primary-domain>` status page works
 - [ ] Backup script on main successfully rsyncs from new ai-1
 - [ ] OpenCode on laptop still connects to `ollama-api.<primary-domain>`
 
@@ -103,12 +103,12 @@ curl -I https://ollama-chat.<primary-domain>  # should 200 or redirect to CF Acc
 
 Same as main replacement. Document what happened, duration, issues, rotations.
 
-## Adding a "coonnest-ai-2" instead of replacement
+## Adding a "raccoonnest-ai-2" instead of replacement
 
 If you're not replacing but adding a second AI box (say, kept the 3060 and got a 3090 separately):
 1. Buy second chassis + assemble
 2. Use Recovery USB · AI, at prompt enter `ai-2` (not `ai-1`)
-3. Add `coonnest-ai-2` config block to `coonnest-config.json`
+3. Add `raccoonnest-ai-2` config block to `raccoonnest-config.json`
 4. `bootstrap-ai.sh` uses `ai-2` as the suffix for hostname and paths
 5. Add as Coolify server (per [`add-coolify-server.md`](./add-coolify-server.md))
 6. Distribute AI workloads between ai-1 and ai-2 as desired

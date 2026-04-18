@@ -8,7 +8,7 @@
 
 Coolify → New → One-click templates → **Cal.com**.
 - Project: `web-presence`
-- Destination: `coonnest-main`
+- Destination: `raccoonnest-main`
 - Domain: `calendar-booking.<primary-domain>` (Tunnel hostname already added)
 - Port: 3000 in container → **3020** on host
 - Persistent volumes as template defaults (Postgres auto-provisioned by Coolify)
@@ -38,9 +38,9 @@ Save secrets to Vaultwarden.
 
 ## Step 3: Google OAuth for calendar sync
 
-1. `console.cloud.google.com` → new project "CalCom-CoonNest"
+1. `console.cloud.google.com` → new project "CalCom-RaccoonNest"
 2. APIs & Services → Library → enable **Google Calendar API**
-3. OAuth consent screen → External → fill in name `Cal.com (CoonNest)`, support email `<your-inbox>`, scopes: `calendar`, `calendar.events`
+3. OAuth consent screen → External → fill in name `Cal.com (RaccoonNest)`, support email `<your-inbox>`, scopes: `calendar`, `calendar.events`
 4. Publishing: keep in "Testing" mode if only you use it (simpler). Add yourself as test user.
 5. Credentials → Create OAuth Client ID → Web application:
    - Authorized redirect URIs: `https://calendar-booking.<primary-domain>/api/integrations/googlecalendar/callback`
