@@ -5,7 +5,7 @@ secrets.env.age
 *.private
 *.local
 network-real.md
-coonnest-config.json
+raccoonnest-config.json
 
 # The age-encrypted files are ALSO gitignored — they go on USBs, not GitHub
 *.age
@@ -47,5 +47,5 @@ __pycache__/
 *.pdf
 
 # Recovery USB images
-coonnest-bootstrap/
-coonnest-snapshot.tar.gz
+raccoonnest-bootstrap/
+raccoonnest-snapshot.tar.gz
