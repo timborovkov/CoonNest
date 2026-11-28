@@ -149,7 +149,7 @@ Every service in Coolify gets a file at `plan/30-services/<service>.md`:
 **Box:** raccoonnest-main
 **Port:** 4010
 **Subdomain:** receipts.<primary-domain>
-**Access:** CF Access (<your-inbox>)
+**Access:** Tailscale grant and application login
 
 ## What it does
 [one paragraph]

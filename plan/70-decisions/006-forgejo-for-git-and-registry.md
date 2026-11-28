@@ -12,10 +12,10 @@ Want:
 
 ## Decision
 
-**Forgejo** (community fork of Gitea). Self-hosted on `raccoonnest-main`, accessible at `git.<your-domain>` via Cloudflare Tunnel.
+**Forgejo** (community fork of Gitea). Self-hosted on `raccoonnest-main`, reachable over Tailscale.
 
-- Git over HTTPS (CF Access for UI) and SSH on port 2222 (router forward)
-- Container registry endpoint: `git.<your-domain>` (same domain)
+- Git over private HTTPS or SSH on the tailnet
+- Container registry endpoint: `raccoonnest-main.<tailnet>.ts.net:7000`
 - Access patterns: Forgejo user accounts, deploy keys for client VPS pulls, scoped tokens for Docker push/pull
 
 ## Consequences
@@ -23,14 +23,13 @@ Want:
 ### Positive
 
 - One service covers two needs (Git + registry)
-- Active community, MIT licensed, free forever
+- Open-source project maintained by the Forgejo community
 - Mirror GitHub repos into Forgejo for independent backup
 - No GitHub dependency for private work
-- Accessible via standard git/docker tooling — client VPSs and cloud deploys don't need anything special
+- Accessible via standard git/docker tooling — external clients must join the tailnet
 
 ### Negative
 
-- Forgejo listening on SSH port 2222 requires router port forward (minor)
 - Uses Coolify-managed Postgres — tied to Coolify health
 
 ### Neutral

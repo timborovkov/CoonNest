@@ -8,22 +8,20 @@ services:
     container_name: uptime-kuma
     restart: unless-stopped
     ports:
-      - "8091:3001"
+      - "127.0.0.1:8091:3001"
     volumes:
       - /mnt/data/coolify/uptime:/app/data
       # Let Uptime Kuma monitor Docker containers too
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
       TZ: "Europe/<your-timezone>"
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
 
   dozzle:
     image: amir20/dozzle:latest
     container_name: dozzle
     restart: unless-stopped
     ports:
-      - "8092:8080"
+      - "127.0.0.1:8092:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
@@ -43,7 +41,7 @@ services:
       - SYS_RAWIO
       - SYS_ADMIN
     ports:
-      - "8093:8080"
+      - "127.0.0.1:8093:8080"
     volumes:
       - /run/udev:/run/udev:ro
       - /mnt/data/coolify/scrutiny/config:/opt/scrutiny/config

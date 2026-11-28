@@ -1,5 +1,5 @@
 # Jupyter with PyTorch + CUDA, for experiments on raccoonnest-ai-1.
-# Cloudflare Access in front + Jupyter token for belt-and-braces auth.
+# Private Tailscale Serve listener and Jupyter token.
 
 services:
   jupyter:
@@ -8,10 +8,10 @@ services:
     restart: unless-stopped
     runtime: nvidia
     ports:
-      - "8888:8888"
+      - "127.0.0.1:8888:8888"
     environment:
       NVIDIA_VISIBLE_DEVICES: "all"
-      JUPYTER_TOKEN: "${JUPYTER_TOKEN}"
+      JUPYTER_TOKEN: "${JUPYTER_TOKEN:?Set the Jupyter token}"
       TZ: "Europe/<your-timezone>"
     volumes:
       - /mnt/data/notebooks:/home/jovyan/work
@@ -25,9 +25,3 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
-    command: >
-      start-notebook.sh
-      --NotebookApp.token='${JUPYTER_TOKEN}'
-      --NotebookApp.password=''
-      --NotebookApp.allow_origin='*'
-      --NotebookApp.base_url=/

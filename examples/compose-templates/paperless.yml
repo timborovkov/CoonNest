@@ -13,14 +13,14 @@ services:
       - paperless-tika
       - paperless-gotenberg
     ports:
-      - "4010:8000"
+      - "127.0.0.1:4010:8000"
     volumes:
       - /mnt/data/paperless/data:/usr/src/paperless/data
       - /mnt/data/paperless/media:/usr/src/paperless/media
       - /mnt/data/paperless/export:/usr/src/paperless/export
       - /mnt/data/paperless/consume:/usr/src/paperless/consume
     environment:
-      PAPERLESS_URL: "https://receipts.<primary-domain>"
+      PAPERLESS_URL: "https://${NEST_MAIN_FQDN:?Set NEST_MAIN_FQDN}:4010"
       PAPERLESS_REDIS: "redis://paperless-redis:6379"
       PAPERLESS_DBHOST: "paperless-db"
       PAPERLESS_DBNAME: "paperless"

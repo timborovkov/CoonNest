@@ -85,10 +85,9 @@ ok "SSH hardened"
 # --- 4. UFW + fail2ban ---
 
 log "[4/11] UFW + fail2ban..."
-ufw --force reset > /dev/null
 ufw default deny incoming > /dev/null
 ufw default allow outgoing > /dev/null
-ufw allow ssh > /dev/null
+ufw allow from "${LAN_SSH_CIDR:-192.168.1.0/24}" to any port 22 proto tcp > /dev/null
 ufw --force enable > /dev/null
 systemctl enable --now fail2ban > /dev/null 2>&1
 ok "UFW + fail2ban active"
@@ -126,10 +125,9 @@ log "[7/11] Tailscale..."
 if ! command -v tailscale > /dev/null; then
     curl -fsSL https://tailscale.com/install.sh | sh > /dev/null 2>&1
 fi
-if ! tailscale status > /dev/null 2>&1; then
-    tailscale up --ssh --auth-key="$TAILSCALE_AUTH_KEY" --hostname="$HOSTNAME" --accept-routes > /dev/null
+if ! tailscale status --json | jq -e '.BackendState == "Running"' > /dev/null; then
+    tailscale up --hostname="$HOSTNAME"
 fi
-ufw allow in on tailscale0 > /dev/null
 ok "Tailscale joined"
 
 # --- 8. Docker + nvidia runtime ---
@@ -206,15 +204,13 @@ fi
 mkdir -p /etc/systemd/system/ollama.service.d
 cat > /etc/systemd/system/ollama.service.d/override.conf <<EOF
 [Service]
-Environment="OLLAMA_HOST=0.0.0.0:11434"
+Environment="OLLAMA_HOST=127.0.0.1:11434"
 Environment="OLLAMA_MODELS=/mnt/data/models"
 EOF
 systemctl daemon-reload
 systemctl restart ollama
 
-# UFW rule for tailnet-only access to Ollama port
-ufw allow in on tailscale0 to any port 11434 > /dev/null
-ok "Ollama configured (listen 0.0.0.0:11434, models at /mnt/data/models)"
+ok "Ollama configured (listen 127.0.0.1:11434, models at /mnt/data/models)"
 
 # --- 11. Accept raccoonnest-main's key for rsync ---
 
@@ -243,7 +239,7 @@ echo "  1. Reboot (required for NVIDIA drivers): sudo reboot"
 echo "  2. After reboot, verify: nvidia-smi && docker run --rm --gpus all nvidia/cuda:12.4.0-base-ubuntu22.04 nvidia-smi"
 echo "  3. In Coolify UI on raccoonnest-main: Servers → Add Server: $HOSTNAME"
 echo "     (see runbook: add-coolify-server.md)"
-echo "  4. Deploy AI services via Coolify targeting this box"
+echo "  4. Check the AI host tag, then follow ai-services-setup.md for private access"
 echo "     (see runbook: ai-services-setup.md)"
 echo "  5. From raccoonnest-main: verify rsync works:"
 echo "       sudo ssh $LINUX_USER@$HOSTNAME hostname"

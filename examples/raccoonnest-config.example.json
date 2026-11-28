@@ -1,6 +1,6 @@
 {
   "version": "0.8",
-  "_comment": "UNVERIFIED SKETCH. Shape of the central config once bootstrap lands. Copy to raccoonnest-config.json (gitignored) and fill with your own values.",
+  "_comment": "Planning inventory. Copy locally as raccoonnest-config.json and fill in your values.",
   "owner": {
     "name": "Your Name",
     "email": "you@your-domain.tld",
@@ -12,8 +12,10 @@
     "primary": "your-domain.tld",
     "redirect_source": "your-secondary-domain.tld"
   },
-  "tailnet": "${YOUR_TAILNET_NAME}.ts.net",
-  "static_public_ip": "${ISP_STATIC_IP}",
+  "tailnet": {
+    "dns_suffix": "example-tailnet.ts.net",
+    "policy_example": "tailnet-policy.example.json"
+  },
   "boxes": {
     "raccoonnest-main": {
       "role": "main",
@@ -36,39 +38,9 @@
     }
   },
   "subdomains": {
-    "public_no_auth": [
-      "your-domain.tld",
-      "raccoonnest-main.your-domain.tld",
-      "raccoonnest-ai-1.your-domain.tld",
-      "calendar-booking.your-domain.tld"
-    ],
-    "cloudflare_access": [
-      "coolify.your-domain.tld",
-      "vault.your-domain.tld",
-      "receipts.your-domain.tld",
-      "git.your-domain.tld",
-      "ollama-chat.your-domain.tld",
-      "ollama-api.your-domain.tld",
-      "comfyui.your-domain.tld",
-      "jupyter.your-domain.tld",
-      "agent.your-domain.tld",
-      "mc-admin.your-domain.tld"
-    ],
-    "tailnet_only": [
-      "photos.raccoonnest-main",
-      "files.raccoonnest-main",
-      "home.raccoonnest-main",
-      "metrics.raccoonnest-main",
-      "uptime.raccoonnest-main",
-      "logs.raccoonnest-main",
-      "disks.raccoonnest-main",
-      "rotki.raccoonnest-main",
-      "whisper.raccoonnest-ai-1",
-      "tts.raccoonnest-ai-1"
-    ],
-    "tcp_direct": {
-      "mc.your-domain.tld": {"port": 25565, "protocol": "tcp", "target": "raccoonnest-main:25565"},
-      "git.your-domain.tld:2222": {"port": 2222, "protocol": "tcp", "target": "raccoonnest-main:2222"}
+    "public_tunnel": {
+      "your-domain.tld": "http://127.0.0.1:3010",
+      "calendar-booking.your-domain.tld": "http://127.0.0.1:3020"
     },
     "redirects": {
       "www.your-domain.tld": "your-domain.tld",
@@ -90,7 +62,10 @@
   },
   "cloudflare": {
     "api_token": "${CLOUDFLARE_API_TOKEN}",
-    "zones": ["your-domain.tld", "your-secondary-domain.tld"],
+    "zones": [
+      "your-domain.tld",
+      "your-secondary-domain.tld"
+    ],
     "tunnel_id": "${CLOUDFLARE_TUNNEL_ID}"
   },
   "ai": {
@@ -103,10 +78,10 @@
   },
   "openclaw": {
     "primary_backend": "openai",
-    "fallback_backend": "ollama",
     "openai_api_key": "${OPENAI_API_KEY}",
-    "ollama_url": "http://raccoonnest-ai-1:11434",
-    "allowed_telegram_user_ids": ["${YOUR_TELEGRAM_USER_ID}"],
+    "allowed_telegram_user_ids": [
+      "${YOUR_TELEGRAM_USER_ID}"
+    ],
     "sandbox_mode": "non-main"
   },
   "guest_access": {

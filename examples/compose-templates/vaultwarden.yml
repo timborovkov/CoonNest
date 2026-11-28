@@ -10,12 +10,12 @@ services:
     container_name: vaultwarden
     restart: unless-stopped
     ports:
-      - "8100:80"
+      - "127.0.0.1:8100:80"
     volumes:
       - /mnt/data/vaultwarden:/data
     environment:
-      # Access URL — public, via Cloudflare Tunnel + Access
-      DOMAIN: "https://vault.<primary-domain>"
+      # Private HTTPS URL from Tailscale Serve
+      DOMAIN: "https://${NEST_MAIN_FQDN:?Set NEST_MAIN_FQDN}:8100"
 
       # Lockdown
       SIGNUPS_ALLOWED: "false"

@@ -85,7 +85,9 @@ Cal.com supports embeddable widgets. Can embed booking on your Next.js site late
 
 ## Maintenance
 
-Watchtower auto-updates Cal.com. Major version bumps: read release notes, take Coolify backup first.
+Review release notes and take a backup before redeploying Cal.com with a new image.
+
+Keep the booking origin on `127.0.0.1:3020` and test the public booking flow through the tunnel.
 
 ## Related
 

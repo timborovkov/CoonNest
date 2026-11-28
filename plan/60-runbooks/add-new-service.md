@@ -10,7 +10,7 @@ A new service is deployed when you've done ALL of these. Skip any and you'll reg
 
 - [ ] Chosen **which box** to deploy to
 - [ ] Picked a **port** from the range in [`../30-services/ports.md`](../30-services/ports.md), updated that file in a commit
-- [ ] Decided **access** — Tailnet-only / CF Access / Public / bearer-token
+- [ ] Decided **access** — private tailnet or public web
 - [ ] Chosen a **subdomain** if exposing publicly
 - [ ] Checked the **image** for CVEs: `trivy image <image-name>`
 - [ ] Read the service's security best practices (env vars, default creds, etc.)
@@ -25,9 +25,8 @@ A new service is deployed when you've done ALL of these. Skip any and you'll reg
 
 ### Expose
 
-- [ ] Added Cloudflare Tunnel public hostname (if public or CF Access)
-  - Per [`cloudflare-setup.md`](./cloudflare-setup.md)
-- [ ] Added Cloudflare Access policy (if auth-protected)
+- [ ] Published the origin on loopback and created the matching listener or route. See [access setup](add-new-subdomain.md).
+- [ ] Verified clients without access cannot reach the private origin.
 - [ ] Tested access flow end-to-end
 
 ### Document
@@ -64,7 +63,7 @@ A new service is deployed when you've done ALL of these. Skip any and you'll reg
 **Box:** raccoonnest-main
 **Port:** 4020 (host) → 8080 (container)
 **Subdomain:** example.<primary-domain>
-**Access:** Cloudflare Access (<your-inbox>)
+**Access:** Tailscale grant and application login
 
 ## What it does
 

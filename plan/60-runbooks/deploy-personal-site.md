@@ -146,7 +146,9 @@ Coolify keeps last 5 deployments — easy one-click rollback from the UI.
 - [ ] `https://<primary-domain>` serves the site
 - [ ] New push → auto-redeploy works end-to-end
 
+Keep the site origin published on `127.0.0.1:3010` for the host tunnel connector. Trigger deployments in Coolify or from a trusted runner on the tailnet.
+
 ## Related
 
-- [`build-strategy.md`](./build-strategy.md) — when to use GHCR vs other patterns
+- [Builds off-platform](../70-decisions/005-builds-off-platform.md) — when to use GHCR vs other patterns
 - [`add-new-service.md`](./add-new-service.md) — generic new-app pattern

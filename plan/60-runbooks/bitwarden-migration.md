@@ -34,7 +34,7 @@ Move all existing passwords out of Chrome's built-in manager and Apple Keychain,
 
 ## Step 3: Import Chrome CSV into Vaultwarden
 
-1. Open Bitwarden web vault: `https://vault.<primary-domain>` → log in
+1. Open Bitwarden web vault: `https://raccoonnest-main.<tailnet>.ts.net:8100` → log in
 2. **Tools → Import Data**
 3. Format: **Chrome (csv)**
 4. File: select `chrome-passwords-YYYY-MM-DD.csv`

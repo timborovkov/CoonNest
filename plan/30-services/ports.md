@@ -1,83 +1,47 @@
-# Canonical Port Registry
+# Service ports
 
-**Last updated:** 2026-04-18
+Private HTTPS and TCP endpoints use the host's MagicDNS name. For HTTPS, use the full `<host>.<tailnet>.ts.net` name. Serve listeners and their loopback origins can use the same port number because Serve accepts traffic on the tailnet. Apply only the listeners for services you deploy.
 
-Single source of truth for ports in use across RaccoonNest. Grep this file before picking a port for a new service.
+## Main host
 
-## Port range allocation
+| Service | Origin port | Access |
+| --- | ---: | --- |
+| OpenSSH | 22 | LAN recovery and tailnet |
+| Forgejo SSH | 2222 | Serve TCP 2222 |
+| Immich | 2283 | Serve HTTPS 2283 |
+| Homepage | 3000 | Serve HTTPS 3000 |
+| Personal site | 3010 | Cloudflare Tunnel to loopback |
+| Cal.com | 3020 | Cloudflare Tunnel to loopback |
+| OpenClaw | 3030 | Serve HTTPS 3030 if its UI is enabled |
+| Host status | 3050 | Serve HTTPS 3050, optional |
+| Paperless | 4010 | Serve HTTPS 4010 |
+| Rotki | 4030 | Serve HTTPS 4030 |
+| Coolify | 8000, 6001, 6002 | Serve TCP for dashboard, realtime and terminal |
+| Forgejo web and registry | 7000 | Serve HTTPS 7000 |
+| Homarr | 7575 | Serve HTTPS 7575, optional alternative dashboard |
+| Beszel | 8090 | Serve HTTPS 8090 |
+| Uptime Kuma | 8091 | Serve HTTPS 8091 |
+| Dozzle | 8092 | Serve HTTPS 8092 |
+| Scrutiny | 8093 | Serve HTTPS 8093 |
+| Vaultwarden | 8100 | Serve HTTPS 8100 |
+| Crafty Controller | 8123 | Serve HTTPS 8123 with a local HTTPS origin |
+| Syncthing UI | 8384 | Serve HTTPS 8384 |
+| Minecraft Java | 25565 | Serve TCP 25565 for invited players |
 
-| Range | Category |
-|---|---|
-| 22, 2222 | SSH (system + Forgejo) |
-| 80, 443 | Reverse proxy / Cloudflare Tunnel edges (no direct container binds) |
-| 3000-3099 | User-facing web apps (Next.js site, Cal.com, Homepage, Open WebUI, status pages) |
-| 4000-4099 | Internal-facing web UIs (Paperless, Firefly III if used, Rotki) |
-| 5000-5099 | Databases (Postgres — Coolify-managed, don't manually conflict) |
-| 6000-6099 | Message queues, Redis |
-| 7000-7099 | Forgejo web |
-| 8000-8099 | Admin dashboards (Coolify, Syncthing, Vaultwarden, Beszel, Uptime Kuma, Dozzle, Scrutiny) |
-| 8100-8199 | More admin/specialty (Vaultwarden, Crafty, etc.) |
-| 8800-8899 | AI web UIs (Kokoro TTS, ComfyUI is at 8188 by convention) |
-| 9000-9099 | Monitoring endpoints (Whisper API) |
-| 11434 | Ollama (fixed by upstream) |
-| 25565 | Minecraft (fixed by upstream) |
+Syncthing data transport is separate from the UI. If using direct tailnet sync, bind its TCP origin to loopback on port 22000 and add a Serve TCP listener and grant that port to devices that sync. Otherwise use Syncthing's configured relay transport.
 
-## Registered ports
+## AI host
 
-### On `raccoonnest-main`
+| Service | Origin port | Access |
+| --- | ---: | --- |
+| OpenSSH | 22 | LAN recovery and tailnet |
+| Open WebUI | 3001 | Serve HTTPS 3001 |
+| Host status | 3050 | Serve HTTPS 3050, optional |
+| LibreChat | 3081 | Serve HTTPS 3081 |
+| ComfyUI | 8188 | Serve HTTPS 8188 |
+| Kokoro | 8880 | Serve HTTPS 8880 |
+| Jupyter | 8888 | Serve HTTPS 8888 with Jupyter token |
+| Whisper | 9000 | Serve HTTPS 9000 |
+| Ollama | 11434 | Serve HTTPS 11435 to the local API. Explicit local Docker access for chat UIs. |
 
-| Port | Service | Subdomain | Access | P-tier |
-|---|---|---|---|---|
-| 22 | system SSH | — | key auth, LAN + tailnet | P1 |
-| 2222 | Forgejo SSH | `git.<primary-domain>:2222` | key auth | P1 |
-| 2283 | Immich | `photos.raccoonnest-main.<tailnet>` | tailnet | P1 |
-| 3000 | Homepage | `home.raccoonnest-main.<tailnet>` | tailnet | P1 |
-| 3010 | Next.js personal site | `<primary-domain>` | public | P1 |
-| 3020 | Cal.com | `calendar-booking.<primary-domain>` | public + Cal auth | P1 |
-| 3030 | OpenClaw | `agent.<primary-domain>` | CF Access | P2.5 |
-| 3050 | Status page | `raccoonnest-main.<primary-domain>` | public | P1 |
-| 4010 | Paperless-ngx | `receipts.<primary-domain>` | CF Access | P1 |
-| 4030 | Rotki | `rotki.raccoonnest-main.<tailnet>` | tailnet | P3 |
-| 7000 | Forgejo web | `git.<primary-domain>` | CF Access | P1 |
-| 8000 | Coolify | `coolify.<primary-domain>` | CF Access | P1 |
-| 8090 | Beszel | `metrics.raccoonnest-main.<tailnet>` | tailnet | P1 |
-| 8091 | Uptime Kuma | `uptime.raccoonnest-main.<tailnet>` | tailnet | P1 |
-| 8092 | Dozzle | `logs.raccoonnest-main.<tailnet>` | tailnet | P1 |
-| 8093 | Scrutiny | `disks.raccoonnest-main.<tailnet>` | tailnet | P1 |
-| 8100 | Vaultwarden | `vault.<primary-domain>` | CF Access | P1 |
-| 8123 | Crafty Controller | `mc-admin.<primary-domain>` | CF Access | P3 |
-| 8384 | Syncthing UI | `files.raccoonnest-main.<tailnet>` | tailnet | P1 |
-| 25565 | Minecraft | `mc.<primary-domain>` | TCP forward | P3 |
-
-### On `raccoonnest-ai-1`
-
-| Port | Service | Subdomain | Access | P-tier |
-|---|---|---|---|---|
-| 22 | system SSH | — | key auth, tailnet | P2 |
-| 3001 | Open WebUI | `ollama-chat.<primary-domain>` | CF Access | P2 |
-| 3050 | Status page | `raccoonnest-ai-1.<primary-domain>` | public | P2 |
-| 8188 | ComfyUI | `comfyui.<primary-domain>` | CF Access | P2 |
-| 8880 | Kokoro TTS | `tts.raccoonnest-ai-1.<tailnet>` | tailnet | P2 |
-| 8888 | Jupyter | `jupyter.<primary-domain>` | CF Access + token | P2 |
-| 9000 | Whisper | `whisper.raccoonnest-ai-1.<tailnet>` | tailnet | P2 |
-| 11434 | Ollama | `ollama-api.<primary-domain>` | CF Access service token | P2 |
-
-> **In my implementation.** `<primary-domain>` is `timb.dev`.
-
-## Port conflicts to watch for
-
-- **Syncthing default** is 8384 — conflicts if another service wants that
-- **Gitea/Forgejo default** is 3000 — we've remapped to 7000 to free 3000 for Homepage / Next.js
-- **Coolify ships on 8000** — this is canonical, don't move
-
-## Before adding a new service
-
-1. Grep this file for the port you want: `grep ":<port>" ports.md`
-2. Pick a free port in the appropriate range
-3. **Add the entry here first**, commit, THEN deploy
-4. If the upstream image has a fixed internal port, map to an available host port
-
-## Related
-
-- [`add-new-service.md`](../60-runbooks/add-new-service.md) — full checklist for new deployments
-- [`add-new-subdomain.md`](../60-runbooks/add-new-subdomain.md) — access pattern selection
+Check this registry and the host's actual listeners before reserving a port. Add a narrow Tailscale grant and test reachability from allowed and denied devices. [Tailscale setup](../60-runbooks/tailscale-setup.md) · [Add a service](../60-runbooks/add-new-service.md)

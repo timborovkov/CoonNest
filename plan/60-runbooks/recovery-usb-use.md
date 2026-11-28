@@ -112,7 +112,7 @@ Sub-script actions (roughly — see the actual scripts for exact order):
 - apt upgrade + install base packages
 - Configure SSH (key auth, no passwords)
 - UFW + fail2ban
-- Install Tailscale with provided auth key (from secrets.env) — box rejoins the tailnet
+- Install Tailscale and prompt for enrollment if needed
 - Install Docker
 - LUKS-format and mount data drive (uses passphrase from secrets.env)
 - Install Coolify (main only) or NVIDIA drivers + Ollama (ai)
@@ -133,7 +133,7 @@ tailscale status
 # Should show this box online
 ```
 
-If not: `sudo tailscale up --ssh --auth-key=$TAILSCALE_AUTH_KEY` (re-use key from secrets.env).
+If enrollment is needed, follow [Tailscale setup](tailscale-setup.md) and check the host tag.
 
 ### b) Update router DHCP reservations if MAC changed
 
@@ -148,23 +148,13 @@ Smart plugs were paired to your Wi-Fi, which they still are. But verify local AP
 curl http://192.168.1.60/status
 ```
 
-### d) Update Cloudflare tunnel (if hardware replaced, the cloudflared token regenerates)
-If new hardware, old `cloudflared` credentials may not work. Generate a new tunnel on new hardware, OR reuse the tunnel UUID from config:
-- Cloudflare Zero Trust → Networks → Tunnels → `raccoonnest-main` → Configure
-- If tunnel shows "disconnected": click Install connector → rerun the install command on the new box
+### d) Restore private service access
 
-### e) Verify public subdomains resolve correctly
-```bash
-curl -I https://coolify.<primary-domain>
-# Should return Cloudflare Access login page (not 502)
-```
+Recreate the private listeners using the offline inventory and [Tailscale setup](tailscale-setup.md). Restore Coolify on main and redeploy applications as needed. Test `http://raccoonnest-main.<tailnet>.ts.net:8000` with an owner identity. On AI, revalidate the server destination after an IP change.
 
-If 502: Coolify not yet running. Give it a few min.
+### e) Verify optional public routes
 
-### f) Coolify: log in and redeploy services
-- Access `coolify.<primary-domain>`
-- Coolify DB was restored, so apps should all appear as defined
-- Click each app → Redeploy (Coolify may need to re-pull images)
+On main, reconnect the existing public connector if it was in use. Check the site and booking page from outside the tailnet. See [public ingress setup](cloudflare-setup.md).
 
 ### g) Verify backups work from new box
 ```bash
@@ -194,7 +184,7 @@ After a loss-of-box scenario:
 - [ ] Rotate Vaultwarden admin token
 - [ ] Rotate B2 application key
 - [ ] Rotate OpenAI, Resend API keys
-- [ ] Review Cloudflare Access logs for anything suspicious
+- [ ] Review Tailscale device and configuration activity for anything suspicious
 
 These are documented in [`plan/60-runbooks/secret-rotation.md`](./secret-rotation.md) when you write it.
 
@@ -233,7 +223,7 @@ Commit and push.
 
 **B2 restore fails ("wrong password"):** `RESTIC_PASSWORD` in secrets.env doesn't match the repo's passphrase. Check against your Vaultwarden record.
 
-**Tailscale auth key rejected:** auth key expired (they can be time-limited). Generate a new one in Tailscale admin, manually run `sudo tailscale up --ssh --auth-key=<new-key>`.
+**Tailscale auth key rejected:** auth key expired (they can be time-limited). Enroll interactively or generate a fresh single-use key as described in [Tailscale setup](tailscale-setup.md).
 
 **Public DNS resolves but Cloudflare Tunnel 502s:** new cloudflared instance needed. Regenerate tunnel token in Zero Trust UI.
 

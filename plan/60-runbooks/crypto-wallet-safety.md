@@ -88,7 +88,7 @@ For Rotki to track balances without keys, it needs public identifiers.
 
 ## Step 6: Rotki setup
 
-Rotki deployed per the main plan (Coolify on `raccoonnest-main`, Tailnet-only at `rotki.raccoonnest-main.<tailnet>`).
+Rotki deployed per the main plan (Coolify on `raccoonnest-main`, Tailnet-only at `raccoonnest-main.<tailnet>.ts.net:4030`).
 
 First access:
 1. Set a strong password (Rotki encrypts local DB)

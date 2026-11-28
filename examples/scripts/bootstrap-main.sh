@@ -94,10 +94,9 @@ ok "SSH hardened"
 # --- 4. UFW + fail2ban ---
 
 log "[4/10] UFW firewall..."
-ufw --force reset > /dev/null
 ufw default deny incoming > /dev/null
 ufw default allow outgoing > /dev/null
-ufw allow ssh > /dev/null
+ufw allow from "${LAN_SSH_CIDR:-192.168.1.0/24}" to any port 22 proto tcp > /dev/null
 ufw --force enable > /dev/null
 ok "UFW: default deny, SSH allowed"
 
@@ -113,11 +112,10 @@ if ! command -v tailscale > /dev/null; then
     curl -fsSL https://tailscale.com/install.sh | sh > /dev/null 2>&1
 fi
 
-if ! tailscale status > /dev/null 2>&1; then
-    tailscale up --ssh --auth-key="$TAILSCALE_AUTH_KEY" --hostname="$HOSTNAME" --accept-routes > /dev/null
+if ! tailscale status --json | jq -e '.BackendState == "Running"' > /dev/null; then
+    tailscale up --hostname="$HOSTNAME"
 fi
 
-ufw allow in on tailscale0 > /dev/null
 ok "Tailscale joined (hostname: $HOSTNAME)"
 
 # --- 6. Docker ---
@@ -329,10 +327,10 @@ echo
 echo "Next manual steps:"
 echo "  1. Reboot: sudo reboot"
 echo "  2. After reboot, verify: mount | grep /mnt && tailscale status && docker ps"
-echo "  3. Log into Coolify at http://$HOSTNAME:8000 — restore admin account"
-echo "  4. Follow cloudflare-setup.md to re-link Tunnel to this box"
-echo "  5. In Cloudflare Zero Trust: re-issue cloudflared install command, run here"
-echo "  6. Test one public subdomain: curl -I https://coolify.<primary-domain>"
+echo "  3. Check the main host tag and MagicDNS name using tailscale-setup.md"
+echo "  4. Restore private Coolify access using coolify-setup.md"
+echo "  5. Configure any other private listeners and reconnect optional public routes"
+echo "  6. Test access from allowed and unauthorized devices"
 echo "  7. Rotate all secrets per replace-raccoonnest-main.md Step 4"
 echo "  8. Update CHANGELOG, commit, push"
 echo

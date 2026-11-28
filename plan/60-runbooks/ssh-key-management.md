@@ -12,7 +12,7 @@ Master list lives in [`../50-credentials.md`](../50-credentials.md) under "SSH k
 |---|---|---|---|
 | Laptop (primary) | `~/.ssh/id_ed25519` | ed25519 | raccoonnest-main, raccoonnest-ai-1, Forgejo, all client VPSs |
 | iPad / secondary device | `~/.ssh/id_ed25519` | ed25519 | raccoonnest-main, raccoonnest-ai-1, Forgejo |
-| Phone | (Tailscale SSH — no user key) | — | (via Tailscale identity) |
+| Phone | Separate OpenSSH key in SSH client | Device only | Owner |
 | `root@raccoonnest-main` | `/root/.ssh/id_ed25519` | ed25519 | raccoonnest-ai-1 (for nightly rsync from main) |
 | Coolify-managed | Coolify-internal | ed25519 | raccoonnest-ai-1 (for Coolify-orchestrated deploys) |
 
@@ -97,11 +97,6 @@ Treat as compromised. Immediate action:
 4. If the lost device had any active SSH agent forwarding to other systems: rotate any session tokens or API keys those systems issued
 5. **Postmortem** with action items — even if the device was passphrase-protected, assume the worst
 
-If you used Tailscale SSH:
-- Log into Tailscale admin
-- Devices → find lost device → Disable / Remove
-- Tailscale identity for that device is invalidated; SSH access via Tailscale fails immediately
-
 ## Rotating keys (every 2 years or on suspected compromise)
 
 Same procedure as device replacement, but on the same device:
@@ -146,25 +141,16 @@ Host ai
     User tim
 
 Host git
-    HostName git.<primary-domain>
+    HostName raccoonnest-main.<tailnet>.ts.net
     User git
     Port 2222
 ```
 
 Then `ssh main` instead of `ssh tim@raccoonnest-main`.
 
-## Tailscale SSH
+## OpenSSH over Tailscale
 
-Per box, `tailscale up --ssh` enables Tailscale SSH. This bypasses normal `authorized_keys` — Tailscale itself authenticates the connection based on the device's tailnet identity.
-
-When you access via Tailscale SSH:
-- No SSH key from your device is used
-- Your tailnet identity (from your Tailscale login) authenticates
-- ACLs in Tailscale admin can restrict who can SSH to what
-
-For phones: you don't have a usable SSH client + key on the phone. Tailscale SSH from Termius (or similar) works without managing phone-side keys. Practical solution.
-
-You can have BOTH `authorized_keys` AND Tailscale SSH active simultaneously — they're independent layers. Belt-and-braces.
+Use the same key-based OpenSSH service on the tailnet and the trusted LAN. Tailnet grants decide which devices can reach port 22. The server's authorized keys decide who can log in. Keep Coolify and backup keys separate from owner keys.
 
 ## Public key registry
 
@@ -180,10 +166,10 @@ In [`../50-credentials.md`](../50-credentials.md), under "SSH keys," for each ke
 - [ ] Inventory has no entries for retired devices
 - [ ] Test SSH from each authorized device works
 - [ ] Test SSH from a NON-authorized device fails (sanity check)
-- [ ] Tailscale SSH access works from phone
+- [ ] OpenSSH key login works from the phone on Tailscale
 
 ## Related
 
 - [`../50-credentials.md`](../50-credentials.md)
 - [`replace-raccoonnest-main.md`](./replace-raccoonnest-main.md)
-- Tailscale SSH docs: [tailscale.com/kb/1193/tailscale-ssh](https://tailscale.com/kb/1193/tailscale-ssh)
+- [Tailnet setup](tailscale-setup.md)

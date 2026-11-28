@@ -2,14 +2,14 @@
 
 **Last updated:** 2026-04-18
 **Time:** 1-2 hours
-**Prerequisites:** Coolify operational, Cloudflare Tunnel up, Resend + ntfy configured
+**Prerequisites:** Coolify and Tailscale operational
 
 ## Stack overview
 
 | Tool | Layer | Access |
 |---|---|---|
 | Beszel | System metrics (CPU/RAM/disk/net, GPU on AI-1) | Tailnet-only |
-| Uptime Kuma | HTTP/ping/port/cert checks | Tailnet-only; public status pages optional |
+| Uptime Kuma | HTTP/ping/port/cert checks | Tailnet-only |
 | Dozzle | Live container log stream | Tailnet-only |
 | Scrutiny | S.M.A.R.T. disk health | Tailnet-only |
 | vnstat | Bandwidth accounting | CLI on each box |
@@ -23,7 +23,7 @@
 Coolify → New → Application → One-click templates → Beszel.
 
 - Deploy to: `raccoonnest-main`, port 8090
-- Domain: `metrics.raccoonnest-main.<tailnet>.ts.net` (Tailscale MagicDNS cert)
+- Domain: `raccoonnest-main.<tailnet>.ts.net:8090`
 - Volume: `/mnt/data/coolify/beszel` → `/beszel_data`
 
 First access → create admin → save to Vaultwarden.
@@ -40,35 +40,16 @@ When `raccoonnest-ai-1` comes online (P2), repeat the agent install there. GPU m
 
 Coolify → New → Uptime Kuma template.
 - Port 8091
-- Domain: `uptime.raccoonnest-main.<tailnet>.ts.net`
+- Domain: `raccoonnest-main.<tailnet>.ts.net:8091`
 - Volume: `/mnt/data/coolify/uptime` → `/app/data`
 
 First access → create admin.
 
-### P1 monitors (RaccoonNest group)
+### Monitors
 
-| Monitor | Type | Interval |
-|---|---|---|
-| `raccoonnest-main` ping | Ping via tailnet | 60s |
-| `raccoonnest-main` disk >85% | Push (from cron) | 1h |
-| Coolify | HTTP `coolify.<primary-domain>` 200 | 5min |
-| Vaultwarden | HTTP `vault.<primary-domain>` 200 | 5min |
-| Paperless | HTTP `receipts.<primary-domain>` 200 | 5min |
-| Cal.com | HTTP `calendar-booking.<primary-domain>` 200 | 5min |
-| Forgejo | HTTP `git.<primary-domain>` 200 | 5min |
-| Next.js site | HTTP `<primary-domain>` 200 | 5min |
-| Status page (main) | HTTP `raccoonnest-main.<primary-domain>` 200 | 5min |
-| Cert expiry | Cert monitor for each public subdomain | 24h, alert <30d |
-| Public IP | HTTP `ifconfig.me` reachable | 5min |
+Publish each dashboard origin on loopback and add its HTTPS listener from the [port registry](../30-services/ports.md). Check public site and booking URLs from a public monitor. Use host-side checks for local origins and push the result to Kuma. If polling private endpoints directly, use a separate monitoring node with a grant for the exact ports it checks.
 
-### P2 monitors added later
-
-| Monitor | Type | Interval |
-|---|---|---|
-| `raccoonnest-ai-1` ping | Ping | 60s |
-| `raccoonnest-ai-1` GPU temp >80°C | Push from cron | 5min |
-| Ollama API | HTTP `ollama-api.<primary-domain>/api/tags` with bearer | 5min |
-| Open WebUI | HTTP `ollama-chat.<primary-domain>` 200 | 5min |
+For the AI host, distinguish planned downtime from failures. Monitor the disk and GPU while the host is up. Test an alert and its recovery notification before relying on either.
 
 ### Notifications
 
@@ -87,7 +68,7 @@ services:
   dozzle:
     image: amir20/dozzle:latest
     container_name: dozzle
-    ports: ["8092:8080"]
+    ports: ["127.0.0.1:8092:8080"]
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
@@ -103,7 +84,7 @@ Generate password hash:
 docker run --rm amir20/dozzle generate tim --password 'YOUR_PASSWORD'
 ```
 
-Domain: `logs.raccoonnest-main.<tailnet>.ts.net`.
+Domain: `raccoonnest-main.<tailnet>.ts.net:8092`.
 
 For multi-host logs (AI-1 too), deploy Dozzle Agent on AI-1 and add as remote host in Dozzle config.
 
@@ -115,7 +96,7 @@ services:
     image: ghcr.io/analogj/scrutiny:master-omnibus
     container_name: scrutiny
     cap_add: [SYS_RAWIO, SYS_ADMIN]
-    ports: ["8093:8080"]
+    ports: ["127.0.0.1:8093:8080"]
     volumes:
       - /run/udev:/run/udev:ro
       - /mnt/data/coolify/scrutiny/config:/opt/scrutiny/config
@@ -127,7 +108,7 @@ services:
     restart: unless-stopped
 ```
 
-Domain: `disks.raccoonnest-main.<tailnet>.ts.net`.
+Domain: `raccoonnest-main.<tailnet>.ts.net:8093`.
 
 Scrutiny collects S.M.A.R.T. daily, warns on failing predictors (bad sectors, reallocated sectors, temperature).
 

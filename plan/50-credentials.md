@@ -9,7 +9,7 @@ It does NOT contain actual secrets. All actual values are in Vaultwarden.
 
 | Layer | Form | Contents |
 |---|---|---|
-| **Vaultwarden (primary)** | Live vault at `vault.<your-domain>`, synced to all clients | Every secret. Working copy. |
+| **Vaultwarden (primary)** | Live vault at `raccoonnest-main.<tailnet>.ts.net:8100`, synced to all clients | Every secret. Working copy. |
 | **Encrypted USB in backpack** | VeraCrypt volume containing KeePassXC `.kdbx` | Quarterly cold backup. Includes age private key + Vaultwarden emergency kit. |
 | **Sealed paper envelope at home** | Printed letter | Master passwords for Vaultwarden + VeraCrypt, age private key fragments, printed recovery codes for major 2FA accounts. |
 
@@ -41,7 +41,6 @@ Rotation cadence noted where relevant.
 | Purpose | Vaultwarden entry | Rotate |
 |---|---|---|
 | Cloudflare API token (DNS edit scope) | `cf-api-token` | yearly |
-| Cloudflare Access service token — Ollama API | `cf-access-ollama-api` | yearly |
 | Backblaze B2 application key | `b2-application-key` | yearly |
 | Resend API key | `resend-api-key` | yearly |
 | OpenAI API key | `openai-api-key` | quarterly |
