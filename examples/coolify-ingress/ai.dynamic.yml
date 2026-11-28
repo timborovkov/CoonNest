@@ -1,0 +1,17 @@
+# Traefik dynamic configuration for raccoonnest-ai-1. Replace example.com.
+http:
+  routers:
+    ai-private-wildcard-cert:
+      entryPoints: [https]
+      rule: 'HostRegexp(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?\.ai\.home\.example\.com$`)'
+      priority: 1
+      service: wildcard-placeholder
+      tls:
+        certResolver: letsencrypt
+        domains:
+          - main: '*.ai.home.example.com'
+
+  services:
+    wildcard-placeholder:
+      loadBalancer:
+        servers: []

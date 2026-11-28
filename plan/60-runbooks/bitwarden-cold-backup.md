@@ -10,7 +10,7 @@ Vaultwarden lives on `raccoonnest-main`. If RaccoonNest is compromised or destro
 
 ## Procedure
 
-1. On laptop, open `https://vault.<primary-domain>` → log in
+1. On laptop, open `https://raccoonnest-main.<tailnet>.ts.net:8100` → log in
 2. Tools → **Export Vault**
 3. Format: **JSON (Encrypted)**
 4. File password: different from master password. Generate with `openssl rand -base64 24`. Record on paper in sealed envelope; do NOT store in Vaultwarden (chicken-and-egg).

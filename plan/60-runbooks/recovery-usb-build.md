@@ -93,7 +93,7 @@ cd ../raccoonnest-bootstrap
 
 Use `pandoc` to render:
 ```bash
-for doc in plan/00-architecture.md plan/60-runbooks/full-setup-main.md plan/60-runbooks/full-setup-ai.md plan/60-runbooks/restore-from-backup.md plan/60-runbooks/cloudflare-setup.md plan/60-runbooks/backups-setup.md; do
+for doc in plan/00-architecture.md plan/60-runbooks/full-setup-main.md plan/60-runbooks/full-setup-ai.md plan/60-runbooks/restore-from-backup.md plan/60-runbooks/cloudflare-setup.md plan/60-runbooks/tailscale-setup.md plan/60-runbooks/backups-setup.md; do
     pandoc -o "$(basename $doc .md).pdf" "$doc"
 done
 ```
@@ -123,7 +123,6 @@ cat > secrets.env << 'EOF'
 export B2_ACCOUNT_ID="..."
 export B2_ACCOUNT_KEY="..."
 export RESTIC_PASSWORD="..."
-export TAILSCALE_AUTH_KEY="tskey-auth-..."   # generate in Tailscale UI with "reusable" + preauth
 export OPENAI_API_KEY="..."
 export RESEND_API_KEY="..."
 export CLOUDFLARE_API_TOKEN="..."

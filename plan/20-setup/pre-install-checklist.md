@@ -51,8 +51,6 @@ Before you start the full-setup runbook, have all of this ready. Saves you from 
 
 - [ ] Router admin access confirmed (login works)
 - [ ] Planned DHCP reservations noted in [`40-network.md`](../40-network.md)
-- [ ] Business internet / static IP delivered (if doing fresh install on new connection)
-- [ ] Static IP noted in `raccoonnest-config.json`
 
 ## Software choices locked in
 

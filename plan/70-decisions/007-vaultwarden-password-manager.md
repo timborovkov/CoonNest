@@ -15,7 +15,7 @@ Preference: no monthly SaaS fees, open source, own infrastructure.
 
 ## Decision
 
-**Self-hosted Vaultwarden.** Deploy via Coolify on `raccoonnest-main` at `vault.<your-domain>` behind Cloudflare Access.
+**Self-hosted Vaultwarden.** Deploy via Coolify on `raccoonnest-main` at `https://raccoonnest-main.<tailnet>.ts.net:8100` through Tailscale Serve.
 
 ## Consequences
 

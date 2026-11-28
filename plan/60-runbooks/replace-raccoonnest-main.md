@@ -12,7 +12,7 @@
 
 ## Step 1: Replacement hardware
 
-Per the P1 shopping list in [`00-architecture.md`](../00-architecture.md):
+Use the [main host hardware notes](../10-hardware/raccoonnest-main.md) as a starting point:
 - Lenovo M720q / M920q / M75q
 - Dell OptiPlex 3070-7070 Micro
 - HP EliteDesk 800 G4/G5 Mini
@@ -36,7 +36,7 @@ Key steps:
 6. Run `sudo ./bootstrap.sh` → pick `main`
 7. Bootstrap handles:
    - Package install + hardening
-   - Tailscale join (with auth key from secrets)
+   - Tailscale enrollment when prompted
    - Docker install
    - LUKS data drive setup with existing passphrase
    - Coolify install
@@ -52,36 +52,11 @@ Expected duration: 60-120 minutes total.
 New hardware = new MAC. In your router admin:
 - Update reservation for `raccoonnest-main` to new MAC → `192.168.1.50`
 
-### Re-register cloudflared
+### Restore access and services
 
-Cloudflare Tunnels tie to a specific machine. Options:
-- **Regenerate tunnel** (simpler): Cloudflare Zero Trust → Networks → Tunnels → `raccoonnest-main` → Configure → get new install command → run on new box
-- **Reuse existing tunnel** (slightly more fiddly): restore `/etc/cloudflared/` from restic backup, restart cloudflared
-
-Either way, verify tunnel shows "connected" after.
-
-### Verify all services
-
-Coolify UI at `coolify.<primary-domain>`:
-- Dashboard loads
-- All apps listed
-- Click "Redeploy" on each (they may have mismatched image digests)
-
-Public URLs all return:
-```bash
-for url in <primary-domain> coolify.<primary-domain> vault.<primary-domain> receipts.<primary-domain> git.<primary-domain> calendar-booking.<primary-domain> raccoonnest-main.<primary-domain>; do
-    echo -n "$url: "
-    curl -sI "https://$url" | head -1
-done
-```
-
-### Verify Tailscale
-
-```bash
-tailscale status
-```
-
-`raccoonnest-main` should be online, other devices reachable.
+1. Confirm the new node has the main host tag and expected name. Revoke the old node if it was lost or stolen.
+2. Recreate the private listeners and verify Coolify at `http://raccoonnest-main.<tailnet>.ts.net:8000`. Restore or redeploy each application, then test the private URLs listed in the [port registry](../30-services/ports.md).
+3. If public sites were configured, reconnect the existing public tunnel and verify the site and booking routes from outside the tailnet. Follow [public ingress setup](cloudflare-setup.md).
 
 ## Step 4: Rotate secrets
 
@@ -107,9 +82,7 @@ Update Vaultwarden with new values. Re-encrypt secrets bundle on Recovery USBs (
 
 ## Step 5: Alert your setup
 
-- Notify anyone who has `git.<primary-domain>` access — SSH host key changed, they'll get warnings
-- Notify clients whose systems whitelist your static IP — still same IP (ISP unchanged), no change there
-- Notify friends on Minecraft — same `mc.<primary-domain>`, no change
+- If Forgejo’s SSH host key changed, send verified new fingerprints to collaborators.
 
 ## Step 6: Postmortem
 

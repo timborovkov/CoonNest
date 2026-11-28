@@ -12,7 +12,7 @@ services:
       - librechat-mongo
       - librechat-meili
     ports:
-      - "3081:3080"
+      - "127.0.0.1:3081:3080"
     extra_hosts:
       # Reach Ollama (bare-metal on this host) as host.docker.internal
       - "host.docker.internal:host-gateway"
@@ -28,8 +28,8 @@ services:
       MONGO_URI: "mongodb://librechat-mongo:27017/LibreChat"
       MEILI_HOST: "http://librechat-meili:7700"
       MEILI_MASTER_KEY: "${LIBRECHAT_MEILI_MASTER_KEY}"
-      DOMAIN_CLIENT: "https://librechat.<primary-domain>"
-      DOMAIN_SERVER: "https://librechat.<primary-domain>"
+      DOMAIN_CLIENT: "https://${NEST_AI_FQDN:?Set NEST_AI_FQDN}:3081"
+      DOMAIN_SERVER: "https://${NEST_AI_FQDN:?Set NEST_AI_FQDN}:3081"
 
       # Ollama as a custom endpoint via librechat.yaml
       # The YAML config file (mounted above) defines providers; this env points to it.
@@ -49,8 +49,6 @@ services:
       ALLOW_SOCIAL_LOGIN: "false"
 
       TZ: "Europe/<your-timezone>"
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
 
   librechat-mongo:
     image: mongo:7
@@ -74,6 +72,6 @@ services:
 # 1. Create /mnt/data/librechat/config/librechat.yaml with Ollama as a custom endpoint:
 #    https://www.librechat.ai/docs/configuration/librechat_yaml/ai_endpoints/ollama
 # 2. Restart librechat container
-# 3. Visit librechat.<primary-domain>, register the first (admin) account
+# 3. Visit ${NEST_AI_FQDN:?Set NEST_AI_FQDN}:3081, register the first (admin) account
 # 4. Immediately flip ALLOW_REGISTRATION to "false" in this file and redeploy so
 #    no further accounts can be self-registered

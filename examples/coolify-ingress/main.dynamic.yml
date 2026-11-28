@@ -1,0 +1,43 @@
+# Traefik dynamic configuration for raccoonnest-main. Replace example.com.
+http:
+  routers:
+    cloudflare-public-apps:
+      entryPoints: [publicapps]
+      rule: '(Host(`example.com`) || HostRegexp(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?\.example\.com$`)) && !Host(`home.example.com`)'
+      service: coolify-public-origin
+
+    public-wildcard-cert:
+      entryPoints: [https]
+      rule: 'Host(`example.com`) || HostRegexp(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?\.example\.com$`)'
+      priority: 1
+      service: wildcard-placeholder
+      tls:
+        certResolver: letsencrypt
+        domains:
+          - main: example.com
+            sans: ['*.example.com']
+
+    main-private-wildcard-cert:
+      entryPoints: [https]
+      rule: 'HostRegexp(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?\.home\.example\.com$`)'
+      priority: 1
+      service: wildcard-placeholder
+      tls:
+        certResolver: letsencrypt
+        domains:
+          - main: '*.home.example.com'
+
+  services:
+    coolify-public-origin:
+      loadBalancer:
+        passHostHeader: true
+        serversTransport: coolify-public-tls
+        servers:
+          - url: https://127.0.0.1:443
+    wildcard-placeholder:
+      loadBalancer:
+        servers: []
+
+  serversTransports:
+    coolify-public-tls:
+      serverName: example.com

@@ -18,7 +18,6 @@ Rotating a secret means: generate a new value, configure the service to use it, 
 | B2 application key | yearly | Jan reminder | [Manual §B2 key](#backblaze-b2-application-key) |
 | Resend API key | yearly | Jan reminder | [Manual §Resend](#resend-api-key) |
 | Cloudflare API token | yearly | Jan reminder | [Manual §CF token](#cloudflare-api-token) |
-| CF Access service token (Ollama API) | yearly | Jan reminder | [Manual §CF Access](#cf-access-service-tokens) |
 | SSH keys (per device) | every 2 years or on loss | manual | [`ssh-key-management.md`](./ssh-key-management.md) |
 | LUKS passphrases | every 3 years or on suspected compromise | manual | [Manual §LUKS](#luks-passphrases) |
 | restic repo passphrase | on suspected compromise only | ad-hoc | [Manual §restic](#restic-repo-passphrase) |
@@ -183,7 +182,7 @@ openssl rand -base64 48
 - Vaultwarden: update "vaultwarden-admin-token"
 
 **Verify:**
-- `https://vault.<primary-domain>/admin` → enter new token → loads
+- `https://raccoonnest-main.<tailnet>.ts.net:8100/admin` → enter new token → loads
 
 ---
 
@@ -255,38 +254,14 @@ This is annoying because many services use it. Batch all Resend-dependent servic
 - Any scripts using it: update from Vaultwarden
 
 **Verify:**
-- `curl -X GET "https://api.cloudflare.com/client/v4/zones" -H "Authorization: Bearer $TOKEN"` → returns zones
+- Use `cf dns records list --zone "<primary-domain>"` with the intended CLI profile. Verify the token against the operations it is meant to allow.
 
 **Revoke:**
 - cloudflare.com → old token → Revoke
 
 ---
 
-### CF Access service tokens
 
-Used for programmatic access to `ollama-api.<primary-domain>` (by OpenCode on laptop, by OpenClaw).
-
-**Generate:**
-- Zero Trust → Access → Service Auth → Service Tokens → Create
-- Name: "ollama-api-token-YYYY"
-- Duration: 1 year
-- Copy Client ID + Client Secret — shown once
-
-**Configure:**
-- Vaultwarden: update "cf-access-ollama-api" (both ID and secret)
-- On Cloudflare Access application for `ollama-api.<primary-domain>`: add new service token to allow list (before revoking old)
-- OpenCode on laptop: update `CF-Access-Client-Id` and `CF-Access-Client-Secret` in config
-- OpenClaw: update env vars → redeploy
-
-**Verify:**
-- OpenCode connects to remote Ollama
-- OpenClaw can use Ollama fallback
-
-**Revoke:**
-- Cloudflare → Service Tokens → old → Revoke
-- Remove from Access application allow list
-
----
 
 ### LUKS passphrases
 
@@ -391,7 +366,7 @@ Hardest one because if you mess this up during rotation, you're locked out.
 **Prerequisite: have a cold backup before rotating.** Export encrypted JSON to backpack USB [per this runbook](./bitwarden-cold-backup.md). Verify you can import it into a fresh Vaultwarden on a VM if you had to.
 
 **Then:**
-- Log into Vaultwarden web vault at `vault.<primary-domain>`
+- Log into Vaultwarden web vault at `raccoonnest-main.<tailnet>.ts.net:8100`
 - Settings → Account → Change Master Password
 - Enter old, enter new twice
 - Save

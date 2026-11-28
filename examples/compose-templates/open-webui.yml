@@ -8,7 +8,7 @@ services:
     container_name: open-webui
     restart: unless-stopped
     ports:
-      - "3001:8080"
+      - "127.0.0.1:3001:8080"
     volumes:
       - /mnt/data/open-webui:/app/backend/data
     extra_hosts:
@@ -25,5 +25,3 @@ services:
       # Optional: external LLM providers for routing (fallback)
       # OPENAI_API_BASE_URL: https://api.openai.com/v1
       # OPENAI_API_KEY: ${OPENAI_API_KEY}
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"

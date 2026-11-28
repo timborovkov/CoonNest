@@ -7,7 +7,7 @@
 
 ### Step 1: What does Uptime Kuma say?
 
-Check `uptime.raccoonnest-main.<tailnet>` (if main is alive — ironic if it's what's down).
+Check Uptime Kuma at `https://raccoonnest-main.<tailnet>.ts.net:8091` if main is reachable.
 
 If all monitors are red for one box: that box is down.
 If some monitors red but box pings: specific services are broken (not the box itself).

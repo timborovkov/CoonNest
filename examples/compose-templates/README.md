@@ -2,23 +2,11 @@
 
 Docker Compose templates for the services in RaccoonNest's plan. Use these as a starting point — paste into Coolify's compose editor or run with `docker compose up -d` directly.
 
-## How to use
+## Use a template
 
-### Via Coolify (recommended)
+Select a Compose file and set its variables locally or in Coolify. Verify the persistent mount paths and keep the loopback port bindings. For a Coolify web app, [choose an app domain](../../plan/60-runbooks/add-new-subdomain.md) and target the container port. Remove the example host port mapping if the app needs only the Coolify proxy. For a standalone service, keep the loopback binding and use the matching [Tailscale listener](../../plan/60-runbooks/tailscale-setup.md).
 
-1. Coolify → New Resource → Docker Compose
-2. Paste the YAML from the relevant file
-3. Replace any `${VAR}` placeholders in Coolify's env var UI — NOT in this file
-4. Point volumes at the paths already reserved under `/mnt/data/` per `full-setup-main.md` Step 9
-5. Save and deploy
-
-### Direct docker compose
-
-1. Copy the YAML to a directory
-2. Create `.env` next to it with the values for all `${VAR}` placeholders
-3. `docker compose up -d`
-
-⚠️ If running outside Coolify, you won't benefit from its auto-update + auto-backup features.
+Set `NEST_MAIN_FQDN` and `NEST_AI_FQDN` where used. The value is the host’s full MagicDNS name, without a scheme or port. Run `docker compose config --quiet` before deploying.
 
 ## Index
 
@@ -74,8 +62,7 @@ All these live in Vaultwarden as the primary source of truth. See [`plan/50-cred
 
 ## Updates
 
-- **Auto-updates:** templates have `com.centurylinklabs.watchtower.enable=true` labels where safe. Watchtower runs on `raccoonnest-main` and pulls new image digests for labeled containers.
-- **Major version bumps:** handled manually per the relevant runbook.
+Select reviewed image versions for real deployments. Read the release notes and take a backup before changing an image. Verify service health after redeploying.
 
 ## Related
 

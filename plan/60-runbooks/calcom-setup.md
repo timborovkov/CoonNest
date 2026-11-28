@@ -9,8 +9,7 @@
 Coolify → New → One-click templates → **Cal.com**.
 - Project: `web-presence`
 - Destination: `raccoonnest-main`
-- Domain: `calendar-booking.<primary-domain>` (Tunnel hostname already added)
-- Port: 3000 in container → **3020** on host
+- Domain: `https://calendar-booking.<primary-domain>:3000`. The [public wildcard](coolify-ingress.md) routes it to container port 3000.
 - Persistent volumes as template defaults (Postgres auto-provisioned by Coolify)
 
 ## Step 2: Required environment variables
@@ -85,7 +84,7 @@ Cal.com supports embeddable widgets. Can embed booking on your Next.js site late
 
 ## Maintenance
 
-Watchtower auto-updates Cal.com. Major version bumps: read release notes, take Coolify backup first.
+Review release notes and take a backup before redeploying Cal.com with a new image.
 
 ## Related
 

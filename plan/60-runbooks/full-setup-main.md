@@ -83,7 +83,8 @@ PubkeyAuthentication yes
 ```
 
 ```bash
-sudo systemctl restart sshd
+sudo sshd -t
+sudo systemctl reload ssh
 ```
 
 ⚠️ **Before closing your existing SSH session, open a NEW terminal and verify key login works:**
@@ -97,7 +98,8 @@ If it works, close both and move on. If not, troubleshoot from the existing sess
 ```bash
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
-sudo ufw allow ssh
+LAN_SSH_CIDR=192.168.1.0/24  # Replace with the trusted recovery subnet.
+sudo ufw allow from "$LAN_SSH_CIDR" to any port 22 proto tcp
 sudo ufw enable
 # Answer "y" when warned about disrupting SSH (you're on key auth, UFW allows SSH)
 
@@ -109,30 +111,7 @@ sudo systemctl enable --now vnstat
 
 ## Step 5: Tailscale
 
-```bash
-curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up --ssh
-```
-
-Click the URL it prints. Log in with your Google/GitHub account (stick with one — this is your tailnet identity forever).
-
-In Tailscale admin console (`login.tailscale.com`):
-- **Settings → General → MagicDNS:** enable
-- **Settings → General → HTTPS certificates:** enable (needed for `*.raccoonnest-main.<tailnet>.ts.net` to get real TLS)
-- **Machines → raccoonnest-main:** verify it shows up as online
-
-Allow Tailscale through firewall:
-```bash
-sudo ufw allow in on tailscale0
-```
-
-Install Tailscale on your laptop and phone. Log into the same account.
-
-**Verify from phone on cellular** (turn off Wi-Fi):
-```
-ping raccoonnest-main
-ssh tim@raccoonnest-main  # should work via Tailscale SSH
-```
+Follow [Tailscale setup](tailscale-setup.md) and apply the main host tag. Verify OpenSSH with your normal key from an owner device on cellular before continuing.
 
 ## Step 6: Docker
 
@@ -240,21 +219,7 @@ sudo chown -R $USER:$USER /mnt/data
 curl -fsSL https://cdn.coollabs.io/coolify/install.sh | sudo bash
 ```
 
-Wait 5-10 minutes for all Coolify services to come up. When done:
-
-```bash
-# Verify
-docker ps | grep coolify
-```
-
-Access from laptop (on Tailscale): `http://raccoonnest-main:8000`.
-
-First-run wizard:
-- Create admin account (use a strong password; save to Vaultwarden when up)
-- Server name: `raccoonnest-main`
-- Confirm
-
-Continue configuration in [`coolify-setup.md`](./coolify-setup.md).
+Use a trusted LAN during setup and keep the router forwards closed. Once the containers are running, follow [Coolify setup](coolify-setup.md) to bind the dashboard and realtime ports to loopback and add private listeners.
 
 ## Step 11: Documentation
 
@@ -301,7 +266,7 @@ git push
 ## Verification checklist
 
 - [ ] `ssh tim@raccoonnest-main` works from laptop on cellular (via Tailscale)
-- [ ] `sudo ufw status` shows default deny, SSH and tailscale0 allowed
+- [ ] `sudo ufw status` shows default deny and recovery SSH scoped to the trusted LAN
 - [ ] `sudo systemctl is-active fail2ban` returns "active"
 - [ ] `mount | grep /mnt/data` shows the data drive mounted
 - [ ] `mount | grep /mnt/backup` shows the backup drive mounted
@@ -321,7 +286,7 @@ git push
 
 ## Next runbooks
 
-- [`cloudflare-setup.md`](./cloudflare-setup.md) — DNS + Email + Tunnel + Access
+- [`cloudflare-setup.md`](./cloudflare-setup.md) — optional public web and DNS
 - [`coolify-setup.md`](./coolify-setup.md) — Coolify post-install configuration
 - [`vaultwarden-setup.md`](./vaultwarden-setup.md) — deploy password manager
 - [`backups-setup.md`](./backups-setup.md) — restic + B2 configuration

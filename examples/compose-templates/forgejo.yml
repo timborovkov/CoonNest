@@ -9,8 +9,8 @@ services:
     depends_on:
       - forgejo-db
     ports:
-      - "7000:3000"   # Forgejo web UI
-      - "2222:22"     # Forgejo SSH (router forwards external 2222 here)
+      - "127.0.0.1:7000:3000"   # Forgejo web UI
+      - "127.0.0.1:2222:22"     # Forgejo SSH origin
     volumes:
       - /mnt/data/forgejo/data:/data
       - /mnt/data/forgejo/config:/etc/gitea
@@ -26,9 +26,9 @@ services:
       FORGEJO__database__USER: "forgejo"
       FORGEJO__database__PASSWD: "${FORGEJO_DB_PASSWORD}"
 
-      FORGEJO__server__DOMAIN: "git.<primary-domain>"
-      FORGEJO__server__SSH_DOMAIN: "git.<primary-domain>"
-      FORGEJO__server__ROOT_URL: "https://git.<primary-domain>/"
+      FORGEJO__server__DOMAIN: "${NEST_MAIN_FQDN:?Set NEST_MAIN_FQDN}"
+      FORGEJO__server__SSH_DOMAIN: "${NEST_MAIN_FQDN:?Set NEST_MAIN_FQDN}"
+      FORGEJO__server__ROOT_URL: "https://${NEST_MAIN_FQDN:?Set NEST_MAIN_FQDN}:7000/"
       FORGEJO__server__SSH_PORT: "2222"
       FORGEJO__server__SSH_LISTEN_PORT: "22"
 

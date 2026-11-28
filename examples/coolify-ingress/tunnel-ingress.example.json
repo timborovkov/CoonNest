@@ -1,0 +1,13 @@
+[
+  {
+    "hostname": "example.com",
+    "service": "http://127.0.0.1:8081"
+  },
+  {
+    "hostname": "*.example.com",
+    "service": "http://127.0.0.1:8081"
+  },
+  {
+    "service": "http_status:404"
+  }
+]

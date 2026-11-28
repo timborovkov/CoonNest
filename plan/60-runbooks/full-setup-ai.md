@@ -19,7 +19,7 @@ Verify IP matches router DHCP reservation (e.g., `192.168.1.51`).
 
 ## Step 2: Base hardening
 
-Follow `full-setup-main.md` Steps 2-5 identically (apt upgrade, essential tools, SSH key lockdown, UFW, Tailscale with `--ssh`).
+Follow [main host setup](full-setup-main.md) steps 2–5. Use the AI hostname and `tag:nest-ai` during Tailscale enrollment.
 
 **One difference:** do NOT yet deploy Coolify here. Coolify runs on `raccoonnest-main` only; this box will be added as a "Coolify Server" later.
 
@@ -139,22 +139,23 @@ sudo ssh tim@raccoonnest-ai-1 "hostname"
 # Should print: raccoonnest-ai-1
 ```
 
-## Step 9: Install Ollama (bare-metal, not containerized)
+## Step 9: Install Ollama
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Configure to listen on all interfaces (for tailnet access) and store models on data drive:
+Keep the default loopback listener and store models on the data drive:
 
 ```bash
+sudo install -d -o ollama -g ollama /mnt/data/models
 sudo systemctl edit ollama.service
 ```
 
 Add:
 ```
 [Service]
-Environment="OLLAMA_HOST=0.0.0.0:11434"
+Environment="OLLAMA_HOST=127.0.0.1:11434"
 Environment="OLLAMA_MODELS=/mnt/data/models"
 ```
 

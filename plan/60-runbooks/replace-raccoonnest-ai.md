@@ -13,7 +13,7 @@ So recovery is faster than `raccoonnest-main`. Typical: 1-2 hours.
 
 ## Step 1: Replacement hardware
 
-Per P2 shopping list:
+Check the [AI host hardware notes](../10-hardware/raccoonnest-ai-1.md) for compatibility:
 - Dell Precision 3640 / 5820 / T3620 / T3630
 - HP Z2 G4/G5/G8
 - Lenovo ThinkStation P330/P340
@@ -49,7 +49,7 @@ rsync -avz /mnt/data/ai-mirror/training-data/ tim@raccoonnest-ai-1:/mnt/data/tra
 
 On fresh `raccoonnest-ai-1`:
 ```bash
-# Match your standard model list from plan/30-services/ollama.md
+# Match your standard model list from the inventory
 ollama pull llama3.2:3b
 ollama pull qwen2.5:7b
 ollama pull qwen2.5:14b
@@ -61,7 +61,7 @@ Takes 20-60 min depending on bandwidth.
 
 ## Step 5: Redeploy AI services via Coolify
 
-From `coolify.<primary-domain>`:
+From `http://raccoonnest-main.<tailnet>.ts.net:8000`:
 - Server `raccoonnest-ai-1` should show online (via Tailscale)
 - If it shows offline: remove + re-add per [`add-coolify-server.md`](./add-coolify-server.md)
 - For each AI app (Open WebUI, ComfyUI, Whisper, Kokoro, Jupyter): Redeploy
@@ -72,32 +72,26 @@ Confirm all volumes map to `/mnt/data/{comfyui,whisper-cache,kokoro-cache,open-w
 
 If a service has config that was lost (e.g., ComfyUI custom nodes, Jupyter installed packages): re-install. These are lightweight.
 
-## Step 7: Update cloudflared routes
+## Step 7: Restore private listeners
 
-`raccoonnest-main`'s cloudflared tunnel forwards to `raccoonnest-ai-1` for AI subdomains. Since `raccoonnest-ai-1` has same tailnet hostname, no config change needed — tailnet address is stable.
-
-Verify:
-```bash
-curl -I https://ollama-chat.<primary-domain>  # should 200 or redirect to CF Access
-```
+Verify the replacement has the AI tag and expected name. Update the IP in Coolify if it changed, then recreate the listeners from [AI services setup](ai-services-setup.md). Test Open WebUI at `https://raccoonnest-ai-1.<tailnet>.ts.net:3001` and Ollama at `https://raccoonnest-ai-1.<tailnet>.ts.net:11435/api/tags` from an owner device.
 
 ## Step 8: Rotate AI-related secrets
 
 - [ ] Open WebUI admin password
 - [ ] Jupyter token
-- [ ] Bearer token for Ollama API (update `ollama-api.<primary-domain>` service token in Cloudflare)
 - [ ] SSH key for `raccoonnest-main → raccoonnest-ai-1` rsync (old key might be on old disk)
 
 ## Step 9: Verify
 
 - [ ] `nvidia-smi` works on fresh ai-1
 - [ ] `ollama list` shows pulled models
-- [ ] `ollama-chat.<primary-domain>` responds
+- [ ] `raccoonnest-ai-1.<tailnet>.ts.net:3001` responds
 - [ ] ComfyUI renders test image
 - [ ] Jupyter accessible, `!nvidia-smi` works in a cell
-- [ ] `raccoonnest-ai-1.<primary-domain>` status page works
+- [ ] `raccoonnest-ai-1.<tailnet>.ts.net:3050` status page works
 - [ ] Backup script on main successfully rsyncs from new ai-1
-- [ ] OpenCode on laptop still connects to `ollama-api.<primary-domain>`
+- [ ] OpenCode on laptop still connects to `raccoonnest-ai-1.<tailnet>.ts.net:11435`
 
 ## Step 10: Postmortem + CHANGELOG
 

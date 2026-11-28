@@ -146,12 +146,12 @@ ok "config validated"
 
 # Sanity check: secrets has required vars
 source /tmp/secrets.env
-for var in B2_ACCOUNT_ID B2_ACCOUNT_KEY RESTIC_PASSWORD TAILSCALE_AUTH_KEY; do
+for var in B2_ACCOUNT_ID B2_ACCOUNT_KEY RESTIC_PASSWORD; do
     if [ -z "${!var:-}" ]; then
         fail "secrets.env missing required var: $var"
     fi
 done
-ok "secrets validated (at minimum B2, restic, tailscale present)"
+ok "backup credentials present"
 
 # --- Extract repo snapshot ---
 

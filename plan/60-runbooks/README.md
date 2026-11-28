@@ -1,10 +1,8 @@
 # Runbooks
 
-40+ procedures covering everything that happens during and after the build of RaccoonNest.
+Setup, maintenance and recovery procedures for Raccoon Nest.
 
-Use the index to find the runbook for what you're doing.
-
-> **Placeholders.** Runbooks use `<primary-domain>`, `<secondary-domain>`, `<your-inbox>`, `<tailnet>`, `${STATIC_IP}`, and `${MAC}` where a value is deployment-specific. Replace with yours when executing. The author's own values live in "In my implementation" callouts in [`../00-architecture.md`](../00-architecture.md) and in private `raccoonnest-config.json` (gitignored).
+Replace deployment placeholders with your own values. Find the DNS suffix on Tailscale’s DNS page.
 
 ## Setup & operations
 
@@ -12,11 +10,13 @@ Use the index to find the runbook for what you're doing.
 |---|---|
 | [`full-setup-main.md`](./full-setup-main.md) | Bare metal → operational `raccoonnest-main` |
 | [`full-setup-ai.md`](./full-setup-ai.md) | Bare metal → operational `raccoonnest-ai-1` (or any ai-N) |
-| [`cloudflare-setup.md`](./cloudflare-setup.md) | DNS, Email Routing, Tunnel, Access — full Cloudflare bringup |
-| [`coolify-setup.md`](./coolify-setup.md) | Post-install Coolify configuration (B2 backups, notifications, build caps) |
+| [`tailscale-setup.md`](tailscale-setup.md) | Enroll hosts and configure private access |
+| [`cloudflare-setup.md`](./cloudflare-setup.md) | Public web, DNS and optional mail routing |
+| [`coolify-setup.md`](./coolify-setup.md) | Private dashboard, backups and deployments |
+| [`coolify-ingress.md`](coolify-ingress.md) | One-time private and public web routing |
 | [`add-coolify-server.md`](./add-coolify-server.md) | Adding `raccoonnest-ai-1` (or future boxes) as Coolify-managed server |
 | [`add-new-service.md`](./add-new-service.md) | Generic new-service deployment checklist |
-| [`add-new-subdomain.md`](./add-new-subdomain.md) | Decision tree for picking access pattern for new subdomain |
+| [`add-new-subdomain.md`](./add-new-subdomain.md) | Choose access in Coolify and deploy |
 | [`upgrade-coolify.md`](./upgrade-coolify.md) | Coolify minor + major upgrades |
 | [`doc-discipline.md`](./doc-discipline.md) | Rules for keeping docs current as system evolves |
 
@@ -35,7 +35,7 @@ Use the index to find the runbook for what you're doing.
 | [`replace-raccoonnest-main.md`](./replace-raccoonnest-main.md) | Total `raccoonnest-main` loss |
 | [`replace-raccoonnest-ai.md`](./replace-raccoonnest-ai.md) | Total `raccoonnest-ai-1` loss |
 | [`swap-gpu.md`](./swap-gpu.md) | GPU upgrade or replacement |
-| [`succession.md`](./succession.md) | Setting up + maintaining the "what if I die" envelope |
+| [`succession.md`](./succession.md) | Preparing and maintaining offline recovery instructions |
 
 ## Services
 
@@ -86,4 +86,4 @@ Use the index to find the runbook for what you're doing.
 - Credentials registry: [`../50-credentials.md`](../50-credentials.md)
 - Architecture decisions: [`../70-decisions/`](../70-decisions/)
 - Postmortem template: [`../80-postmortems/TEMPLATE.md`](../80-postmortems/TEMPLATE.md)
-- Unverified artifact sketches: [`../../examples/`](../../examples/) — scripts, compose templates, config file, status-page app (read that folder's README before using anything)
+- Example configurations and scripts: [`../../examples/`](../../examples/) — scripts, compose templates, config file, status-page app (read that folder's README before using anything)

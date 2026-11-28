@@ -13,7 +13,7 @@ OCR-searchable receipt bucket — drop in any PDF or image with a total on it an
 Coolify → New → One-click templates → **Paperless-ngx**.
 - Project: `personal-cloud`
 - Destination: `raccoonnest-main`
-- Domain: `receipts.<primary-domain>` (Tunnel + CF Access)
+- Use the [Compose example](../../examples/compose-templates/paperless.yml) with its loopback binding.
 - Port: 8000 in container → **4010** on host
 
 Coolify provisions Postgres + Redis + the tika/gotenberg sidecars required.
@@ -28,7 +28,7 @@ Coolify provisions Postgres + Redis + the tika/gotenberg sidecars required.
 ## Step 3: Environment variables
 
 ```
-PAPERLESS_URL=https://receipts.<primary-domain>
+PAPERLESS_URL=https://raccoonnest-main.<tailnet>.ts.net:4010
 PAPERLESS_SECRET_KEY=<openssl rand -hex 32>
 PAPERLESS_TIME_ZONE=Europe/<your-timezone>
 PAPERLESS_OCR_LANGUAGE=eng+est+fin
@@ -47,13 +47,13 @@ PAPERLESS_EMAIL_USE_TLS=true
 
 Note `PAPERLESS_OCR_LANGUAGE` — adjust to whatever languages your documents are in. Install extra language packs via `PAPERLESS_OCR_LANGUAGES` if needed.
 
-## Step 4: Cloudflare Access
+## Step 4: Tailnet HTTPS
 
-Already configured in `cloudflare-setup.md`: `receipts.<primary-domain>` → CF Access → `<your-inbox>` only.
+Run `sudo tailscale serve --bg --https=4010 http://127.0.0.1:4010` on main. Use that HTTPS URL in the app's settings and check it from an allowed device.
 
 ## Step 5: First access
 
-Visit `https://receipts.<primary-domain>`, log in with admin creds.
+Visit `https://raccoonnest-main.<tailnet>.ts.net:4010`, log in with admin creds.
 
 ## Step 6: Set up tags and correspondents
 
@@ -116,7 +116,7 @@ Review in the Paperless UI Inbox, tag, assign correspondent, move out of Inbox.
 
 ## Maintenance
 
-- Watchtower auto-updates
+- Back up the database and data before updating the image.
 - Weekly: review Inbox, categorize untagged docs
 - Quarterly: export bundle for cold backup (Paperless → Export → Download bundle → store on backpack USB)
 - Yearly: archive prior year's documents with `annual-archive-YYYY` tag

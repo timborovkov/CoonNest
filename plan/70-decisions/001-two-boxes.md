@@ -44,7 +44,7 @@ Optional third box (`raccoonnest-agent`, P3 upgrade) if OpenClaw sandboxing on `
 
 ### Neutral
 
-- Subdomain plan reflects two-box split (`ollama-chat.<primary-domain>` → ai-1, `<primary-domain>` → main)
+- Private clients use each host’s MagicDNS name. The main host handles public ingress.
 
 ## Alternatives considered
 

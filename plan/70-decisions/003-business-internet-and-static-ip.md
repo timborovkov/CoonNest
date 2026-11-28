@@ -1,7 +1,7 @@
 # ADR 003: Business internet with static IP
 
 **Date:** 2026-04-18
-**Status:** Accepted
+**Status:** Superseded for homelab connectivity by [ADR 010](010-tailscale-private-access.md)
 
 ## Context
 

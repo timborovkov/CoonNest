@@ -1,27 +1,10 @@
-version: "3.9"
-
-# Deploy via Coolify as a Docker Compose resource.
-# Or run directly: docker compose up -d
-#
-# Expects the ascii/ directory alongside, containing raccoon.txt and raccoonnest-title.txt.
-# When deploying per-box, set RACCOONNEST_LOCATION and the container picks up hostname automatically.
-
 services:
   status-page:
-    build: .
-    container_name: raccoonnest-status
+    build:
+      context: ../..
+      dockerfile: examples/status-page/Dockerfile
     restart: unless-stopped
     environment:
-      - RACCOONNEST_LOCATION=Your City, CC
-      - RACCOONNEST_DATA_PATH=/mnt/data
-      - RACCOONNEST_REPO_URL=https://github.com/timborovkov/raccoon-nest
-    volumes:
-      # Status page reads /mnt/data for disk %
-      - /mnt/data:/mnt/data:ro
-      # Tailscale socket for status check from inside container
-      - /var/run/tailscale:/var/run/tailscale:ro
-    # Host networking so the app can bind :3050 directly on the host,
-    # see the actual boot time (via pid: host), and query the local
-    # tailscale socket. `ports:` is not needed (and ignored) under host mode.
-    pid: host
-    network_mode: host
+      RACCOONNEST_HOST_LABEL: ${RACCOONNEST_HOST_LABEL:-Raccoon Nest}
+    ports:
+      - "127.0.0.1:3050:3050"

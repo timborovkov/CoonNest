@@ -84,7 +84,7 @@ My personal email: <your-inbox>
   - Login info: on the back of this letter, in section 7
 
 Vaultwarden (password manager):
-  - URL: https://vault.<primary-domain>
+  - URL: https://raccoonnest-main.<tailnet>.ts.net:8100
   - Master password: on the back of this letter
 
 Once you log into Vaultwarden, you have access to all other accounts:
@@ -129,8 +129,8 @@ Most services are inside a VPN I set up called Tailscale.
 
 To access:
 1. Install Tailscale app: tailscale.com
-2. Log in with my Tailscale account (credentials on back)
-3. You can now reach photos.raccoonnest-main.<tailnet>.ts.net etc.
+2. Use the successor account and access grant listed in this kit.
+3. You can now reach raccoonnest-main.<tailnet>.ts.net:2283 etc.
 
 ====================================
 7. CREDENTIALS (on back)
@@ -142,7 +142,7 @@ To access:
   Vaultwarden master password: <password>
   Immich login: <email> / <password>
   Paperless login: <email> / <password>
-  Tailscale account: <email> / <password>
+  Tailscale recovery contact: <email / offline MFA location>
   
   Age private key (hex string):
   <the full AGE-SECRET-KEY-1... string>

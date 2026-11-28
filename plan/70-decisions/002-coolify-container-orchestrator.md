@@ -27,7 +27,7 @@ Rationale:
 - Single UI for all container management across both boxes
 - Auto-update keeps Coolify patched without manual intervention
 - Built-in Postgres management for services needing DBs
-- Watchtower-style image auto-updates for services
+- Controlled image updates and redeploys
 
 ### Negative
 

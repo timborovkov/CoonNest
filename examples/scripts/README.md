@@ -95,6 +95,6 @@ To dry-run locally:
 
 ## Related
 
-- [`plan/60-runbooks/`](../plan/60-runbooks/) — runbooks reference these scripts
-- [`plan/40-network.md`](../plan/40-network.md) — network context for `power.sh`
-- [`plan/30-services/ports.md`](../plan/30-services/ports.md) — port context for `status.sh` checks
+- [`plan/60-runbooks/`](../../plan/60-runbooks/) — runbooks reference these scripts
+- [`plan/40-network.md`](../../plan/40-network.md) — network context for `power.sh`
+- [`plan/30-services/ports.md`](../../plan/30-services/ports.md) — port context for `status.sh` checks
