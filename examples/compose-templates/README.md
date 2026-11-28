@@ -4,7 +4,7 @@ Docker Compose templates for the services in RaccoonNest's plan. Use these as a 
 
 ## Use a template
 
-Select a Compose file and set its variables locally or in Coolify. Verify the persistent mount paths and keep the loopback port bindings. For private apps, add the matching [Tailscale listener](../../plan/60-runbooks/tailscale-setup.md). For public web apps, point the host tunnel connector at the loopback origin.
+Select a Compose file and set its variables locally or in Coolify. Verify the persistent mount paths and keep the loopback port bindings. For a Coolify web app, [choose an app domain](../../plan/60-runbooks/add-new-subdomain.md) and target the container port. Remove the example host port mapping if the app needs only the Coolify proxy. For a standalone service, keep the loopback binding and use the matching [Tailscale listener](../../plan/60-runbooks/tailscale-setup.md).
 
 Set `NEST_MAIN_FQDN` and `NEST_AI_FQDN` where used. The value is the host’s full MagicDNS name, without a scheme or port. Run `docker compose config --quiet` before deploying.
 

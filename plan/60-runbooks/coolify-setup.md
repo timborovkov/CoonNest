@@ -25,6 +25,10 @@ sudo tailscale serve --bg --tcp=6002 tcp://127.0.0.1:6002
 
 Open `http://raccoonnest-main.<tailnet>.ts.net:8000` from an owner device. The connection is encrypted by Tailscale. Complete first-run setup, enable 2FA or a passkey and verify deployment logs and the web terminal. Confirm the dashboard and realtime ports are unreachable from a LAN address.
 
+## App domains
+
+Follow [automatic web routing](coolify-ingress.md) when you’re ready to deploy apps. After setup, use the app’s domain to choose private or public access.
+
 ## Destinations, backups and deploys
 
 - Verify the local destination, then [add the AI server](add-coolify-server.md) using its Tailscale IP and a dedicated OpenSSH key.

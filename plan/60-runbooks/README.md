@@ -12,10 +12,11 @@ Replace deployment placeholders with your own values. Find the DNS suffix on Tai
 | [`full-setup-ai.md`](./full-setup-ai.md) | Bare metal → operational `raccoonnest-ai-1` (or any ai-N) |
 | [`tailscale-setup.md`](tailscale-setup.md) | Enroll hosts and configure private access |
 | [`cloudflare-setup.md`](./cloudflare-setup.md) | Public web, DNS and optional mail routing |
-| [`coolify-setup.md`](./coolify-setup.md) | Post-install Coolify configuration (B2 backups, notifications, build caps) |
+| [`coolify-setup.md`](./coolify-setup.md) | Private dashboard, backups and deployments |
+| [`coolify-ingress.md`](coolify-ingress.md) | One-time private and public web routing |
 | [`add-coolify-server.md`](./add-coolify-server.md) | Adding `raccoonnest-ai-1` (or future boxes) as Coolify-managed server |
 | [`add-new-service.md`](./add-new-service.md) | Generic new-service deployment checklist |
-| [`add-new-subdomain.md`](./add-new-subdomain.md) | Decision tree for picking access pattern for new subdomain |
+| [`add-new-subdomain.md`](./add-new-subdomain.md) | Choose access in Coolify and deploy |
 | [`upgrade-coolify.md`](./upgrade-coolify.md) | Coolify minor + major upgrades |
 | [`doc-discipline.md`](./doc-discipline.md) | Rules for keeping docs current as system evolves |
 

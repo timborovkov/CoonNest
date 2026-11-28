@@ -11,7 +11,7 @@ Owner devices ───── Tailscale ───── raccoonnest-main
                        └────────── raccoonnest-ai-1
                                          └── GPU, models and notebooks
 
-Public visitors ─── Cloudflare Tunnel ── main: site and booking
+Public visitors ─── Cloudflare Tunnel ── main: Coolify public web apps
 Local recovery ──── LAN SSH or physical console
 ```
 
@@ -24,8 +24,8 @@ Coolify manages workloads on both hosts over OpenSSH. Build public images off-ho
 
 ## Access
 
-- Use MagicDNS and Tailscale grants for SSH and service access. Use Tailscale Serve for HTTPS to private web apps, with one port per app.
-- Publish the personal site and Cal.com through an outbound Cloudflare Tunnel. Cloudflare also handles DNS and optional email forwarding.
+- Use MagicDNS and Tailscale grants for SSH and direct service access. Deploy private web apps through the Coolify proxy on either host.
+- Choose a public Coolify hostname on main to publish a web app through the shared Cloudflare Tunnel. Cloudflare also handles DNS and optional email forwarding.
 - Run Minecraft for invited players over Tailscale when needed. A static public IP is optional for unrelated work that requires IP allowlisting.
 - Keep a LAN SSH or console recovery path and a copy of the recovery material offline.
 
@@ -42,7 +42,7 @@ Use the [hardware inventory](10-hardware/), [pre-install checklist](20-setup/pre
 1. Follow the [main host setup](60-runbooks/full-setup-main.md), [Tailscale setup](60-runbooks/tailscale-setup.md) and [Coolify setup](60-runbooks/coolify-setup.md).
 2. Configure [backups](60-runbooks/backups-setup.md) and do a [test restore](60-runbooks/test-restore.md) before migrating data. Keep the restic password, encryption material and identity-provider recovery codes offline. See the [credential inventory](50-credentials.md).
 3. Bring up Vaultwarden, Immich and Syncthing. Add Forgejo, Paperless and monitoring as needed. The [runbook index](60-runbooks/) has service-specific procedures.
-4. When the personal site or calendar booking is ready, set up [public ingress](60-runbooks/cloudflare-setup.md).
+4. Configure [Coolify web routes](60-runbooks/coolify-ingress.md) once to deploy private and public apps by hostname.
 
 Verify SSH from a trusted device on cellular and from the recovery LAN. Verify that private ports fail from an unauthorized device. Restore a sample file from each backup destination.
 

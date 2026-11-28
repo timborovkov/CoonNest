@@ -96,22 +96,18 @@ Make package public in GitHub: repo → Packages → select the package → Pack
 
 Coolify → Projects → `web-presence` → New Resource → **Public Repository** → Docker Image:
 - Image: `ghcr.io/timborovkov/timb-dev-site:latest`
-- Port: 3000 in container, **3010** on host
+- Domain: `https://<primary-domain>:3000`; use port 3000 in the container.
 - Destination: `raccoonnest-main`
 - Environment variables: whatever your Next.js app needs (NEXT_PUBLIC_*, API keys if any — set via Coolify UI, not Dockerfile)
 - Deploy
 
-## Step 4: Cloudflare Tunnel hostname
+## Step 4: Verify the public route
 
-Already added in `cloudflare-setup.md`: `<primary-domain>` → `http://localhost:3010`.
-
-Verify: `curl -I https://<primary-domain>` returns 200.
+Use the apex route configured during the [one-time ingress setup](coolify-ingress.md). Verify that `https://<primary-domain>` loads from outside the tailnet.
 
 ## Step 5: Auto-redeploy on new image
 
-Coolify → the app → Settings → **Watchtower / Auto-pull**: enabled, check every 5 min.
-
-Now: `git push main` → GitHub Actions builds + pushes `latest` tag → Coolify detects new digest → pulls + restarts container.
+After GitHub Actions publishes an image, redeploy it from Coolify. For automatic deploys, use a trusted runner with tailnet access and a scoped Coolify deploy token.
 
 ## Step 6: Deploy workflow
 
@@ -145,8 +141,6 @@ Coolify keeps last 5 deployments — easy one-click rollback from the UI.
 - [ ] Coolify shows container running, healthy
 - [ ] `https://<primary-domain>` serves the site
 - [ ] New push → auto-redeploy works end-to-end
-
-Keep the site origin published on `127.0.0.1:3010` for the host tunnel connector. Trigger deployments in Coolify or from a trusted runner on the tailnet.
 
 ## Related
 

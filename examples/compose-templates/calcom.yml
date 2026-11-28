@@ -9,8 +9,8 @@ services:
     restart: unless-stopped
     depends_on:
       - calcom-db
-    ports:
-      - "127.0.0.1:3020:3000"
+    expose:
+      - "3000"
     volumes:
       - /mnt/data/calcom:/app/data
     environment:

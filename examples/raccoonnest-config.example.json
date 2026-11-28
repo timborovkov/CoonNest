@@ -39,13 +39,17 @@
   },
   "subdomains": {
     "public_tunnel": {
-      "your-domain.tld": "http://127.0.0.1:3010",
-      "calendar-booking.your-domain.tld": "http://127.0.0.1:3020"
+      "your-domain.tld": "http://127.0.0.1:8081",
+      "*.your-domain.tld": "http://127.0.0.1:8081"
     },
     "redirects": {
       "www.your-domain.tld": "your-domain.tld",
       "your-secondary-domain.tld": "your-domain.tld",
       "www.your-secondary-domain.tld": "your-domain.tld"
+    },
+    "private_coolify": {
+      "*.home.your-domain.tld": "raccoonnest-main",
+      "*.ai.home.your-domain.tld": "raccoonnest-ai-1"
     }
   },
   "backup": {

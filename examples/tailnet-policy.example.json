@@ -11,7 +11,7 @@
       "src": ["group:nest-owners"],
       "dst": ["tag:nest-main"],
       "ip": [
-        "tcp:22", "tcp:2222", "tcp:2283", "tcp:3000", "tcp:3030",
+        "tcp:22", "tcp:443", "tcp:2222", "tcp:2283", "tcp:3000", "tcp:3030",
         "tcp:3050", "tcp:4010", "tcp:4030", "tcp:6001", "tcp:6002",
         "tcp:7000", "tcp:7575", "tcp:8000", "tcp:8090-8093",
         "tcp:8100", "tcp:8123", "tcp:8384", "tcp:22000", "tcp:25565"
@@ -21,7 +21,7 @@
       "src": ["group:nest-owners"],
       "dst": ["tag:nest-ai"],
       "ip": [
-        "tcp:22", "tcp:3001", "tcp:3050", "tcp:3081", "tcp:8188",
+        "tcp:22", "tcp:443", "tcp:3001", "tcp:3050", "tcp:3081", "tcp:8188",
         "tcp:8880", "tcp:8888", "tcp:9000", "tcp:11435"
       ]
     },
@@ -34,13 +34,13 @@
   "tests": [
     {
       "src": "owner@example.com",
-      "accept": ["tag:nest-main:22", "tag:nest-main:8100", "tag:nest-ai:11435"],
+      "accept": ["tag:nest-main:22", "tag:nest-main:443", "tag:nest-main:8100", "tag:nest-ai:11435"],
       "deny": ["tag:nest-main:5432", "tag:nest-ai:11434"]
     },
     {
       "src": "tag:nest-main",
       "accept": ["tag:nest-ai:22"],
-      "deny": ["tag:nest-ai:8888"]
+      "deny": ["tag:nest-ai:443", "tag:nest-ai:8888"]
     }
   ]
 }

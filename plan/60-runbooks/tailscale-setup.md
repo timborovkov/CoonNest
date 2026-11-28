@@ -20,6 +20,8 @@ Keep a console or an open LAN SSH session while changing network access. Install
 
 ## Add a private service
 
+For a Coolify web app, use [automatic web routing](coolify-ingress.md). Use the direct listener below for standalone apps, raw TCP, or services that need a separate Tailscale grant.
+
 Bind a Docker HTTP origin to loopback, for example `127.0.0.1:8100:80` for Vaultwarden. Confirm the origin responds locally before creating its listener.
 
 ```bash

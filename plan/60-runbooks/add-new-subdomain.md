@@ -1,9 +1,15 @@
-# Give a service an address
+# Give a Coolify app an address
 
-Use the [port registry](../30-services/ports.md) when choosing an endpoint.
+Complete [the one-time ingress setup](coolify-ingress.md) first. Then pick the hostname in the app's **Domains** field and deploy.
 
-- **Private web app.** Bind the origin to loopback, add a Tailscale Serve HTTPS listener and use the full MagicDNS name with the app port. Grant access to the intended users and test both sides of the grant. See [Tailscale setup](tailscale-setup.md).
-- **Private TCP service.** Bind the origin to loopback and add a Serve TCP listener. Grant its specific port and keep application authentication enabled. See [Forgejo](forgejo-setup.md) or [Minecraft](minecraft-toggle.md).
-- **Public web app.** Add the intended hostname to the Cloudflare Tunnel, with a loopback origin and application authentication if it has accounts. Test from outside the tailnet. See [Cloudflare setup](cloudflare-setup.md).
+| Access | Destination | Domain to enter |
+| --- | --- | --- |
+| Private over Tailscale | Main | `https://<app>.home.<zone>:<container-port>` |
+| Private over Tailscale | AI | `https://<app>.ai.home.<zone>:<container-port>` |
+| Public over Cloudflare Tunnel | Main | `https://<app>.<zone>:<container-port>` |
 
-When retiring a service, remove its listener or tunnel route, revoke its grant and remove any public DNS record.
+Coolify configures the app route on deploy. The browsers connect on port 443. Point DNS and the tunnel at the shared listeners during initial setup. Keep host port mappings empty for apps using the proxy.
+
+To change access, replace the old domain in Coolify, update the app's base URL and OAuth callbacks if it has them, then redeploy. Test both addresses. Enable app authentication where needed before giving it a public name.
+
+For raw TCP services, use a [port-specific Tailscale listener](tailscale-setup.md#add-a-private-service) with a matching grant. See [Forgejo](forgejo-setup.md) and [Minecraft](minecraft-toggle.md). For a public hostname outside the configured wildcard, add a DNS record and a tunnel rule after extending the public listener's hostname rule and TLS coverage.

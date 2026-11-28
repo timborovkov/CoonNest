@@ -1,6 +1,6 @@
 # Set up public web and DNS
 
-Cloudflare is the public edge for the personal site and booking page. Bring up [Tailscale](tailscale-setup.md) and the public app origins before adding routes. Use the `cf` CLI for Cloudflare account operations and `cloudflared` for the connector running on the main host.
+Cloudflare is the public edge for Coolify web apps on main. Set up the [Coolify public listener](coolify-ingress.md) before pointing the tunnel at it. Use the `cf` CLI for Cloudflare account operations and `cloudflared` for the connector running on the main host.
 
 ## DNS and mail
 
@@ -12,15 +12,18 @@ Cloudflare is the public edge for the personal site and booking page. Bring up [
 
 ## Tunnel
 
-1. Create a managed tunnel for the public apps. Use `cf cli search "create Cloudflare Tunnel"` and `cf cli search "update remotely managed tunnel ingress configuration"` for the installed CLI's command and flags. Enroll the main host's `cloudflared` connector with the tunnel token. Store the token in the credential vault and keep it out of command history and the repo.
-2. Configure only the public hostnames you use. Verify the loopback origin from the connector host before routing to it.
+1. Create a remotely managed tunnel. Use `cf cli search "create Cloudflare Tunnel"` and enroll the main host's `cloudflared` connector with the tunnel token. Store the token in the credential vault.
+2. Copy [tunnel-ingress.example.json](../../examples/coolify-ingress/tunnel-ingress.example.json) locally as `tunnel-ingress.json`. Replace `example.com` with your zone and remove the apex rule if unneeded. If reusing a tunnel, review `cf tunnels config get "$TUNNEL_ID"` and preserve its other intended routes and settings. Keep the catch-all 404 last and preserve the original Host header on the wildcard route.
+3. For a dedicated tunnel, preview and apply the ingress list with the authenticated profile for its account:
 
-   | Public name | Origin on main |
-   | --- | --- |
-   | `<primary-domain>` | `http://127.0.0.1:3010` |
-   | `calendar-booking.<primary-domain>` | `http://127.0.0.1:3020` |
+   ```bash
+   tunnel_body="$(jq -c '{config: {ingress: .}}' tunnel-ingress.json)"
+   cf tunnels config update "$TUNNEL_ID" --body "$tunnel_body" --dry-run
+   cf tunnels config update "$TUNNEL_ID" --body "$tunnel_body"
+   ```
 
-3. Add the proxied DNS records pointing to the tunnel and a final ingress rule returning 404. Review the effective rules with `cf tunnels config get` using the tunnel ID and account options for your installation. Keep the router's inbound forwards closed.
-4. From a device outside the tailnet, open the site and a booking page. Check that private endpoints have no tunnel routes. If recovering the connector, reuse the existing tunnel and verify the same routes after restarting it.
+4. Add the proxied wildcard CNAME from the [DNS table](coolify-ingress.md#prepare-dns). Include the apex CNAME only if routing the apex. Confirm HTTPS at the edge and redirect HTTP to HTTPS for the public namespace. Verify the public app from outside the tailnet and the private hostname from an authorized device.
 
-[Cloudflare Tunnel setup](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/)
+Use the saved tunnel configuration to recover the connector. New app hostnames in the existing wildcard are configured in Coolify.
+
+[Cloudflare Tunnel routing](https://developers.cloudflare.com/tunnel/concepts/routing/) · [Cloudflare Universal SSL](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/)

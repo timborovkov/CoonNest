@@ -1,6 +1,6 @@
 # Service ports
 
-Private HTTPS and TCP endpoints use the host's MagicDNS name. For HTTPS, use the full `<host>.<tailnet>.ts.net` name. Serve listeners and their loopback origins can use the same port number because Serve accepts traffic on the tailnet. Apply only the listeners for services you deploy.
+Coolify web apps use their [app domains](../60-runbooks/add-new-subdomain.md) on port 443. Direct private HTTPS and TCP endpoints use the host's MagicDNS name. For HTTPS, use the full `<host>.<tailnet>.ts.net` name. Serve listeners and their loopback origins can use the same port number because Serve accepts traffic on the tailnet. Apply only the listeners for services you deploy.
 
 ## Main host
 
@@ -10,8 +10,9 @@ Private HTTPS and TCP endpoints use the host's MagicDNS name. For HTTPS, use the
 | Forgejo SSH | 2222 | Serve TCP 2222 |
 | Immich | 2283 | Serve HTTPS 2283 |
 | Homepage | 3000 | Serve HTTPS 3000 |
-| Personal site | 3010 | Cloudflare Tunnel to loopback |
-| Cal.com | 3020 | Cloudflare Tunnel to loopback |
+| Coolify app proxy | 8443 | Serve TCP 443 to Traefik HTTPS |
+| Coolify public listener | 8081 | Cloudflare Tunnel to loopback |
+| Personal site and Cal.com | 3000 in each container | Public Coolify domains |
 | OpenClaw | 3030 | Serve HTTPS 3030 if its UI is enabled |
 | Host status | 3050 | Serve HTTPS 3050, optional |
 | Paperless | 4010 | Serve HTTPS 4010 |
@@ -35,6 +36,7 @@ Syncthing data transport is separate from the UI. If using direct tailnet sync, 
 | Service | Origin port | Access |
 | --- | ---: | --- |
 | OpenSSH | 22 | LAN recovery and tailnet |
+| Coolify app proxy | 8443 | Serve TCP 443 to Traefik HTTPS |
 | Open WebUI | 3001 | Serve HTTPS 3001 |
 | Host status | 3050 | Serve HTTPS 3050, optional |
 | LibreChat | 3081 | Serve HTTPS 3081 |

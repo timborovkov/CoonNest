@@ -1,6 +1,6 @@
 # Guest access
 
-Give each guest access to the port they need. A Minecraft invite should grant the game port. A Git collaborator also needs a Forgejo account or deploy key with access to the right repository.
+Give each guest access to the port they need. TCP 443 on a Coolify host includes all of that host’s private web routes. For single-app isolation, use a separate listener or a dedicated host and keep the app’s own login enabled. A Minecraft invite should grant the game port. A Git collaborator also needs a Forgejo account or deploy key with access to the right repository.
 
 ## Add a guest
 
